@@ -120,7 +120,7 @@ input,select{font:inherit;color:var(--ink);background:var(--surface-2);border:2p
 .check{width:44px;height:44px;border-radius:50%;border:3px solid var(--line);flex:none;display:grid;place-items:center;font-size:24px;color:transparent;transition:all .2s}
 .task.done .check{background:var(--good);border-color:var(--good);color:#fff;animation:pop .35s}
 @keyframes pop{50%{transform:scale(1.25)}}
-.ttimer{flex:none;width:62px;border-inline-start:2px solid var(--line);font-size:26px;background:var(--surface-2)}
+.ttimer{flex:none;width:52px;border-inline-start:2px solid var(--line);font-size:26px;background:var(--surface-2)}
 .empty{text-align:center;padding:30px 16px;display:flex;flex-direction:column;gap:8px;align-items:center}
 .empty .big{font-size:64px}
 
@@ -180,6 +180,17 @@ input,select{font:inherit;color:var(--ink);background:var(--surface-2);border:2p
 .plus{color:var(--good)} .minus{color:var(--danger)}
 .lib h3{margin-top:6px}
 .libitems{display:flex;flex-wrap:wrap;gap:8px}
+/* new: approvals, shop, report, history days, undo */
+.task.pend{background:var(--star-soft)}
+.task.pend .check{border-color:var(--star);color:var(--ink);font-size:20px}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.prize{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:16px;background:var(--surface-2);border:2px solid var(--line);font-size:14px}
+.prize .pe{font-size:34px;line-height:1.1}.prize b{font-variant-numeric:tabular-nums}.prize small{color:var(--kid);font-size:12px}.prize.far{opacity:.55}
+button.prow{width:100%;text-align:start}
+.hd small{font-size:11px;color:var(--muted)}.hd.fut{opacity:.65;border-style:dashed}.hd.tday{border-color:var(--kid)}
+.wrow{display:grid;grid-template-columns:40px 1fr 22px;gap:8px;align-items:center;font-size:13px;color:var(--ink)}
+.toast .undo{color:var(--star);font-weight:bold;margin-inline-start:8px;min-height:32px;padding:0 6px}
+.brand .logo{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:380px){.pad{grid-template-columns:repeat(3,68px)}.key{height:68px}.stats{grid-template-columns:1fr}}
 </style>
@@ -446,7 +457,7 @@ var MASCOTS = {dragon:{n:'דרקון',s:['🥚','🐣','🐥','🐲','🐉']},pl
 var LEVELS = [0,10,30,70,120];
 var COLORS = ['#2E86C1','#8E5BD0','#1E9E6A','#E07B28','#D9467A','#0E8F9A'];
 var PRAISE = ['כל הכבוד!','יופי!','מעולה!','מצוין!','וואו!','איזה יופי!','עבודה טובה!','ממש מצוין!'];
-var MOODS = [['😄','שמח/ה'],['🙂','בסדר'],['😐','ככה ככה'],['😴','עייף/ה'],['😢','עצוב/ה'],['😠','כועס/ת']];
+var MOODS = [['😄','שמח','שמחה','שמח/ה'],['🙂','בסדר','בסדר','בסדר'],['😐','ככה ככה','ככה ככה','ככה ככה'],['😴','עייף','עייפה','עייף/ה'],['😢','עצוב','עצובה','עצוב/ה'],['😠','כועס','כועסת','כועס/ת']];
 var EMOJIS = ['👕','🪥','🛏️','🎒','🥣','💧','👟','🧼','🍽️','📚','📖','🏃','🧸','🍴','🪴','👚','🧺','🗑️','🚿','🕯️','🧹','👔','🎹','⚽','🎨','🐶','😊','📵','✏️','🧃','🙏','🦷'];
 
 var db = null, cfg, prog = {}, ready = false, pendingRender = false;
@@ -474,13 +485,15 @@ function sortTasks(list){var o={morning:0,afternoon:1};return list.map(function(
 function balance(p){return (p.ledger||[]).reduce(function(s,e){return s+(+e.a||0);},0);}
 function totalDone(p){var n=0;for(var k in p.done)n+=(p.done[k]||[]).length;return n;}
 function level(total){var l=0;for(var i=0;i<LEVELS.length;i++)if(total>=LEVELS[i])l=i;return l;}
-function dayStage(kid,pp){var now=new Date(),tk=dkey(now),n=reqT(tasksFor(kid.id,now.getDay())).length,dn=reqT(tasksFor(kid.id,now.getDay())).filter(function(t){return (((pp||P(kid.id)).done||{})[tk]||[]).indexOf(t.id)>=0;}).length;if(!n||!dn)return 0;return dn>=n?4:Math.min(3,1+Math.floor(dn/n*3));}
+function dayStage(kid,pp){var di=dayInfo(kid,pp||P(kid.id),dkey(new Date()));if(!di.rq.length||!di.ok)return 0;return di.all?4:Math.min(3,1+Math.floor(di.ok/di.rq.length*3));}
 var STICKERS=['🦄','🚀','🎈','🍭','🐬','🦋','🌈','🎨','⚽','🎸','🐼','🦁','🍓','🪁','🎯','🧩','🐢','🦊','🍦','🎠','🛼','🐙','🌻','🍩','🪐','🐝','🎪','🦜','🧸','🎁'];
 var SURPRISE=['🏆','💎','🎆','🥇','🦸'];
 var STICKERS_GIRL=['🦄','🌈','🎀','👑','🧚‍♀️','🦋','🌸','🌷','🍓','🧁','🍭','💖','🩰','🐱','🐰','🧜‍♀️','🌺','🍰','🪄','🫧','💐','🎠','🐬','🍩','👸','🐇','🌟','🧸','🎨','🦢'];
 var SURPRISE_GIRL=['👸','🌈','💎','🧚‍♀️','🏆'];
 var ACC=[1,3,6,10];
-var PET_SAY=['תודה שאתה איתי! 💛','אני גאה בך!','יאללה, ביחד נצליח! 💪','איזה כיף איתך!','אני אוהב אותך! ❤️','כל הכבוד על היום!','עוד קצת ואני גדל! 🌟'];
+var PET_SAY=[['תודה שאתה איתי! 💛','תודה שאת איתי! 💛','תודה שאת/ה איתי! 💛'],'אני גאה בך!','יאללה, ביחד נצליח! 💪','איזה כיף איתך!','אני אוהב אותך! ❤️','כל הכבוד על היום!','עוד קצת ואני גדל! 🌟'];
+function G(k,m,f,n){var g=k&&k.g;return g==='m'?m:g==='f'?f:n;}
+function petLine(k){var x=PET_SAY[Math.floor(Math.random()*PET_SAY.length)];return typeof x==='string'?x:G(k,x[0],x[1],x[2]);}
 var STK_IMG={img1:'data:image/jpeg;base64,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',img0:'data:image/jpeg;base64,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'};
 function stk(e){return STK_IMG[e]?'<img src="'+STK_IMG[e]+'" alt="" style="width:1.1em;height:1.1em;border-radius:22%;vertical-align:middle">':e;}
 var STICKERS_GAME=['img0','img1','🍄','⭐','🪙','🏰','🐢','🎮','💎','💥','🏆','⚡','🕹️','🔥','👾','🚀','🎯','🛡️','💣','🌟','🎲','🧨'];
@@ -491,13 +504,11 @@ function awardDay(p,tk,kid){p.ledger=p.ledger||[];p.stickers=p.stickers||[];
   if(!p.stickers.some(function(x){return x.d===tk&&!x.s;}))p.stickers.push({d:tk,e:stickerFor(kid,p.stickers.length)});}
 function revokeDay(p,tk){if(p.complete)delete p.complete[tk];p.ledger=(p.ledger||[]).filter(function(e){return e.day!==tk;});p.stickers=(p.stickers||[]).filter(function(x){return x.d!==tk;});}
 var reconTimer=null;
-function reconcileAll(){if(!cfg||!cfg.kids)return;var now=new Date(),tk=dkey(now),dow=now.getDay();
-  cfg.kids.forEach(function(k){var p=prog[k.id];if(!p)return;var tasks=reqT(tasksFor(k.id,dow));if(!tasks.length)return;
-    var dn=(p.done||{})[tk]||[];var all=tasks.every(function(t){return dn.indexOf(t.id)>=0;});var c=!!(p.complete&&p.complete[tk]);
-    if(c&&!all){var q=clone(p);revokeDay(q,tk);saveProg(k.id,q);}
-    else if(!c&&all&&dn.length){var q2=clone(p);q2.complete=q2.complete||{};q2.complete[tk]=true;awardDay(q2,tk,k);saveProg(k.id,q2);}});}
+function reconcileAll(){if(!cfg||!cfg.kids)return;var tk=dkey(new Date());
+  cfg.kids.forEach(function(k){var p=prog[k.id];if(!p)return;var q=normP(clone(p));if(settle(q,k,tk))saveProg(k.id,q);});}
 function daysDone(p){var n=0;for(var k in (p.complete||{}))if(p.complete[k])n++;return n;}
-function streakOf(p){var d=new Date();d.setHours(12,0,0,0);var c=p.complete||{};if(!c[dkey(d)])d=addDays(d,-1);var n=0;for(var i=0;i<40;i++){if(d.getDay()===6){d=addDays(d,-1);continue;}if(c[dkey(d)]){n++;d=addDays(d,-1);}else break;}return n;}
+function streakOf(p,k){var d=new Date();d.setHours(12,0,0,0);var c=p.complete||{};if(!c[dkey(d)])d=addDays(d,-1);var n=0;
+  for(var i=0;i<60;i++){var key=dkey(d);if(c[key])n++;else if(k?(offInfo(k.id,key,p)||!reqT(tasksOn(k.id,key)).length):d.getDay()===6){}else break;d=addDays(d,-1);}return n;}
 function accHtml(p){var c=daysDone(p);return (c>=1?'<i class="acc a1">'+(c>=6?'👑':'🎩')+'</i>':'')+(c>=3?'<i class="acc a2">🕶️</i>':'')+(c>=10?'<i class="acc a3">🎀</i>':'');}
 function collHtml(p){var s=p.stickers||[],c=daysDone(p),nx=ACC.filter(function(x){return x>c;})[0];var g=s.map(function(x){return '<span>'+stk(x.e)+'</span>';}).join('')+'<span class="lock">❔</span><span class="lock">❔</span><span class="lock">❔</span>';return '<div class="card coll"><h3>🌟 האוסף שלי ('+s.length+')</h3><div class="sg">'+g+'</div><div class="lbl">'+(nx?'עוד '+(nx-c)+' ימים מלאים לאביזר חדש לחבר שלי':'יש לי את כל האביזרים! 👑')+'</div></div>';}
 function mascotOf(kid){var m=MASCOTS[kid.mascot]||MASCOTS.dragon;return m.s[dayStage(kid)];}
@@ -510,6 +521,48 @@ function reminderFor(k){var n=nowMins(),w=mins(k.wake),s=mins(k.sleep);
   if(s!=null&&(n>=s||(n<5*60)))return {type:'sleep',text:'😴 שעת שינה! לילה טוב'};
   return null;}
 function setKidColor(kid){var c=kid&&kid.color||'#2E86C1';document.documentElement.style.setProperty('--kid',c);document.documentElement.style.setProperty('--kid-soft','color-mix(in srgb, '+c+' 16%, var(--surface))');}
+/* ---------- days: one-off tasks, rotations, days off, holidays, approvals ---------- */
+var OFFS={vac:['🏖️','יום חופש'],sick:['🤒','יום מחלה']};
+function dateFromKey(k){var a=String(k).split('-');return new Date(+a[0],+a[1]-1,+a[2],12);}
+function fmtKey(k){return fmtD(dateFromKey(k));}
+function normP(p){p=p||{};['done','complete','pend','forced','off','mood'].forEach(function(f){p[f]=p[f]||{};});p.ledger=p.ledger||[];p.stickers=p.stickers||[];p.orders=p.orders||[];return p;}
+var ROT_EPOCH=new Date(2024,0,7,12);
+function rotWho(r,key){var ks=(r.kids||[]).filter(function(id){var k=kidById(id);return k&&!isHidden(k);});if(!ks.length)return null;
+  var d=dateFromKey(key),days=(r.days||[]).slice().sort();var w=Math.round((weekStart(d)-ROT_EPOCH)/(7*864e5));
+  var n=r.mode==='week'?w:w*days.length+days.indexOf(d.getDay());return ks[((n%ks.length)+ks.length)%ks.length];}
+function rotTasks(kidId,key){var dow=dateFromKey(key).getDay();return (cfg.rot||[]).filter(function(r){return (r.days||[]).indexOf(dow)>=0&&rotWho(r,key)===kidId;}).map(function(r){return {id:'r'+r.id,e:r.e,t:r.t,p:r.p||'afternoon',h:'',m:0,rot:1,ap:r.ap};});}
+function tasksOn(kidId,key){var dow=dateFromKey(key).getDay();var ex=((cfg.extra||{})[kidId]||{})[key]||[];
+  return tasksFor(kidId,dow).concat(rotTasks(kidId,key),ex.map(function(t){var x=clone(t);x.once=1;return x;}));}
+var HFMT=null,HCACHE={};
+function holidayOf(d){var key=dkey(d);if(key in HCACHE)return HCACHE[key];var r=null;
+  try{HFMT=HFMT||new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric',month:'long'});var o={};HFMT.formatToParts(d).forEach(function(x){o[x.type]=x.value;});var m=o.month,n=+o.day;
+    if(m==='Tishri'){if(n<=2)r='ראש השנה';else if(n===10)r='יום כיפור';else if(n>=15&&n<=21)r='סוכות';else if(n===22)r='שמחת תורה';}
+    else if(m==='Nisan'&&n>=15&&n<=21)r='פסח';
+    else if(m==='Sivan'&&n===6)r='שבועות';
+    else if((m==='Adar'||m==='Adar II')&&n===14)r='פורים';
+  }catch(e){}
+  return (HCACHE[key]=r);}
+function offInfo(kidId,key,pp){var v=((pp||P(kidId)).off||{})[key];if(v==='on')return null;if(OFFS[v])return {k:v,e:OFFS[v][0],n:OFFS[v][1]};
+  if(cfg.holidays!==false){var h=holidayOf(dateFromKey(key));if(h)return {k:'hol',e:'🎉',n:h};}return null;}
+function dayInfo(k,p,key){var tasks=tasksOn(k.id,key),rq=reqT(tasks),dn=(p.done||{})[key]||[],pe=(p.pend||{})[key]||[];
+  var marked=rq.filter(function(t){return dn.indexOf(t.id)>=0;}).length,ok=rq.filter(function(t){return dn.indexOf(t.id)>=0&&pe.indexOf(t.id)<0;}).length;
+  return {tasks:tasks,rq:rq,ok:ok,marked:marked,all:rq.length>0&&ok>=rq.length};}
+function workDays(k,p,ws){var n=0;for(var i=0;i<6;i++){var key=dkey(addDays(ws,i));if(!offInfo(k.id,key,p)&&reqT(tasksOn(k.id,key)).length)n++;}return n;}
+function weekNeed(k,p,ws){return Math.max(1,Math.min(Math.min(6,+cfg.pointsNeeded||6),workDays(k,p,ws)));}
+function weekBonus(p,k,key){var b=+cfg.weekBonus||0,ws=weekStart(dateFromKey(key)),wk=dkey(ws);var has=p.ledger.some(function(e){return e.w===wk;});var ok=weekPoints(p,ws)>=weekNeed(k,p,ws);
+  if(b>0&&ok&&!has){p.ledger.push({id:uid(),d:key,a:b,n:'בונוס שבועי 🎁',w:wk});return true;}
+  if(has&&!ok)p.ledger=p.ledger.filter(function(e){return e.w!==wk;});return false;}
+/* decides if a day has its star: parent override > day off (no change) > all required tasks approved */
+function settle(p,k,key){normP(p);var f=p.forced[key],c=!!p.complete[key],want;
+  if(f==='on')want=true;else if(f==='off')want=false;else if(offInfo(k.id,key,p))want=c;else want=dayInfo(k,p,key).all;
+  if(want===c)return '';
+  if(want){p.complete[key]=true;awardDay(p,key,k);return weekBonus(p,k,key)?'week':'day';}
+  revokeDay(p,key);weekBonus(p,k,key);return 'rev';}
+function unpend(p,key,id){var l=p.pend[key];if(!l)return;var i=l.indexOf(id);if(i>=0)l.splice(i,1);if(!l.length)delete p.pend[key];}
+function pruneExtra(ek){var lim=dkey(addDays(new Date(),-30));Object.keys(ek).forEach(function(k){if(k<lim||!(ek[k]||[]).length)delete ek[k];});}
+function speak(text){try{if(!window.speechSynthesis)return toast('אין הקראה במכשיר הזה');var u=new SpeechSynthesisUtterance(text);u.lang='he-IL';u.rate=0.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+var undoFn=null;
+function toastUndo(t,fn){undoFn=fn;var el=document.createElement('div');el.className='toast';el.dir='rtl';el.setAttribute('role','status');el.innerHTML=esc(t)+' <button class="undo" data-act="undo">↩ ביטול</button>';document.body.appendChild(el);setTimeout(function(){el.remove();if(undoFn===fn)undoFn=null;},6000);}
 
 /* ---------- storage ---------- */
 function lsGet(path){try{var v=localStorage.getItem('kv:'+path);return v?JSON.parse(v):null;}catch(e){return null;}}
@@ -570,14 +623,14 @@ function renderSetup(){
 
 function headerBar(right){
   var now=new Date();
-  return '<div class="top"><div class="brand"><span class="logo" aria-hidden="true">⭐</span><div><h1 style="font-size:24px">כוכבי היום</h1><div class="date">יום '+DAYS[now.getDay()]+' · '+fmtD(now)+'</div></div></div>'+(right||'')+'</div>';
+  return '<div class="top"><div class="brand"><span class="logo" aria-hidden="true">⭐</span><div><h1 style="font-size:24px">כוכבי היום</h1><div class="date">יום '+DAYS[now.getDay()]+' · '+fmtD(now)+(cfg&&cfg.holidays!==false&&holidayOf(now)?' · 🎉 '+holidayOf(now):'')+'</div></div></div>'+(right||'')+'</div>';
 }
 
 function renderHome(){
   setKidColor(null);
   var ws=weekStart(new Date());
   var cards=visKids().map(function(k){var p=P(k.id);var pts=weekPoints(p,ws);
-    return '<button class="profile" data-act="pick" data-id="'+k.id+'" style="--kid:'+k.color+';--kid-soft:color-mix(in srgb, '+k.color+' 18%, var(--surface));border-color:'+k.color+'"><span class="pm" aria-hidden="true">'+mascotOf(k,totalDone(p))+'</span><span class="pn">'+esc(k.name)+'</span><span class="ps">⭐ '+pts+' ימים השבוע</span></button>';}).join('');
+    return '<button class="profile" data-act="pick" data-id="'+k.id+'" style="--kid:'+k.color+';--kid-soft:color-mix(in srgb, '+k.color+' 18%, var(--surface));border-color:'+k.color+'"><span class="pm" aria-hidden="true">'+mascotOf(k,totalDone(p))+'</span><span class="pn">'+esc(k.name)+'</span><span class="ps">'+(function(){var o=offInfo(k.id,dkey(new Date()),p);return o?o.e+' '+esc(o.n):'⭐ '+pts+' ימים השבוע';})()+'</span></button>';}).join('');
   var rems=visKids().map(function(k){var r=reminderFor(k);return r?{k:k,r:r}:null;}).filter(Boolean);
   var remHtml='';if(rems.length){var byT={};rems.forEach(function(x){(byT[x.r.text]=byT[x.r.text]||[]).push(x.k.name);});for(var t in byT)remHtml+='<div class="remind" role="status">'+t+' · '+byT[t].map(esc).join(', ')+'</div>';}
   $app.innerHTML=headerBar('')+remHtml+'<h2>מי משתמש עכשיו?</h2>'+(cards?'<div class="profiles">'+cards+'</div>':'<div class="card empty"><div class="big">🙈</div><p class="muted">כל הפרופילים מוסתרים כרגע. אפשר להחזיר אותם באזור ההורים ← ילדים.</p></div>')+(isInstalled()?'':'<button class="parentlink" data-act="pick-parent">🔒 אזור הורים</button>');
@@ -588,69 +641,80 @@ function renderPin(){
   var who=isParent?'🔒':mascotOf(k,totalDone(P(k.id)));
   var dots='';for(var i=0;i<(isParent?4:3);i++)dots+='<span class="dot'+(i<view.pin.length?' on':'')+'"></span>';
   var keys=[1,2,3,4,5,6,7,8,9].map(function(n){return '<button class="key" data-act="key" data-k="'+n+'">'+n+'</button>';}).join('')+'<button class="key" data-act="key" data-k="back" aria-label="מחיקה">⌫</button><button class="key" data-act="key" data-k="0">0</button><button class="key" data-act="home" aria-label="חזרה">✕</button>';
-  $app.innerHTML='<div class="pinwrap"><div class="pinwho" aria-hidden="true">'+who+'</div><h2>'+(isParent?'קוד הורה':'שלום '+esc(k.name)+'! הקלד/י את הקוד שלך')+'</h2><div class="dots" id="dots">'+dots+'</div><div class="pad">'+keys+'</div></div>';
+  $app.innerHTML='<div class="pinwrap"><div class="pinwho" aria-hidden="true">'+who+'</div><h2>'+(isParent?'קוד הורה':'שלום '+esc(k.name)+'! '+G(k,'הקלד את הקוד שלך','הקלידי את הקוד שלך','הקלד/י את הקוד שלך'))+'</h2><div class="dots" id="dots">'+dots+'</div><div class="pad">'+keys+'</div></div>';
 }
 
 function renderKid(){
   var k=kidById(view.kidId);setKidColor(k);
-  var p=P(k.id),now=new Date(),dow=now.getDay(),tk=dkey(now),ws=weekStart(now);
-  var tasks=sortTasks(tasksFor(k.id,dow));var done=new Set(p.done[tk]||[]);
-  var rq=reqT(tasks);var total=rq.filter(function(t){return done.has(t.id);}).length,lv=dayStage(k),left=rq.length-total;
-  var pct=rq.length?Math.round(total/rq.length*100):0;
-  var pts=weekPoints(p,ws),need=cfg.pointsNeeded,wk=dkey(ws);
-  var earned=(p.ledger||[]).some(function(e){return e.w===wk;});
-  var stars='';for(var i=0;i<6;i++){var d=addDays(ws,i);stars+='<span class="st'+(p.complete&&p.complete[dkey(d)]?' on':'')+(i===dow?' today':'')+'"><b>⭐</b>'+DSH[i]+'</span>';}
-  var weekMsg=pts+' ימים מלאים השבוע';var sk=streakOf(p);if(sk>1)weekMsg+=' · 🔥 '+sk+' ימים ברצף';
+  var p=normP(clone(P(k.id))),now=new Date(),dow=now.getDay(),tk=dkey(now),ws=weekStart(now);
+  var di=dayInfo(k,p,tk),tasks=sortTasks(di.tasks),rq=di.rq;var done=new Set(p.done[tk]||[]),pend=new Set(p.pend[tk]||[]);
+  var lv=dayStage(k,p),left=rq.length-di.ok,pct=rq.length?Math.round(di.ok/rq.length*100):0,off=offInfo(k.id,tk,p);
+  var pts=weekPoints(p,ws),bal=balance(p);
+  var stars='';for(var i=0;i<6;i++){var d=addDays(ws,i),dk=dkey(d),od=offInfo(k.id,dk,p);stars+='<span class="st'+(p.complete[dk]?' on':'')+(i===dow?' today':'')+'"><b>'+(od&&!p.complete[dk]?od.e:'⭐')+'</b>'+DSH[i]+'</span>';}
+  var weekMsg=pts+' ימים מלאים השבוע';var sk=streakOf(p,k);if(sk>1)weekMsg+=' · 🔥 '+sk+' ימים ברצף';
+  if(+cfg.weekBonus>0){var nd=weekNeed(k,p,ws);weekMsg+=pts>=nd?' · 🎁 קיבלת את הבונוס השבועי!':' · עוד '+(nd-pts)+' לבונוס של '+cfg.weekBonus+' ₪';}
   var html=headerBar('<button class="btn small" data-act="home">יציאה</button>');
-  html+='<div class="hero"><button class="mascot" id="mascot" data-act="mascot" aria-label="הדמות שלי">'+mascotOf(k)+accHtml(p)+'</button><div class="info"><h2>'+esc(k.name)+'</h2><div class="lvl">'+(MASCOTS[k.mascot]||MASCOTS.dragon).n+' · שלב '+(lv+1)+' מתוך 5'+(left>0?' · עוד '+left+' משימות עד שהוא גדל':' · הוא גדל עד הסוף! 🎉')+'</div><div class="bar"><i style="width:'+pct+'%"></i></div><button class="petn" data-act="petname">✏️ '+esc((p.pet&&p.pet.name)||'איך קוראים לי?')+'</button><div class="bub" id="bub" hidden></div></div></div>';
-  html+='<div class="stats"><div class="stat"><span class="lbl">כוכבים השבוע</span><div class="stars">'+stars+'</div><span class="lbl">'+weekMsg+'</span></div><div class="stat"><span class="lbl">💰 הכסף שלי</span><span class="money">'+balance(p)+' ₪</span><span class="lbl">'+dayVal()+' ₪ על כל יום מלא</span></div></div>';
+  html+='<div class="hero"><button class="mascot" id="mascot" data-act="mascot" aria-label="הדמות שלי">'+mascotOf(k)+accHtml(p)+'</button><div class="info"><h2>'+esc(k.name)+'</h2><div class="lvl">'+(MASCOTS[k.mascot]||MASCOTS.dragon).n+' · שלב '+(lv+1)+' מתוך 5'+(off?'':left>0?' · עוד '+left+' משימות עד שהוא גדל':' · הוא גדל עד הסוף! 🎉')+'</div><div class="bar"><i style="width:'+pct+'%"></i></div><button class="petn" data-act="petname">✏️ '+esc((p.pet&&p.pet.name)||'איך קוראים לי?')+'</button><div class="bub" id="bub" hidden></div></div></div>';
+  var g=p.goal,gh='';if(g&&g.a){var gp=Math.min(100,Math.round(Math.max(0,bal)/g.a*100));gh='<span class="lbl">🎯 '+esc(g.e||'')+' '+esc(g.n)+': '+(bal>=g.a?'יש מספיק! 🎉':'עוד '+(g.a-bal)+' ₪')+'</span><div class="bar"><i style="width:'+gp+'%;background:var(--star)"></i></div>';}
+  html+='<div class="stats"><div class="stat"><span class="lbl">כוכבים השבוע</span><div class="stars">'+stars+'</div><span class="lbl">'+weekMsg+'</span></div><div class="stat"><span class="lbl">💰 הכסף שלי</span><span class="money">'+bal+' ₪</span><span class="lbl">'+dayVal()+' ₪ על כל יום מלא</span>'+gh+'</div></div>';
   html+=collHtml(p);
   var rem=reminderFor(k);
-  if(rem)html+='<div class="remind '+rem.type+'" role="status">'+rem.text+'</div>';
-  var mood=p.mood&&p.mood[tk];
+  if(rem&&!(off&&rem.type==='wake'))html+='<div class="remind '+rem.type+'" role="status">'+rem.text+'</div>';
+  var mood=p.mood[tk];
   if(!mood||view.moodEdit){
-    html+='<div class="card mood"><h3>איך אני מרגיש/ה היום?</h3><div class="moods">'+MOODS.map(function(m){return '<button class="moodbtn" data-act="mood" data-m="'+m[0]+'" aria-pressed="'+(mood===m[0])+'"><span>'+m[0]+'</span>'+m[1]+'</button>';}).join('')+'</div></div>';
+    html+='<div class="card mood"><h3>'+G(k,'איך אני מרגיש היום?','איך אני מרגישה היום?','איך אני מרגיש/ה היום?')+'</h3><div class="moods">'+MOODS.map(function(m){return '<button class="moodbtn" data-act="mood" data-m="'+m[0]+'" aria-pressed="'+(mood===m[0])+'"><span>'+m[0]+'</span>'+G(k,m[1],m[2],m[3])+'</button>';}).join('')+'</div></div>';
   } else {
-    var ml=(MOODS.find(function(m){return m[0]===mood;})||['',''])[1];
-    html+='<button class="moodchip" data-act="moodedit">היום אני מרגיש/ה: <span style="font-size:24px">'+mood+'</span> '+ml+' · לשנות</button>';
+    var mm=MOODS.find(function(m){return m[0]===mood;});var ml=mm?G(k,mm[1],mm[2],mm[3]):'';
+    html+='<button class="moodchip" data-act="moodedit">'+G(k,'היום אני מרגיש:','היום אני מרגישה:','היום אני מרגיש/ה:')+' <span style="font-size:24px">'+mood+'</span> '+ml+' · לשנות</button>';
   }
-  if(dow===6&&!tasks.length){
+  if(off){
+    var msg=off.k==='sick'?'החלמה מהירה! 💛 היום אין משימות, רק לנוח.':off.k==='vac'?'היום אין משימות. '+G(k,'תהנה!','תהני!','תהנו!')+' 🌞':'חג שמח! היום אין משימות.';
+    html+='<div class="card empty"><div class="big">'+off.e+'</div><h2>'+esc(off.n)+'</h2><p class="muted">'+msg+' הרצף 🔥 לא נשבר.</p></div>';
+  } else if(dow===6&&!tasks.length){
     html+='<div class="card empty"><div class="big">🕯️🕯️</div><h2>שבת שלום!</h2><p class="muted">היום אין משימות. השבוע אספת '+pts+' כוכבים.</p></div>';
   } else if(!tasks.length){
     html+='<div class="card empty"><div class="big">🎈</div><h2>אין משימות היום</h2></div>';
   } else {
     var nextT=rq.find(function(t){return !done.has(t.id);});
-    var cnt=rq.filter(function(t){return done.has(t.id);}).length;
     if(nextT){
-      html+='<button class="next" data-act="toggle" data-id="'+nextT.id+'"><span class="ne" aria-hidden="true">'+esc(nextT.e)+'</span><span><span class="nl">המשימה הבאה · '+cnt+' מתוך '+rq.length+' בוצעו</span><br><span class="nt">'+esc(nextT.t)+'</span></span></button>';
-    } else if(rq.length){
+      html+='<button class="next" data-act="toggle" data-id="'+nextT.id+'"><span class="ne" aria-hidden="true">'+esc(nextT.e)+'</span><span><span class="nl">המשימה הבאה · '+di.marked+' מתוך '+rq.length+' בוצעו</span><br><span class="nt">'+esc(nextT.t)+'</span></span></button>';
+    } else if(di.all){
       html+='<div class="alldone"><div class="big">🏆</div><h2>סיימת את כל המשימות של היום!</h2><span>קיבלת כוכב ⭐</span></div>';
+    } else if(rq.length){
+      html+='<div class="alldone" style="background:var(--star-soft)"><div class="big">⏳</div><h2>סימנת הכול!</h2><span>מחכים לאישור של אבא/אמא, ואז מקבלים כוכב ⭐</span></div>';
     }
     PERIODS.forEach(function(pr){var list=tasks.filter(function(t){return (t.p||'morning')===pr.k;});if(!list.length)return;
       if(pr.k==='afternoon'&&tasks.some(function(t){return (t.p||'morning')==='morning';}))html+='<div class="school" role="separator">🏫 עכשיו בבית הספר 📚✏️</div>';
       html+='<section class="period"><div class="phead"><span class="pe" aria-hidden="true">'+pr.e+'</span><h3>'+pr.n+'</h3></div>';
-      list.forEach(function(t){var isD=done.has(t.id);var meta=[];
-        html+='<div class="task'+(isD?' done':'')+(nextT&&nextT.id===t.id?' isnext':'')+'"><button class="tmain" data-act="toggle" data-id="'+t.id+'" aria-pressed="'+isD+'"><span class="temoji" aria-hidden="true">'+esc(t.e)+'</span><span class="tbody"><span class="ttitle">'+esc(t.t)+'</span>'+(meta.length?'<span class="tmeta">'+meta.join(' · ')+'</span>':'')+'</span><span class="check" aria-hidden="true">✓</span></button>'+(false&&t.m&&!isD?'<button class="ttimer" data-act="timer" data-id="'+t.id+'" aria-label="טיימר">⏱</button>':'')+'</div>';});
+      list.forEach(function(t){var isD=done.has(t.id),isP=isD&&pend.has(t.id);var meta=[];
+        if(t.h)meta.push('🕐 '+esc(t.h));if(t.m)meta.push('⏱ '+t.m+' דק׳');if(t.once)meta.push('📌 רק היום');if(t.rot)meta.push('🔄 תורנות');
+        if(isP)meta.push('⏳ מחכה לאישור');else if(t.ap&&!isD)meta.push('✅ אבא/אמא יאשרו');
+        html+='<div class="task'+(isD?(isP?' pend':' done'):'')+(nextT&&nextT.id===t.id?' isnext':'')+'"><button class="tmain" data-act="toggle" data-id="'+t.id+'" aria-pressed="'+isD+'"><span class="temoji" aria-hidden="true">'+esc(t.e)+'</span><span class="tbody"><span class="ttitle">'+esc(t.t)+'</span>'+(meta.length?'<span class="tmeta">'+meta.join(' · ')+'</span>':'')+'</span><span class="check" aria-hidden="true">'+(isP?'⏳':'✓')+'</span></button>'+(t.m&&!isD?'<button class="ttimer" data-act="timer" data-id="'+t.id+'" aria-label="טיימר">⏱</button>':'')+(k.speak?'<button class="ttimer" data-act="say" data-id="'+t.id+'" aria-label="הקראה">🔊</button>':'')+'</div>';});
       html+='</section>';});
   }
+  html+=shopHtml(k,p);
   $app.innerHTML=html;
 }
+function shopHtml(k,p){var pr=cfg.prizes||[],bal=balance(p);var wait=p.orders.filter(function(o){return !o.given;});
+  if(!pr.length&&!wait.length)return '';
+  return '<div class="card"><h3>🛍️ החנות שלי</h3>'+(pr.length?'<div class="shop">'+pr.map(function(x){return '<button class="prize'+(bal>=x.c?'':' far')+'" data-act="buy" data-id="'+x.id+'"><span class="pe">'+esc(x.e)+'</span><span>'+esc(x.n)+'</span><b>'+x.c+' ₪</b>'+(p.goal&&p.goal.pid===x.id?'<small>🎯 המטרה שלי</small>':'')+'</button>';}).join('')+'</div>':'')+
+    (wait.length?'<p class="muted">🎁 מחכה לקבל: '+wait.map(function(o){return esc(o.e+' '+o.n);}).join(', ')+'</p>':'')+'</div>';}
 
 /* ---------- kid actions ---------- */
 function toggleTask(id){
   var k=kidById(view.kidId);if(!k)return;
-  var now=new Date(),tk=dkey(now),ws=weekStart(now),wk=dkey(ws);
-  var p=clone(P(k.id));p.done=p.done||{};p.complete=p.complete||{};p.ledger=p.ledger||[];
-  var list=p.done[tk]||[];var tasks=tasksFor(k.id,now.getDay());
+  var tk=dkey(new Date());var p=normP(clone(P(k.id)));
+  var list=p.done[tk]||(p.done[tk]=[]);var tt=tasksOn(k.id,tk).find(function(x){return x.id===id;});
   var beforeLv=dayStage(k,p);
   var i=list.indexOf(id);
-  if(i>=0){list.splice(i,1);p.done[tk]=list;var tt=tasks.find(function(x){return x.id===id;});var lost=!!p.complete[tk]&&!(tt&&tt.p==='evening');if(lost)revokeDay(p,tk);saveProg(k.id,p);render();if(lost)toast('הכוכב והשקל של היום חוזרים כשתסיים הכול שוב');return;}
-  list.push(id);p.done[tk]=list;
-  var kind='task';
-  var rqT=reqT(tasks);var allDone=rqT.length&&rqT.every(function(t){return list.indexOf(t.id)>=0;});
-  if(allDone&&!p.complete[tk]){p.complete[tk]=true;kind='day';awardDay(p,tk,k);var stk=streakOf(p);if(stk>=3&&stk%3===0)p.stickers.push({d:tk,e:(k.id==='k1'?SURPRISE_GIRL:SURPRISE)[(stk/3-1)%SURPRISE.length],s:1});}
+  if(i>=0){list.splice(i,1);unpend(p,tk,id);var rv=settle(p,k,tk);saveProg(k.id,p);render();if(rv==='rev')toast(G(k,'הכוכב והשקל של היום חוזרים כשתסיים הכול שוב','הכוכב והשקל של היום חוזרים כשתסיימי הכול שוב','הכוכב והשקל של היום חוזרים כשמסיימים הכול שוב'));return;}
+  list.push(id);if(tt&&tt.ap)(p.pend[tk]=p.pend[tk]||[]).push(id);
+  var res=settle(p,k,tk),kind=res==='week'?'week':res==='day'?'day':'task';
+  if(kind!=='task'){var st=streakOf(p,k);if(st>=3&&st%3===0)p.stickers.push({d:tk,e:(k.id==='k1'?SURPRISE_GIRL:SURPRISE)[(st/3-1)%SURPRISE.length],s:1});}
   var afterLv=dayStage(k,p);
-  saveProg(k.id,p);render();celebrate(kind,k,afterLv>beforeLv?afterLv:-1,p);
+  saveProg(k.id,p);render();
+  if(tt&&tt.ap&&kind==='task'){sfx('task',k);praise('⏳ נשלח לאישור');return;}
+  celebrate(kind,k,afterLv>beforeLv?afterLv:-1,p);
 }
 function celebrate(kind,k,newLv,p){
   var calm=!!k.calm;sfx(kind,k);
@@ -659,17 +723,17 @@ function celebrate(kind,k,newLv,p){
   var m=MASCOTS[k.mascot]||MASCOTS.dragon;
   var lvLine=newLv>=0?'<p>ה'+m.n+' שלך גדל! '+m.s[newLv-1]+' ← '+m.s[newLv]+'</p>':'';
   var body;
-  if(kind==='week') body='<div class="big">🎁</div><h1>הרווחת שובר צעצוע!</h1><p>'+cfg.pointsNeeded+' ימים של כוכבים. קיבלת שובר של '+cfg.voucherValue+' ₪.</p><p class="money">סה״כ: '+balance(p)+' ₪</p>';
+  if(kind==='week') body='<div class="big">🎁</div><h1>בונוס שבועי!</h1><p>השלמת את השבוע! קיבלת '+dayVal()+' ₪ על היום ועוד '+cfg.weekBonus+' ₪ בונוס.</p><p class="money">סה״כ: '+balance(p)+' ₪</p>';
   else if(kind==='day') body='<div class="big">⭐</div><h1>סיימת את היום!</h1><p>קיבלת '+dayVal()+' ₪! סה״כ: '+balance(p)+' ₪</p>';
   else body='<div class="big">'+m.s[newLv]+'</div><h1>'+PRAISE[0]+'</h1>';
-  if(kind!=='task'){var tkn=dkey(new Date()),ns=(p.stickers||[]).filter(function(x){return x.d===tkn;});if(ns.length)body+='<p style="font-size:34px">'+ns.map(function(x){return stk(x.e);}).join(' ')+'</p><p>קיבלת '+(ns.length>1?'פתאום גם הפתעה! 🔥 '+streakOf(p)+' ימים ברצף':'מדבקה חדשה לאוסף')+'</p>';}
+  if(kind!=='task'){var tkn=dkey(new Date()),ns=(p.stickers||[]).filter(function(x){return x.d===tkn;});if(ns.length)body+='<p style="font-size:34px">'+ns.map(function(x){return stk(x.e);}).join(' ')+'</p><p>קיבלת '+(ns.length>1?'פתאום גם הפתעה! 🔥 '+streakOf(p,k)+' ימים ברצף':'מדבקה חדשה לאוסף')+'</p>';}
   openModal(body+lvLine+'<button class="btn primary block" data-act="close">יש! 🎉</button>','center cele');
 }
 
 /* ---------- timer ---------- */
 var tm=null,wake=null;
 function startTimer(id){
-  var k=kidById(view.kidId);var t=tasksFor(k.id,new Date().getDay()).find(function(x){return x.id===id;});if(!t)return;
+  var k=kidById(view.kidId);var t=tasksOn(k.id,dkey(new Date())).find(function(x){return x.id===id;});if(!t)return;
   tm={id:id,total:t.m*60,left:t.m*60,run:true,last:Date.now(),iv:null,task:t};
   openModal('<div class="timer"><h2>'+esc(t.t)+'</h2><div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--surface-2)" stroke-width="18"/><circle id="arc" cx="100" cy="100" r="88" fill="none" stroke="var(--kid)" stroke-width="18" stroke-linecap="round" stroke-dasharray="552.9" stroke-dashoffset="0"/></svg><div class="tc"><span class="te">'+esc(t.e)+'</span><span class="tt" id="tt"></span></div></div><div class="row" id="tbtns"><button class="btn primary" data-act="tpause" id="tp">⏸ עצירה</button><button class="btn" data-act="close">סגירה</button></div></div>','center',true);
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(function(w){wake=w;}).catch(function(){});}catch(e){}
@@ -689,10 +753,10 @@ function renderParent(){
   var tab=view.tab||'tasks';
   if(!view.pk||!kidById(view.pk))view.pk=cfg.kids[0]&&cfg.kids[0].id;
   setKidColor(kidById(view.pk));
-  var tabs=[['tasks','📋 משימות'],['wallet','🎁 שוברים'],['history','📅 היסטוריה'],['kids','👧 ילדים'],['settings','⚙️ הגדרות']];
+  var tabs=[['tasks','📋 משימות'],['wallet','🎁 כסף וחנות'],['history','📅 היסטוריה'],['report','📊 דוח'],['kids','👧 ילדים'],['settings','⚙️ הגדרות']];
   var html=headerBar('<button class="btn small" data-act="home">יציאה</button>');
-  html+='<h2>אזור הורים</h2><div class="tabs" role="tablist">'+tabs.map(function(t){return '<button class="chip" role="tab" data-act="tab" data-tab="'+t[0]+'" aria-pressed="'+(tab===t[0])+'">'+t[1]+'</button>';}).join('')+'</div>';
-  if(tab==='tasks')html+=pTasks();else if(tab==='wallet')html+=pWallet();else if(tab==='history')html+=pHistory();else if(tab==='kids')html+=pKids();else html+=pSettings();
+  html+='<h2>אזור הורים</h2><div class="tabs" role="tablist">'+tabs.map(function(t){return '<button class="chip" role="tab" data-act="tab" data-tab="'+t[0]+'" aria-pressed="'+(tab===t[0])+'">'+t[1]+'</button>';}).join('')+'</div>'+pApprovals();
+  if(tab==='tasks')html+=pTasks();else if(tab==='wallet')html+=pWallet();else if(tab==='history')html+=pHistory();else if(tab==='report')html+=pReport();else if(tab==='kids')html+=pKids();else html+=pSettings();
   $app.innerHTML=html;
   if(window.STANDALONE&&window.STANDALONE.after)window.STANDALONE.after();
 }
@@ -703,16 +767,32 @@ function pTasks(){
   var h=kidChips()+'<div class="row">'+DSH.map(function(n,i){return '<button class="chip" data-act="pd" data-d="'+i+'" aria-pressed="'+(d===i)+'">'+n+'</button>';}).join('')+'</div>';
   h+='<div class="card"><div class="row spread"><h3>יום '+DAYS[d]+' · '+list.length+' משימות</h3></div>';
   if(!list.length)h+='<p class="muted">אין משימות ליום הזה'+(d===6?' (שבת)':'')+'.</p>';
-  list.forEach(function(t){var pr=PERIODS.find(function(x){return x.k===t.p;})||PERIODS[0];
-    h+='<div class="prow"><span class="pe">'+esc(t.e)+'</span><span class="pb"><span>'+esc(t.t)+'</span><small>'+pr.e+' '+pr.n+''+'</small></span><button class="iconbtn" data-act="tmv" data-dir="-1" data-id="'+t.id+'" aria-label="up">⬆️</button><button class="iconbtn" data-act="tmv" data-dir="1" data-id="'+t.id+'" aria-label="down">⬇️</button><button class="iconbtn" data-act="edit" data-id="'+t.id+'" aria-label="עריכה">✏️</button><button class="iconbtn" data-act="del" data-id="'+t.id+'" aria-label="מחיקה">🗑️</button></div>';});
+  list.forEach(function(t){var pr=PERIODS.find(function(x){return x.k===t.p;})||PERIODS[0];var ex=[];if(t.h)ex.push('🕐 '+esc(t.h));if(t.m)ex.push('⏱ '+t.m);if(t.ap)ex.push('✅ באישור');
+    h+='<div class="prow"><span class="pe">'+esc(t.e)+'</span><span class="pb"><span>'+esc(t.t)+'</span><small>'+pr.e+' '+pr.n+(ex.length?' · '+ex.join(' · '):'')+'</small></span><button class="iconbtn" data-act="tmv" data-dir="-1" data-id="'+t.id+'" aria-label="למעלה">⬆️</button><button class="iconbtn" data-act="tmv" data-dir="1" data-id="'+t.id+'" aria-label="למטה">⬇️</button><button class="iconbtn" data-act="edit" data-id="'+t.id+'" aria-label="עריכה">✏️</button><button class="iconbtn" data-act="del" data-id="'+t.id+'" aria-label="מחיקה">🗑️</button></div>';});
   h+='<div class="row"><button class="btn primary" data-act="new">+ משימה חדשה</button><button class="btn" data-act="lib">💡 משימות מוצעות</button></div><button class="btn small" data-act="copy">📑 העתקת היום הזה לימים / ילדים אחרים</button></div>';
-  return h;
+  return h+onceCard()+rotCard();
 }
-function editor(t){
+function onceCard(){var ex=(cfg.extra||{})[view.pk]||{},td=dkey(new Date());var keys=Object.keys(ex).filter(function(k){return k>=td&&(ex[k]||[]).length;}).sort();
+  return '<div class="card"><h3>📌 משימות לתאריך מסוים · '+esc(kidById(view.pk).name)+'</h3><p class="muted">משימה שמופיעה רק ביום אחד (למשל: להחזיר ספר לספרייה), בלי לשנות את השבוע.</p>'+
+    (keys.length?keys.map(function(key){return ex[key].map(function(t){return '<div class="prow"><span class="pe">'+esc(t.e)+'</span><span class="pb"><span>'+esc(t.t)+'</span><small>יום '+DAYS[dateFromKey(key).getDay()]+' '+fmtKey(key)+'</small></span><button class="iconbtn" data-act="odel" data-k="'+key+'" data-id="'+t.id+'" aria-label="מחיקה">🗑️</button></div>';}).join('');}).join(''):'<p class="muted">אין כרגע.</p>')+
+    '<button class="btn" data-act="newonce">+ משימה לתאריך</button></div>';}
+function rotCard(){var rs=cfg.rot||[],td=dkey(new Date()),dw=new Date().getDay();
+  return '<div class="card"><h3>🔄 תורנויות בין האחים</h3><p class="muted">משימה שעוברת בכל פעם (או כל שבוע) לילד/ה אחר/ת. מופיעה אוטומטית ברשימה של מי שבתור.</p>'+
+    rs.map(function(x){var wk=(x.days||[]).indexOf(dw)>=0?kidById(rotWho(x,td)):null;return '<div class="prow"><span class="pe">'+esc(x.e)+'</span><span class="pb"><span>'+esc(x.t)+'</span><small>'+(x.days||[]).slice().sort().map(function(d){return DSH[d];}).join(' ')+' · '+(x.mode==='week'?'מתחלף כל שבוע':'מתחלף כל פעם')+' · היום: '+(wk?esc(wk.name):'—')+'</small></span><button class="iconbtn" data-act="redit" data-id="'+x.id+'" aria-label="עריכה">✏️</button><button class="iconbtn" data-act="rdel" data-id="'+x.id+'" aria-label="מחיקה">🗑️</button></div>';}).join('')+
+    '<button class="btn" data-act="rnew">+ תורנות חדשה</button></div>';}
+function rotModal(x){var isNew=!x;x=x||{e:'🍽️',t:'',p:'afternoon',days:[0,1,2,3,4],kids:visKids().map(function(k){return k.id;}),mode:'day'};view.rotId=isNew?null:x.id;
+  openModal('<h2>'+(isNew?'תורנות חדשה':'עריכת תורנות')+'</h2><form id="rform" class="card" style="box-shadow:none;padding:0"><label class="field"><span>שם</span><input id="r-t" required maxlength="40" value="'+esc(x.t)+'" placeholder="למשל: לפנות את השולחן"></label><label class="field"><span>סמל</span><input id="r-e" maxlength="4" value="'+esc(x.e)+'" style="font-size:24px;width:80px"></label><label class="field"><span>מתי</span><select id="r-p">'+PERIODS.map(function(p){return '<option value="'+p.k+'"'+(x.p===p.k?' selected':'')+'>'+p.e+' '+p.n+'</option>';}).join('')+'</select></label>'+
+    '<div class="field"><span>באילו ימים</span><div class="row">'+DSH.map(function(n,i){return '<label class="chip"><input type="checkbox" class="r-d" value="'+i+'" style="width:18px;height:18px"'+(x.days.indexOf(i)>=0?' checked':'')+'> '+n+'</label>';}).join('')+'</div></div>'+
+    '<div class="field"><span>בין מי מתחלפים</span><div class="row">'+cfg.kids.map(function(k){return '<label class="chip"><input type="checkbox" class="r-k" value="'+k.id+'" style="width:18px;height:18px"'+(x.kids.indexOf(k.id)>=0?' checked':'')+'> '+esc(k.name)+'</label>';}).join('')+'</div></div>'+
+    '<label class="field"><span>קצב</span><select id="r-m"><option value="day"'+(x.mode!=='week'?' selected':'')+'>בכל פעם ילד/ה אחר/ת</option><option value="week"'+(x.mode==='week'?' selected':'')+'>כל שבוע ילד/ה אחר/ת</option></select></label>'+
+    '<label class="toggle"><span>✅ דורש אישור הורה</span><input type="checkbox" id="r-ap"'+(x.ap?' checked':'')+'></label><div class="row"><button class="btn primary" type="submit">שמירה</button><button class="btn" type="button" data-act="close">ביטול</button></div></form>','',true);}
+function editor(t,once){
   var isNew=!t;t=t||{e:'⭐',t:'',p:'afternoon',h:'',m:0};
   var em=EMOJIS.map(function(e){return '<button type="button" data-act="pickemoji" data-e="'+e+'" aria-pressed="'+(e===t.e)+'">'+e+'</button>';}).join('');
-  openModal('<h2>'+(isNew?'משימה חדשה':'עריכת משימה')+'</h2><form id="tform" class="card" style="box-shadow:none;padding:0"><label class="field"><span>שם המשימה</span><input id="f-t" required maxlength="40" value="'+esc(t.t)+'" placeholder="למשל: לסדר את המיטה"></label><label class="field"><span>סמל (אפשר גם להקליד אימוג׳י)</span><input id="f-e" maxlength="4" value="'+esc(t.e)+'" style="font-size:24px;width:80px"></label><div class="emojis">'+em+'</div><div class="grid2"><label class="field"><span>מתי</span><select id="f-p">'+PERIODS.map(function(p){return '<option value="'+p.k+'"'+(t.p===p.k?' selected':'')+'>'+p.e+' '+p.n+'</option>';}).join('')+'</select></label><label class="field"><span>שעה (לא חובה)</span><input id="f-h" type="time" value="'+esc(t.h)+'"></label></div><label class="field"><span>טיימר בדקות (0 = בלי טיימר)</span><input id="f-m" type="number" min="0" max="120" inputmode="numeric" value="'+(t.m||0)+'"></label><div class="row"><button class="btn primary" type="submit">שמירה</button><button class="btn" type="button" data-act="close">ביטול</button></div></form>');
-  view.editId=isNew?null:t.id;
+  var when=isNew?'<div class="field"><span>באילו ימים (חוזר כל שבוע)</span><div class="row">'+DSH.map(function(n,i){return '<label class="chip"><input type="checkbox" class="f-d" value="'+i+'" style="width:18px;height:18px"'+(!once&&i===view.pd?' checked':'')+'> '+n+'</label>';}).join('')+'</div></div><label class="field"><span>📌 או רק בתאריך מסוים (לא חובה)</span><input type="date" id="f-date" min="'+dkey(new Date())+'" value="'+(once?dkey(new Date()):'')+'"></label>'
+    :'<label class="toggle"><span>להחיל את השינוי גם על "'+esc(t.t)+'" בשאר הימים</span><input type="checkbox" id="f-all"></label>';
+  openModal('<h2>'+(isNew?(once?'משימה לתאריך':'משימה חדשה'):'עריכת משימה')+'</h2><form id="tform" class="card" style="box-shadow:none;padding:0"><label class="field"><span>שם המשימה</span><input id="f-t" required maxlength="40" value="'+esc(t.t)+'" placeholder="למשל: לסדר את המיטה"></label><label class="field"><span>סמל (אפשר גם להקליד אימוג׳י)</span><input id="f-e" maxlength="4" value="'+esc(t.e)+'" style="font-size:24px;width:80px"></label><div class="emojis">'+em+'</div><div class="grid2"><label class="field"><span>מתי</span><select id="f-p">'+PERIODS.map(function(p){return '<option value="'+p.k+'"'+(t.p===p.k?' selected':'')+'>'+p.e+' '+p.n+'</option>';}).join('')+'</select></label><label class="field"><span>שעה (לא חובה)</span><input id="f-h" type="time" value="'+esc(t.h)+'"></label></div><label class="field"><span>טיימר בדקות (0 = בלי טיימר)</span><input id="f-m" type="number" min="0" max="120" inputmode="numeric" value="'+(t.m||0)+'"></label><label class="toggle"><span>✅ דורש אישור הורה (הכוכב מגיע רק אחרי שאבא/אמא מאשרים)</span><input type="checkbox" id="f-ap"'+(t.ap?' checked':'')+'></label>'+when+'<div class="row"><button class="btn primary" type="submit">שמירה</button><button class="btn" type="button" data-act="close">ביטול</button></div></form>');
+  view.editId=isNew?null:t.id;view.editOld=isNew?null:t.t;
 }
 function libModal(){
   var h='<h2>משימות מוצעות</h2><p class="muted">הקשה מוסיפה ליום '+DAYS[view.pd]+' של '+esc(kidById(view.pk).name)+'.</p><div class="lib">';
@@ -726,26 +806,68 @@ function copyModal(){
   openModal(h,'',true);
 }
 function pWallet(){
-  return hiddenNote()+visKids().map(function(k){var p=P(k.id);var led=(p.ledger||[]).slice().reverse().slice(0,15);
-    return '<div class="card" style="--kid:'+k.color+'"><div class="row spread"><h3>'+esc(k.name)+'</h3><span class="money">'+balance(p)+' ₪</span></div><div class="row"><button class="btn primary" data-act="spend" data-id="'+k.id+'">🧸 השתמש בשובר (−'+cfg.voucherValue+' ₪)</button></div><div class="grid2"><input id="amt-'+k.id+'" type="number" inputmode="numeric" placeholder="סכום ₪" min="1"><input id="note-'+k.id+'" placeholder="הערה (לא חובה)" maxlength="40"></div><div class="row"><button class="btn small" data-act="adj" data-sign="1" data-id="'+k.id+'">+ הוספה</button><button class="btn small" data-act="adj" data-sign="-1" data-id="'+k.id+'">− הורדה</button><button class="btn small danger" data-act="zero" data-id="'+k.id+'">איפוס ל־0</button></div><div class="ledger">'+(led.length?led.map(function(e){return '<div><span>'+esc(e.d.split('-').reverse().slice(0,2).join('/'))+' · '+esc(e.n||'')+'</span><b class="'+(e.a>=0?'plus':'minus')+'" dir="ltr">'+(e.a>0?'+':'')+e.a+' ₪</b></div>';}).join(''):'<span class="muted">עדיין אין תנועות.</span>')+'</div></div>';}).join('');
+  var pr=cfg.prizes||[];
+  var h='<div class="card"><h3>🛍️ חנות הפרסים</h3><p class="muted">פרסים שהילדים יכולים "לקנות" בכסף שצברו. אחרי קנייה מופיעה כאן בקשה לתת את הפרס.</p>'+
+    (pr.length?pr.map(function(x){return '<div class="prow"><span class="pe">'+esc(x.e)+'</span><span class="pb"><span>'+esc(x.n)+'</span><small>'+x.c+' ₪</small></span><button class="iconbtn" data-act="prizedel" data-id="'+x.id+'" aria-label="מחיקה">🗑️</button></div>';}).join(''):'<p class="muted">עוד אין פרסים.</p>')+
+    '<div class="row" style="flex-wrap:nowrap"><input id="pz-e" maxlength="4" value="🍦" style="width:60px;font-size:22px;flex:none"><input id="pz-n" maxlength="30" placeholder="פרס (למשל: גלידה)"><input id="pz-c" type="number" min="1" inputmode="numeric" placeholder="₪" style="width:70px;flex:none"></div><button class="btn" data-act="prizeadd">+ הוספת פרס</button></div>';
+  return h+hiddenNote()+visKids().map(function(k){var p=normP(clone(P(k.id)));var led=p.ledger.slice().reverse().slice(0,15);var wait=p.orders.filter(function(o){return !o.given;});
+    return '<div class="card" style="--kid:'+k.color+'"><div class="row spread"><h3>'+esc(k.name)+'</h3><span class="money">'+balance(p)+' ₪</span></div>'+
+      (wait.length?'<div class="remind">🎁 '+esc(k.name)+' קנה/תה:'+wait.map(function(o){return '<div class="row spread" style="margin-top:6px"><span>'+esc(o.e+' '+o.n)+' · '+o.c+' ₪</span><span class="row"><button class="btn small good" data-act="ordgive" data-id="'+k.id+'" data-o="'+o.id+'">✓ ניתן</button><button class="btn small" data-act="ordundo" data-id="'+k.id+'" data-o="'+o.id+'">↩ ביטול והחזר</button></span></div>';}).join('')+'</div>':'')+
+      '<div class="row"><button class="btn primary" data-act="spend" data-id="'+k.id+'">🧸 השתמש בשובר (−'+cfg.voucherValue+' ₪)</button></div><div class="grid2"><input id="amt-'+k.id+'" type="number" inputmode="numeric" placeholder="סכום ₪" min="1"><input id="note-'+k.id+'" placeholder="הערה (לא חובה)" maxlength="40"></div><div class="row"><button class="btn small" data-act="adj" data-sign="1" data-id="'+k.id+'">+ הוספה</button><button class="btn small" data-act="adj" data-sign="-1" data-id="'+k.id+'">− הורדה</button><button class="btn small danger" data-act="zero" data-id="'+k.id+'">איפוס ל־0</button></div>'+
+      '<div class="field"><span>🎯 מטרת חיסכון'+(p.goal?': '+esc((p.goal.e||'')+' '+p.goal.n)+' · '+p.goal.a+' ₪':'')+'</span><div class="row" style="flex-wrap:nowrap"><input id="gn-'+k.id+'" maxlength="30" placeholder="למשל: לגו" value="'+esc(p.goal&&p.goal.n||'')+'"><input id="ga-'+k.id+'" type="number" min="1" inputmode="numeric" placeholder="₪" style="width:80px;flex:none" value="'+(p.goal&&p.goal.a||'')+'"><button class="btn small" data-act="goalp" data-id="'+k.id+'">שמירה</button>'+(p.goal?'<button class="btn small danger" data-act="goalclr" data-id="'+k.id+'">✕</button>':'')+'</div></div>'+
+      '<div class="ledger">'+(led.length?led.map(function(e){return '<div><span>'+esc(e.d.split('-').reverse().slice(0,2).join('/'))+' · '+esc(e.n||'')+'</span><b class="'+(e.a>=0?'plus':'minus')+'" dir="ltr">'+(e.a>0?'+':'')+e.a+' ₪</b></div>';}).join(''):'<span class="muted">עדיין אין תנועות.</span>')+'</div></div>';}).join('');
 }
 function pHistory(){
-  var off=view.wo||0;var ws=addDays(weekStart(new Date()),off*7);var wk=dkey(ws);
-  var h='<div class="row spread"><button class="btn small" data-act="wk" data-o="-1">→ שבוע קודם</button><b>'+fmtD(ws)+' – '+fmtD(addDays(ws,5))+'</b><button class="btn small" data-act="wk" data-o="1"'+(off>=0?' disabled style="opacity:.4"':'')+'>שבוע הבא ←</button></div><p class="muted">הקשה על יום מסמנת או מבטלת כוכב ידנית. הפרצוף מתחת לכל יום מראה איך הילד/ה הרגיש/ה.</p>';
-  h+=hiddenNote();visKids().forEach(function(k){var p=P(k.id);var pts=weekPoints(p,ws);var got=(p.ledger||[]).some(function(e){return e.w===wk;});
-    h+='<div class="card"><div class="row spread"><h3>'+esc(k.name)+'</h3><span>⭐ '+pts+' ימים'+'</span></div><div class="hist">';
-    for(var i=0;i<6;i++){var d=addDays(ws,i),key=dkey(d);var rl=reqT(tasksFor(k.id,i)),tot=rl.length;var dn=rl.filter(function(t){return (p.done[key]||[]).indexOf(t.id)>=0;}).length;var on=p.complete&&p.complete[key];
-      h+='<button class="hd'+(on?' on':'')+'" data-act="hday" data-id="'+k.id+'" data-k="'+key+'"><span>'+DSH[i]+'</span><b>'+(on?'⭐':'·')+'</b><span>'+Math.min(dn,tot)+'/'+tot+'</span><span style="font-size:18px">'+((p.mood&&p.mood[key])||'&nbsp;')+'</span></button>';}
+  var off=view.wo||0;var ws=addDays(weekStart(new Date()),off*7),td=dkey(new Date());
+  var h='<div class="row spread"><button class="btn small" data-act="wk" data-o="-1">→ שבוע קודם</button><b>'+fmtD(ws)+' – '+fmtD(addDays(ws,5))+'</b><button class="btn small" data-act="wk" data-o="1"'+(off>=8?' disabled style="opacity:.4"':'')+'>שבוע הבא ←</button></div>'+(off?'<button class="btn small" data-act="wk0">חזרה לשבוע הזה</button>':'')+'<p class="muted">הקשה על יום פותחת אותו: לראות ולסמן משימות, לתת או להוריד כוכב, ולסמן חופש או מחלה (גם מראש). הפרצוף מראה איך הילד/ה הרגיש/ה.</p>';
+  h+=hiddenNote();
+  visKids().forEach(function(k){var p=normP(clone(P(k.id)));var pts=weekPoints(p,ws);
+    h+='<div class="card"><div class="row spread"><h3>'+esc(k.name)+'</h3><span>⭐ '+pts+' ימים</span></div><div class="hist">';
+    for(var i=0;i<6;i++){var d=addDays(ws,i),key=dkey(d);var di=dayInfo(k,p,key),tot=di.rq.length,on=p.complete[key],of=offInfo(k.id,key,p),fut=key>td,pe=(p.pend[key]||[]).length;
+      h+='<button class="hd'+(on?' on':'')+(fut?' fut':'')+(key===td?' tday':'')+'" data-act="hday" data-id="'+k.id+'" data-k="'+key+'"><span>'+DSH[i]+'</span><small>'+fmtD(d)+'</small><b>'+(on?'⭐':of?of.e:pe?'⏳':'·')+'</b><span>'+(fut?'&nbsp;':Math.min(di.marked,tot)+'/'+tot)+'</span><span style="font-size:18px">'+(p.mood[key]||'&nbsp;')+'</span></button>';}
     h+='</div></div>';});
   return h;
 }
+function dayModal(id,key){var k=kidById(id);if(!k)return;var p=normP(clone(P(id))),d=dateFromKey(key),td=dkey(new Date()),fut=key>td;
+  var ov=p.off[key]||'',hol=cfg.holidays!==false&&holidayOf(d);
+  var h='<h2>'+esc(k.name)+' · יום '+DAYS[d.getDay()]+' '+fmtD(d)+'</h2>';
+  if(hol)h+='<div class="remind">🎉 '+hol+(ov==='on'?' · מסומן כיום רגיל':' · יום חופש אוטומטי')+'</div>';
+  h+='<h3>סוג היום</h3><div class="row">'+[['',hol?'🎉 חג':'📅 רגיל'],['vac','🏖️ חופש'],['sick','🤒 מחלה']].concat(hol?[['on','📅 רגיל למרות החג']]:[]).map(function(o){return '<button class="chip" data-act="doff" data-id="'+id+'" data-k="'+key+'" data-v="'+o[0]+'" aria-pressed="'+(ov===o[0])+'">'+o[1]+'</button>';}).join('')+'</div>'+
+    '<label class="field"><span>להחיל את הבחירה גם על הימים הבאים, עד (לא חובה)</span><input type="date" id="offto" min="'+key+'"></label>';
+  if(!fut){var di=dayInfo(k,p,key),dn=p.done[key]||[],pe=p.pend[key]||[],f=p.forced[key]||'';
+    h+='<h3>כוכב '+(p.complete[key]?'⭐ (יש)':'(אין)')+'</h3><div class="row">'+[['','🤖 אוטומטי'],['on','⭐ לתת'],['off','✖ בלי כוכב']].map(function(o){return '<button class="chip" data-act="dforce" data-id="'+id+'" data-k="'+key+'" data-v="'+o[0]+'" aria-pressed="'+(f===o[0])+'">'+o[1]+'</button>';}).join('')+'</div>';
+    h+='<h3>משימות ('+di.marked+'/'+di.rq.length+')</h3>'+(di.tasks.length?sortTasks(di.tasks).map(function(t){var isD=dn.indexOf(t.id)>=0,isP=isD&&pe.indexOf(t.id)>=0;return '<button class="prow" data-act="dtask" data-id="'+id+'" data-k="'+key+'" data-t="'+t.id+'"><span class="pe">'+esc(t.e)+'</span><span class="pb"><span>'+esc(t.t)+'</span><small>'+(t.p==='evening'?'אופציונלי':'')+(isP?' ⏳ מחכה לאישור (הקשה מאשרת)':'')+'</small></span><span style="font-size:24px">'+(isD?(isP?'⏳':'✅'):'⬜')+'</span></button>';}).join(''):'<p class="muted">אין משימות ביום הזה.</p>');
+  } else h+='<p class="muted">יום עתידי: אפשר לסמן מראש חופש או מחלה.</p>';
+  openModal(h+'<button class="btn block" data-act="close">סגירה</button>');}
+function pApprovals(){var items=[];cfg.kids.forEach(function(k){var pe=P(k.id).pend||{};Object.keys(pe).sort().forEach(function(key){(pe[key]||[]).forEach(function(tid){items.push({k:k,key:key,tid:tid,t:tasksOn(k.id,key).find(function(x){return x.id===tid;})});});});});
+  if(!items.length)return '';
+  return '<div class="card" style="border:2px solid var(--star)"><h3>✅ מחכה לאישור ('+items.length+')</h3>'+items.map(function(x){var a='data-id="'+x.k.id+'" data-k="'+x.key+'" data-t="'+x.tid+'"';return '<div class="prow"><span class="pe">'+esc(x.t?x.t.e:'❔')+'</span><span class="pb"><span>'+esc(x.t?x.t.t:'משימה שנמחקה')+'</span><small>'+esc(x.k.name)+' · '+fmtKey(x.key)+'</small></span><button class="iconbtn" data-act="apok" '+a+' aria-label="אישור">✅</button><button class="iconbtn" data-act="apno" '+a+' aria-label="לא אושר">✖️</button></div>';}).join('')+'</div>';}
+function pReport(){var today=new Date();today.setHours(12,0,0,0);var ws=weekStart(today);var h='<p class="muted">סיכום של 14 הימים האחרונים (בלי היום). ימי חופש, מחלה וחג לא נספרים.</p>'+hiddenNote();
+  visKids().forEach(function(k){var p=normP(clone(P(k.id)));var miss={},moods={},work=0,full=0;
+    var first=Object.keys(p.done).concat(Object.keys(p.complete),Object.keys(p.mood)).sort()[0]||'9999';
+    for(var i=1;i<=14;i++){var key=dkey(addDays(today,-i));if(key<first)continue;if(p.mood[key])moods[p.mood[key]]=(moods[p.mood[key]]||0)+1;if(offInfo(k.id,key,p))continue;var di=dayInfo(k,p,key);if(!di.rq.length)continue;work++;if(p.complete[key])full++;var dn=p.done[key]||[];
+      di.rq.forEach(function(t){if(dn.indexOf(t.id)<0){var nm=t.e+' '+t.t;miss[nm]=(miss[nm]||0)+1;}});}
+    var top=Object.keys(miss).sort(function(a,b){return miss[b]-miss[a];}).slice(0,4);
+    var weeks='';for(var w=3;w>=0;w--){var s=addDays(ws,-7*w),pts=weekPoints(p,s);weeks+='<div class="wrow"><small>'+fmtD(s)+'</small><div class="bar"><i style="width:'+Math.round(pts/6*100)+'%"></i></div><b>'+pts+'</b></div>';}
+    h+='<div class="card" style="--kid:'+k.color+'"><h3>'+esc(k.name)+'</h3><p>'+(work?'⭐ '+full+' מתוך '+work+' ימים מלאים ('+Math.round(full/work*100)+'%)':'אין עדיין נתונים')+' · 🔥 רצף: '+streakOf(p,k)+' · 💰 '+balance(p)+' ₪</p>'+
+      '<div class="field"><span>📈 כוכבים ב־4 השבועות האחרונים</span>'+weeks+'</div>'+
+      '<div class="field"><span>😊 מצב רוח</span><div style="font-size:22px">'+(Object.keys(moods).length?Object.keys(moods).sort(function(a,b){return moods[b]-moods[a];}).map(function(m){return m+'<small style="font-size:14px">×'+moods[m]+'</small>';}).join(' &nbsp;'):'<span class="muted" style="font-size:14px">עוד לא סומן</span>')+'</div></div>'+
+      '<div class="field"><span>🤔 המשימות שהכי מתפספסות</span>'+(top.length?top.map(function(n){return '<div>'+esc(n)+' · '+miss[n]+' פעמים</div>';}).join(''):'<div>אין! כל הכבוד 👏</div>')+'</div></div>';});
+  return h;}
 function pKids(){
-  var h=cfg.kids.map(function(k){return '<div class="card" style="--kid:'+k.color+'"><div class="row"><span style="font-size:40px">'+mascotOf(k,totalDone(P(k.id)))+'</span><h3>'+esc(k.name)+'</h3>'+(isHidden(k)?'<span class="chip" style="min-height:30px">🙈 מוסתר/ת'+(k.hideUntil?' עד '+esc(k.hideUntil.split('-').reverse().join('/')):'')+'</span>':'')+'</div><div class="grid2"><label class="field"><span>שם</span><input data-kf="name" data-id="'+k.id+'" id="kn-'+k.id+'" value="'+esc(k.name)+'" maxlength="20"></label><label class="field"><span>קוד (3 ספרות)</span><input data-kf="pin" data-id="'+k.id+'" id="kp-'+k.id+'" value="'+esc(k.pin)+'" inputmode="numeric" maxlength="3" pattern="[0-9]{3}"></label></div><div class="grid2"><label class="field"><span>☀️ שעת קימה</span><input type="time" data-kf="wake" data-id="'+k.id+'" id="kw-'+k.id+'" value="'+esc(k.wake||'')+'"></label><label class="field"><span>🌙 שעת שינה</span><input type="time" data-kf="sleep" data-id="'+k.id+'" id="kz-'+k.id+'" value="'+esc(k.sleep||'')+'"></label></div><div class="field"><span>צבע</span><div class="swatches">'+COLORS.map(function(c){return '<button class="sw" style="background:'+c+'" data-act="kcolor" data-id="'+k.id+'" data-c="'+c+'" aria-pressed="'+(k.color===c)+'" aria-label="צבע"></button>';}).join('')+'</div></div><div class="field"><span>הדמות שגדלה</span><div class="row">'+Object.keys(MASCOTS).map(function(m){return '<button class="chip" data-act="kmascot" data-id="'+k.id+'" data-m="'+m+'" aria-pressed="'+(k.mascot===m)+'">'+MASCOTS[m].s.slice(0,3).join('')+' '+MASCOTS[m].n+'</button>';}).join('')+'</div></div><label class="toggle"><span>🔈 צלילים</span><input type="checkbox" data-kt="sound" data-id="'+k.id+'" id="ks-'+k.id+'"'+(k.sound!==false?' checked':'')+'></label><label class="toggle"><span>🌙 חגיגה רגועה (פחות קונפטי, בלי הבהובים)</span><input type="checkbox" data-kt="calm" data-id="'+k.id+'" id="kc-'+k.id+'"'+(k.calm?' checked':'')+'></label><label class="toggle"><span>🙈 להסתיר זמנית (לא מופיע במסך הראשי, בהתראות ובדוחות. הכוכבים, הכסף והמשימות נשמרים)</span><input type="checkbox" data-kt="hidden" data-id="'+k.id+'" id="kh-'+k.id+'"'+(isHidden(k)?' checked':'')+'></label>'+(isHidden(k)?'<label class="field"><span>להחזיר אוטומטית אחרי תאריך (לא חובה)</span><input type="date" data-kh="1" data-id="'+k.id+'" id="khu-'+k.id+'" value="'+esc(k.hideUntil||'')+'"></label>':'')+(cfg.kids.length>1?'<button class="btn small danger" data-act="kdel" data-id="'+k.id+'">הסרת הפרופיל</button>':'')+'</div>';}).join('');
+  var h=cfg.kids.map(function(k){return '<div class="card" style="--kid:'+k.color+'"><div class="row"><span style="font-size:40px">'+mascotOf(k,totalDone(P(k.id)))+'</span><h3>'+esc(k.name)+'</h3>'+(isHidden(k)?'<span class="chip" style="min-height:30px">🙈 מוסתר/ת'+(k.hideUntil?' עד '+esc(k.hideUntil.split('-').reverse().join('/')):'')+'</span>':'')+'</div><div class="grid2"><label class="field"><span>שם</span><input data-kf="name" data-id="'+k.id+'" id="kn-'+k.id+'" value="'+esc(k.name)+'" maxlength="20"></label><label class="field"><span>קוד (3 ספרות)</span><input data-kf="pin" data-id="'+k.id+'" id="kp-'+k.id+'" value="'+esc(k.pin)+'" inputmode="numeric" maxlength="3" pattern="[0-9]{3}"></label></div><div class="grid2"><label class="field"><span>☀️ שעת קימה</span><input type="time" data-kf="wake" data-id="'+k.id+'" id="kw-'+k.id+'" value="'+esc(k.wake||'')+'"></label><label class="field"><span>🌙 שעת שינה</span><input type="time" data-kf="sleep" data-id="'+k.id+'" id="kz-'+k.id+'" value="'+esc(k.sleep||'')+'"></label></div><div class="field"><span>צבע</span><div class="swatches">'+COLORS.map(function(c){return '<button class="sw" style="background:'+c+'" data-act="kcolor" data-id="'+k.id+'" data-c="'+c+'" aria-pressed="'+(k.color===c)+'" aria-label="צבע"></button>';}).join('')+'</div></div><div class="field"><span>הדמות שגדלה</span><div class="row">'+Object.keys(MASCOTS).map(function(m){return '<button class="chip" data-act="kmascot" data-id="'+k.id+'" data-m="'+m+'" aria-pressed="'+(k.mascot===m)+'">'+MASCOTS[m].s.slice(0,3).join('')+' '+MASCOTS[m].n+'</button>';}).join('')+'</div></div><div class="field"><span>איך לפנות בטקסטים</span><div class="row">'+[['m','👦 בן'],['f','👧 בת'],['','🙂 ניטרלי']].map(function(g){return '<button class="chip" data-act="kg" data-id="'+k.id+'" data-g="'+g[0]+'" aria-pressed="'+((k.g||'')===g[0])+'">'+g[1]+'</button>';}).join('')+'</div></div><label class="toggle"><span>🔊 כפתור הקראה של המשימות (לילדים שעוד לא קוראים)</span><input type="checkbox" data-kt="speak" data-id="'+k.id+'" id="ksp-'+k.id+'"'+(k.speak?' checked':'')+'></label><label class="toggle"><span>🔈 צלילים</span><input type="checkbox" data-kt="sound" data-id="'+k.id+'" id="ks-'+k.id+'"'+(k.sound!==false?' checked':'')+'></label><label class="toggle"><span>🌙 חגיגה רגועה (פחות קונפטי, בלי הבהובים)</span><input type="checkbox" data-kt="calm" data-id="'+k.id+'" id="kc-'+k.id+'"'+(k.calm?' checked':'')+'></label><label class="toggle"><span>🙈 להסתיר זמנית (לא מופיע במסך הראשי, בהתראות ובדוחות. הכוכבים, הכסף והמשימות נשמרים)</span><input type="checkbox" data-kt="hidden" data-id="'+k.id+'" id="kh-'+k.id+'"'+(isHidden(k)?' checked':'')+'></label>'+(isHidden(k)?'<label class="field"><span>להחזיר אוטומטית אחרי תאריך (לא חובה)</span><input type="date" data-kh="1" data-id="'+k.id+'" id="khu-'+k.id+'" value="'+esc(k.hideUntil||'')+'"></label>':'')+(cfg.kids.length>1?'<button class="btn small danger" data-act="kdel" data-id="'+k.id+'">הסרת הפרופיל</button>':'')+'</div>';}).join('');
   if(cfg.kids.length<4)h+='<button class="btn" data-act="kadd">+ הוספת ילד/ה</button>';
   return h;
 }
 function pSettings(){
-  return '<div class="card"><label class="field"><span>קוד הורה (4 ספרות)</span><input id="s-pin" data-sf="parentPin" value="'+esc(cfg.parentPin)+'" inputmode="numeric" maxlength="4"></label><div class="grid2"><label class="field"><span>ערך שובר למימוש (₪)</span><input id="s-val" data-sf="voucherValue" type="number" min="1" value="'+cfg.voucherValue+'" inputmode="numeric"></label><label class="field"><span>ערך יום מלא (₪)</span><input id="s-day" data-sf="dayValue" type="number" min="1" value="'+(cfg.dayValue||1)+'" inputmode="numeric"></label></div><p class="muted">כל יום שבו כל המשימות סומנו = כוכב ושקל אחד (או הערך שבחרת). אם מסירים סימון ממשימה אחרי שהיום הושלם, הכוכב והכסף של אותו יום נעלמים עד שמשלימים שוב. אפשר להוסיף, להפחית או לאפס כסף בלשונית הכסף.</p></div><div class="card"><h3>איפוס רשימות</h3><p class="muted">מחליף את כל המשימות של כל הילדים ברשימה המוצעת. הכוכבים והשוברים נשמרים.</p><button class="btn danger" data-act="resetlists">איפוס לרשימה המוצעת</button></div>'+(window.STANDALONE?'<div class="card"><h3>📱 חיבור טלפון של ילד/ה</h3><p class="muted">סורקים את הקוד עם המצלמה של הטלפון השני, או שולחים לו את הקישור. אחרי זה מוסיפים למסך הבית. לא לשתף את הקישור עם אנשים אחרים.</p><div id="qr" style="background:#fff;padding:12px;border-radius:12px;align-self:center"></div><input readonly id="joinlink" dir="ltr" value="'+esc(window.STANDALONE.joinLink)+'"><button class="btn" data-sa="copyjoin">העתקת הקישור</button><button class="btn small danger" data-sa="leave">ניתוק הטלפון הזה מהמשפחה</button></div>':'')+(db?'':'<p class="muted">מצב מקומי: הנתונים נשמרים רק במכשיר הזה.</p>');
+  return '<div class="card"><label class="field"><span>קוד הורה (4 ספרות)</span><input id="s-pin" data-sf="parentPin" value="'+esc(cfg.parentPin)+'" inputmode="numeric" maxlength="4"></label><div class="grid2"><label class="field"><span>ערך שובר למימוש (₪)</span><input id="s-val" data-sf="voucherValue" type="number" min="1" value="'+cfg.voucherValue+'" inputmode="numeric"></label><label class="field"><span>ערך יום מלא (₪)</span><input id="s-day" data-sf="dayValue" type="number" min="1" value="'+(cfg.dayValue||1)+'" inputmode="numeric"></label></div>'+
+    '<div class="grid2"><label class="field"><span>🎁 בונוס שבועי (₪, 0 = בלי)</span><input id="s-wb" data-sf="weekBonus" type="number" min="0" value="'+(+cfg.weekBonus||0)+'" inputmode="numeric"></label><label class="field"><span>ימים מלאים לבונוס (1–6)</span><input id="s-pn" data-sf="pointsNeeded" type="number" min="1" max="6" value="'+(Math.min(6,+cfg.pointsNeeded||6))+'" inputmode="numeric"></label></div>'+
+    '<p class="muted">כל יום שבו כל המשימות סומנו = כוכב ו־'+dayVal()+' ₪. מי שמגיע למספר הימים המלאים בשבוע מקבל גם את הבונוס השבועי (בשבוע עם חג או חופש צריך פחות ימים). אם מסירים סימון ממשימה, הכוכב והכסף של אותו יום נעלמים עד שמשלימים שוב.</p>'+
+    '<label class="toggle"><span>🎉 חגים = ימי חופש אוטומטיים (ראש השנה, כיפור, סוכות, פורים, פסח, שבועות)</span><input type="checkbox" id="s-hol" data-sft="holidays"'+(cfg.holidays!==false?' checked':'')+'></label></div>'+
+    '<div class="card"><h3>💾 גיבוי</h3><p class="muted">שומר קובץ עם כל ההגדרות, המשימות, הכוכבים והכסף. אפשר לשחזר ממנו בכל טלפון.</p><button class="btn" data-act="backup">⬇️ הורדת גיבוי</button><label class="btn">⬆️ שחזור מגיבוי<input type="file" id="restore" accept=".json,application/json" hidden></label></div>'+
+    '<div class="card"><h3>איפוס רשימות</h3><p class="muted">מחליף את כל המשימות של כל הילדים ברשימה המוצעת. הכוכבים והשוברים נשמרים.</p><button class="btn danger" data-act="resetlists">איפוס לרשימה המוצעת</button></div>'+
+    (window.STANDALONE?'<div class="card"><h3>📱 חיבור טלפון של ילד/ה</h3><p class="muted">סורקים את הקוד עם המצלמה של הטלפון השני, או שולחים לו את הקישור. אחרי זה מוסיפים למסך הבית. לא לשתף את הקישור עם אנשים אחרים.</p><div id="qr" style="background:#fff;padding:12px;border-radius:12px;align-self:center"></div><input readonly id="joinlink" dir="ltr" value="'+esc(window.STANDALONE.joinLink)+'"><button class="btn" data-sa="copyjoin">העתקת הקישור</button><button class="btn small danger" data-sa="leave">ניתוק הטלפון הזה מהמשפחה</button></div>':'')+
+    '<p class="muted">🤫 בטלפון של ילד/ה (שבו אזור ההורים מוסתר): לחיצה ארוכה של 3 שניות על ⭐ למעלה פותחת את קוד ההורה.</p>'+(db?'':'<p class="muted">מצב מקומי: הנתונים נשמרים רק במכשיר הזה.</p>');
 }
 
 /* ---------- events ---------- */
@@ -778,7 +900,7 @@ document.addEventListener('click',function(ev){
     case 'timer': startTimer(id); break;
     case 'tpause': if(tm){tm.run=!tm.run;tm.last=Date.now();b.textContent=tm.run?'⏸ עצירה':'▶️ המשך';} break;
     case 'tdone': var tid=tm&&tm.id;closeModal();if(tid){var p0=P(view.kidId);if((p0.done[dkey(new Date())]||[]).indexOf(tid)<0)toggleTask(tid);} break;
-    case 'mascot': var m=document.getElementById('mascot');if(m){var kk=kidById(view.kidId),pp=P(kk.id);m.classList.remove('bounce','spin','wig');void m.offsetWidth;m.classList.add(['bounce','spin','wig'][Math.floor(Math.random()*3)]);if(kk.sound!==false&&!kk.calm)tone([[440,660],[523,784],[392,587,880]][Math.floor(Math.random()*3)],0.2,0.1);if(!kk.calm)confetti(12,true);var bb=document.getElementById('bub');if(bb){bb.textContent=((pp.pet&&pp.pet.name)?pp.pet.name+': ':'')+PET_SAY[Math.floor(Math.random()*PET_SAY.length)];bb.hidden=false;clearTimeout(window._bt);window._bt=setTimeout(function(){bb.hidden=true;},2600);}} break;
+    case 'mascot': var m=document.getElementById('mascot');if(m){var kk=kidById(view.kidId),pp=P(kk.id);m.classList.remove('bounce','spin','wig');void m.offsetWidth;m.classList.add(['bounce','spin','wig'][Math.floor(Math.random()*3)]);if(kk.sound!==false&&!kk.calm)tone([[440,660],[523,784],[392,587,880]][Math.floor(Math.random()*3)],0.2,0.1);if(!kk.calm)confetti(12,true);var bb=document.getElementById('bub');if(bb){bb.textContent=((pp.pet&&pp.pet.name)?pp.pet.name+': ':'')+petLine(kk);bb.hidden=false;clearTimeout(window._bt);window._bt=setTimeout(function(){bb.hidden=true;},2600);}} break;
     case 'petname': openModal('<h2>איך קוראים לחבר שלי?</h2><input id="petn" maxlength="12" style="font-size:22px;padding:10px;width:100%;text-align:center" value="'+esc((P(view.kidId).pet&&P(view.kidId).pet.name)||'')+'"><button class="btn primary block" data-act="petsave">שמור 💛</button>','center'); break;
     case 'petsave': var ni=document.getElementById('petn'),p2=clone(P(view.kidId));p2.done=p2.done||{};p2.complete=p2.complete||{};p2.ledger=p2.ledger||[];p2.pet={name:(ni&&ni.value||'').trim().slice(0,12)};saveProg(view.kidId,p2);closeModal();render(); break;
     case 'close': closeModal(); break;
@@ -791,7 +913,8 @@ document.addEventListener('click',function(ev){
     case 'pd': view.pd=+b.dataset.d; render(); break;
     case 'new': editor(null); break;
     case 'edit': editor(curTask(id)); break;
-    case 'del': var t=curTask(id);confirmBox('למחוק את "'+(t?t.t:'')+'"?','מחיקה',function(){mutateDay(function(l){return l.filter(function(x){return x.id!==id;});});render();}); break;
+    case 'newonce': editor(null,true); break;
+    case 'del': var t=curTask(id),prevD=clone(cfg);mutateDay(function(l){return l.filter(function(x){return x.id!==id;});});render();toastUndo('נמחק: '+(t?t.t:''),function(){saveCfg(prevD);render();}); break;
     case 'pickemoji': document.getElementById('f-e').value=b.dataset.e;document.querySelectorAll('.emojis button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));}); break;
     case 'lib': libModal(); break;
     case 'libadd': var g=LIBRARY[+b.dataset.g],it=g.items[+b.dataset.i];mutateDay(function(l){l.push(mkTask(it[0],it[1],g.p,'',it[2]));return l;});b.style.opacity='.45';toast('נוסף: '+it[1]); break;
@@ -805,38 +928,86 @@ document.addEventListener('click',function(ev){
     case 'spend': var pk=P(id);if(balance(pk)<cfg.voucherValue){toast('אין מספיק בשוברים');break;}ledgerAdd(id,-cfg.voucherValue,'שימוש בשובר'); break;
     case 'adj': var v=Math.abs(parseFloat(document.getElementById('amt-'+id).value));if(!v){toast('כתבו סכום');break;}var note=document.getElementById('note-'+id).value.trim();ledgerAdd(id,v*(+b.dataset.sign),note||(b.dataset.sign==='1'?'הוספה ידנית':'הורדה ידנית')); break;
     case 'zero': var bal=balance(P(id));if(!bal){toast('היתרה כבר 0');break;}confirmBox('לאפס את היתרה של '+kidById(id).name+'?','איפוס',function(){ledgerAdd(id,-bal,'איפוס');}); break;
-    case 'wk': view.wo=Math.min(0,(view.wo||0)+(+b.dataset.o)); render(); break;
-    case 'hday':
-      var pp=clone(P(id));pp.done=pp.done||{};pp.complete=pp.complete||{};pp.ledger=pp.ledger||[];var key=b.dataset.k;
-      if(pp.complete[key]){revokeDay(pp,key);}else{pp.complete[key]=true;awardDay(pp,key,kidById(id));toast('נוסף '+dayVal()+' ₪');}
-      saveProg(id,pp);render(); break;
+    case 'wk': view.wo=Math.min(8,(view.wo||0)+(+b.dataset.o)); render(); break;
+    case 'wk0': view.wo=0; render(); break;
+    case 'hday': dayModal(id,b.dataset.k); break;
+    case 'doff': (function(){var k=kidById(id),p=normP(clone(P(id))),v=b.dataset.v,key=b.dataset.k,td=dkey(new Date());var to=(document.getElementById('offto')||{}).value||key,keys=[key],d=dateFromKey(key);
+      while(dkey(d)<to&&keys.length<90){d=addDays(d,1);keys.push(dkey(d));}
+      keys.forEach(function(kk){if(v)p.off[kk]=v;else delete p.off[kk];if(kk<=td)settle(p,k,kk);weekBonus(p,k,kk);});
+      saveProg(id,p);render();dayModal(id,key);if(keys.length>1)toast('עודכנו '+keys.length+' ימים');})(); break;
+    case 'dforce': (function(){var k=kidById(id),p=normP(clone(P(id))),key=b.dataset.k;if(b.dataset.v)p.forced[key]=b.dataset.v;else delete p.forced[key];settle(p,k,key);saveProg(id,p);render();dayModal(id,key);})(); break;
+    case 'dtask': (function(){var k=kidById(id),p=normP(clone(P(id))),key=b.dataset.k,t=b.dataset.t;var l=p.done[key]||(p.done[key]=[]),j=l.indexOf(t);
+      if(j>=0&&(p.pend[key]||[]).indexOf(t)>=0)unpend(p,key,t);else if(j>=0)l.splice(j,1);else l.push(t);
+      settle(p,k,key);saveProg(id,p);render();dayModal(id,key);})(); break;
+    case 'apok': case 'apno': (function(){var k=kidById(id),p=normP(clone(P(id))),key=b.dataset.k,t=b.dataset.t;unpend(p,key,t);if(a==='apno'){var l=p.done[key]||[],j=l.indexOf(t);if(j>=0)l.splice(j,1);}
+      var res=settle(p,k,key);saveProg(id,p);render();toast(a==='apok'?(res==='day'||res==='week'?'אושר! '+k.name+' קיבל/ה כוכב ⭐':'אושר ✓'):'הסימון הוסר');})(); break;
+    case 'undo': if(undoFn){var uf=undoFn;undoFn=null;uf();}var te=b.closest('.toast');if(te)te.remove(); break;
+    case 'say': var st=tasksOn(view.kidId,dkey(new Date())).find(function(x){return x.id===id;});if(st)speak(st.t); break;
+    case 'kg': var cg=clone(cfg);kidOf(cg,id).g=b.dataset.g;if(!b.dataset.g)delete kidOf(cg,id).g;saveCfg(cg);render(); break;
+    case 'odel': var pv=clone(cfg),co=clone(cfg),ek=co.extra[view.pk];ek[b.dataset.k]=(ek[b.dataset.k]||[]).filter(function(x){return x.id!==id;});pruneExtra(ek);saveCfg(co);render();toastUndo('נמחק',function(){saveCfg(pv);render();}); break;
+    case 'rnew': rotModal(null); break;
+    case 'redit': rotModal((cfg.rot||[]).find(function(x){return x.id===id;})); break;
+    case 'rdel': var pr0=clone(cfg),cr=clone(cfg);cr.rot=(cr.rot||[]).filter(function(x){return x.id!==id;});saveCfg(cr);render();toastUndo('התורנות נמחקה',function(){saveCfg(pr0);render();}); break;
+    case 'prizeadd': (function(){var n=document.getElementById('pz-n').value.trim(),c=parseInt(document.getElementById('pz-c').value,10),e=document.getElementById('pz-e').value.trim()||'🎁';if(!n||!(c>=1)){toast('כתבו שם ומחיר');return;}var cp=clone(cfg);cp.prizes=cp.prizes||[];cp.prizes.push({id:uid(),e:e,n:n,c:c});saveCfg(cp);render();toast('נוסף לחנות');})(); break;
+    case 'prizedel': var pz0=clone(cfg),cz=clone(cfg);cz.prizes=(cz.prizes||[]).filter(function(x){return x.id!==id;});saveCfg(cz);render();toastUndo('הפרס נמחק',function(){saveCfg(pz0);render();}); break;
+    case 'buy': (function(){var x=(cfg.prizes||[]).find(function(z){return z.id===id;});if(!x)return;var k=kidById(view.kidId),bal=balance(P(k.id));
+      if(bal>=x.c)openModal('<div class="big" style="font-size:72px">'+esc(x.e)+'</div><h2>לקנות '+esc(x.n)+'?</h2><p>זה עולה '+x.c+' ₪. יישאר לך '+(bal-x.c)+' ₪.</p><button class="btn primary block" data-act="buyok" data-id="'+x.id+'">כן, לקנות! 🛍️</button><button class="btn block" data-act="close">לא עכשיו</button>','center');
+      else openModal('<div class="big" style="font-size:72px">'+esc(x.e)+'</div><h2>חסרים עוד '+(x.c-bal)+' ₪</h2><p>'+esc(x.n)+' עולה '+x.c+' ₪. עוד קצת ימים מלאים ⭐</p><button class="btn primary block" data-act="goalset" data-id="'+x.id+'">🎯 לשים כמטרה שלי</button><button class="btn block" data-act="close">סגירה</button>','center');})(); break;
+    case 'buyok': (function(){var x=(cfg.prizes||[]).find(function(z){return z.id===id;}),k=kidById(view.kidId),p=normP(clone(P(k.id)));if(!x||balance(p)<x.c)return closeModal();var tk=dkey(new Date());
+      p.ledger.push({id:uid(),d:tk,a:-x.c,n:'קנייה: '+x.n});p.orders.push({id:uid(),d:tk,e:x.e,n:x.n,c:x.c});if(p.goal&&p.goal.pid===x.id)delete p.goal;saveProg(k.id,p);closeModal();sfx('day',k);confetti(k.calm?30:120,k.calm);praise(G(k,'תתחדש!','תתחדשי!','תתחדש/י!')+' 🎉');})(); break;
+    case 'goalset': (function(){var x=(cfg.prizes||[]).find(function(z){return z.id===id;}),k=kidById(view.kidId),p=normP(clone(P(k.id)));p.goal={pid:x.id,e:x.e,n:x.n,a:x.c};saveProg(k.id,p);closeModal();toast('🎯 המטרה החדשה: '+x.n);})(); break;
+    case 'goalp': (function(){var n=document.getElementById('gn-'+id).value.trim(),a2=parseInt(document.getElementById('ga-'+id).value,10);if(!n||!(a2>=1)){toast('כתבו מטרה וסכום');return;}var p=normP(clone(P(id)));p.goal={e:'🎯',n:n,a:a2};saveProg(id,p);render();toast('נשמר');})(); break;
+    case 'goalclr': var pg=normP(clone(P(id)));delete pg.goal;saveProg(id,pg);render(); break;
+    case 'ordgive': case 'ordundo': (function(){var p=normP(clone(P(id))),o=p.orders.find(function(x){return x.id===b.dataset.o;});if(!o)return;
+      if(a==='ordgive')o.given=dkey(new Date());else{p.orders=p.orders.filter(function(x){return x!==o;});p.ledger.push({id:uid(),d:dkey(new Date()),a:o.c,n:'ביטול קנייה: '+o.n});}
+      p.orders=p.orders.filter(function(x){return !x.given||x.given>=dkey(addDays(new Date(),-60));});saveProg(id,p);render();})(); break;
+    case 'backup': (function(){var data={app:'kochavei-hayom',at:new Date().toISOString(),cfg:cfg,prog:prog};var bl=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});var u=URL.createObjectURL(bl),ae=document.createElement('a');ae.href=u;ae.download='kochavei-hayom-'+dkey(new Date())+'.json';document.body.appendChild(ae);ae.click();ae.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);})(); break;
     case 'kcolor': var c1=clone(cfg);kidOf(c1,id).color=b.dataset.c;saveCfg(c1);render(); break;
     case 'kmascot': var c2=clone(cfg);kidOf(c2,id).mascot=b.dataset.m;saveCfg(c2);render(); break;
     case 'kadd': var c3=clone(cfg);var nid='k'+uid();var first=c3.kids[0];c3.kids.push({id:nid,name:'ילד '+(c3.kids.length+1),pin:String(100+Math.floor(Math.random()*900)),color:COLORS[c3.kids.length%COLORS.length],mascot:'moon',calm:false,sound:true,wake:'06:45',sleep:'20:30'});c3.schedule[nid]=first?clone(c3.schedule[first.id]||defaultSchedule()):defaultSchedule();saveCfg(c3);render();toast('נוסף פרופיל חדש. בדקו את הקוד שלו.'); break;
-    case 'kdel': confirmBox('להסיר את '+kidById(id).name+'?','הסרה',function(){var c4=clone(cfg);c4.kids=c4.kids.filter(function(k){return k.id!==id;});delete c4.schedule[id];saveCfg(c4);view.pk=null;render();}); break;
+    case 'kdel': confirmBox('להסיר את '+kidById(id).name+'?','הסרה',function(){var pk0=clone(cfg),c4=clone(cfg);c4.kids=c4.kids.filter(function(k){return k.id!==id;});delete c4.schedule[id];saveCfg(c4);view.pk=null;render();toastUndo('הפרופיל הוסר',function(){saveCfg(pk0);render();});}); break;
     case 'resetlists': confirmBox('להחליף את כל הרשימות ברשימה המוצעת?','איפוס',function(){var c5=clone(cfg);c5.kids.forEach(function(k){c5.schedule[k.id]=defaultSchedule();});saveCfg(c5);render();}); break;
   }
 });
 function kidOf(c,id){return c.kids.find(function(k){return k.id===id;});}
 document.addEventListener('change',function(ev){
   var el=ev.target;
+  if(el.id==='restore'){var fl=el.files&&el.files[0];if(!fl)return;var rd=new FileReader();rd.onload=function(){var data;try{data=JSON.parse(rd.result);}catch(e){data=null;}el.value='';
+      if(!data||!data.cfg||!data.cfg.kids){toast('הקובץ לא נראה כמו גיבוי של כוכבי היום');return;}
+      confirmBox('לשחזר את הגיבוי מ־'+(data.at?new Date(data.at).toLocaleDateString('he-IL'):'?')+'? כל הנתונים הנוכחיים יוחלפו.','שחזור',function(){saveCfg(data.cfg);Object.keys(data.prog||{}).forEach(function(id){saveProg(id,data.prog[id]);});render();toast('הגיבוי שוחזר');});};rd.readAsText(fl);return;}
+  if(el.dataset.sft){var cs=clone(cfg);cs[el.dataset.sft]=el.checked;saveCfg(cs);reconcileAll();render();toast('נשמר');return;}
   if(el.dataset.kf){var v=el.value.trim();if(el.dataset.kf==='pin'&&!/^\d{3}$/.test(v)){toast('הקוד צריך 3 ספרות');return;}if(!v)return;var c=clone(cfg);kidOf(c,el.dataset.id)[el.dataset.kf]=v;saveCfg(c);toast('נשמר');}
   else if(el.dataset.kt){var c2=clone(cfg),kk=kidOf(c2,el.dataset.id);kk[el.dataset.kt]=el.checked;if(el.dataset.kt==='hidden'){delete kk.hideUntil;saveCfg(c2);render();toast(el.checked?kk.name+' מוסתר/ת. הנתונים נשמרים':kk.name+' חזר/ה למסך הראשי');return;}saveCfg(c2);}
   else if(el.dataset.kh){var c4=clone(cfg),kh=kidOf(c4,el.dataset.id);if(el.value)kh.hideUntil=el.value;else delete kh.hideUntil;saveCfg(c4);render();toast('נשמר');}
   else if(el.dataset.sf){var f=el.dataset.sf,val=el.value.trim();var c3=clone(cfg);
     if(f==='parentPin'){if(!/^\d{4}$/.test(val)){toast('הקוד צריך 4 ספרות');return;}c3.parentPin=val;}
-    else{var n=parseInt(val,10);if(!(n>=1)){toast('מספר לא תקין');return;}if(f==='pointsNeeded')n=Math.min(6,n);c3[f]=n;}
+    else{var n=parseInt(val,10);if(!(n>=1)&&!(f==='weekBonus'&&n===0)){toast('מספר לא תקין');return;}if(f==='pointsNeeded')n=Math.min(6,n);c3[f]=n;}
     saveCfg(c3);toast('נשמר');}
 });
 document.addEventListener('submit',function(ev){
+  if(ev.target.id==='rform'){ev.preventDefault();
+    var rx={e:document.getElementById('r-e').value.trim()||'⭐',t:document.getElementById('r-t').value.trim(),p:document.getElementById('r-p').value,mode:document.getElementById('r-m').value,ap:document.getElementById('r-ap').checked?1:0,
+      days:[].map.call(document.querySelectorAll('.r-d:checked'),function(x){return +x.value;}),kids:[].map.call(document.querySelectorAll('.r-k:checked'),function(x){return x.value;})};
+    if(!rx.t)return;if(!rx.days.length){toast('בחרו לפחות יום אחד');return;}if(rx.kids.length<2){toast('בחרו לפחות 2 ילדים');return;}
+    var cr=clone(cfg);cr.rot=cr.rot||[];if(view.rotId){var ox=cr.rot.find(function(x){return x.id===view.rotId;});if(ox)Object.assign(ox,rx);}else{rx.id=uid();cr.rot.push(rx);}
+    saveCfg(cr);closeModal();return;}
   if(ev.target.id!=='tform')return;ev.preventDefault();
-  var t={e:document.getElementById('f-e').value.trim()||'⭐',t:document.getElementById('f-t').value.trim(),p:document.getElementById('f-p').value,h:document.getElementById('f-h').value,m:Math.max(0,Math.min(120,parseInt(document.getElementById('f-m').value,10)||0))};
-  if(!t.t)return;var eid=view.editId;
-  mutateDay(function(l){if(eid){var x=l.find(function(y){return y.id===eid;});if(x){x.e=t.e;x.t=t.t;x.p=t.p;x.h=t.h;x.m=t.m;}}else{t.id=uid();l.push(t);}return l;});
-  closeModal();
+  var t={e:document.getElementById('f-e').value.trim()||'⭐',t:document.getElementById('f-t').value.trim(),p:document.getElementById('f-p').value,h:document.getElementById('f-h').value,m:Math.max(0,Math.min(120,parseInt(document.getElementById('f-m').value,10)||0)),ap:document.getElementById('f-ap').checked?1:0};
+  if(!t.t)return;var eid=view.editId,c=clone(cfg);c.schedule[view.pk]=c.schedule[view.pk]||{};var sc=c.schedule[view.pk];
+  if(eid){var all=document.getElementById('f-all').checked,old=view.editOld;
+    Object.keys(sc).forEach(function(d){(sc[d]||[]).forEach(function(x){if(x.id===eid||(all&&x.t===old)){x.e=t.e;x.t=t.t;x.p=t.p;x.h=t.h;x.m=t.m;x.ap=t.ap;}});});}
+  else{var date=document.getElementById('f-date').value,days=[].map.call(document.querySelectorAll('.f-d:checked'),function(x){return x.value;});
+    if(date){c.extra=c.extra||{};var ek=c.extra[view.pk]=c.extra[view.pk]||{};pruneExtra(ek);(ek[date]=ek[date]||[]).push(Object.assign({id:uid()},t));toast('נוסף ליום '+fmtKey(date));}
+    else{if(!days.length){toast('בחרו לפחות יום אחד, או תאריך');return;}days.forEach(function(d){(sc[d]=sc[d]||[]).push(Object.assign({},t,{id:uid()}));});if(days.length>1)toast('נוסף ל־'+days.length+' ימים');}}
+  saveCfg(c);closeModal();
 });
 $ov.addEventListener('click',function(ev){if(ev.target===$ov&&!tm)closeModal();});
-document.addEventListener('keydown',function(ev){if(view.screen==='pin'){if(/^\d$/.test(ev.key))onKey(ev.key);else if(ev.key==='Backspace')onKey('back');}if(ev.key==='Escape'&&!$ov.hidden)closeModal();});
+document.addEventListener('keydown',function(ev){if(view.screen==='pin'){if(/^\d$/.test(ev.key))onKey(ev.key);else if(ev.key==='Backspace')onKey('back');}if(ev.key==='Escape'&&!$ov.hidden&&!view.modalLock&&!tm)closeModal();});
+/* hidden way into the parent area on a kid's phone: hold the ⭐ logo for 2.5 s */
+var lpT=null;
+document.addEventListener('pointerdown',function(ev){if(!ev.target.closest||!ev.target.closest('.brand .logo'))return;clearTimeout(lpT);lpT=setTimeout(function(){lpT=null;if(!cfg)return;if(!$ov.hidden)closeModal();stopTimer();view={screen:'pin',pinFor:'parent',pin:''};render();},2500);});
+['pointerup','pointercancel'].forEach(function(e){document.addEventListener(e,function(){clearTimeout(lpT);});});
+document.addEventListener('contextmenu',function(ev){if(ev.target.closest&&ev.target.closest('.brand .logo'))ev.preventDefault();});
 
 /* idle lock: back to profiles after 5 min without touch */
 function resetIdle(){clearTimeout(idleT);idleT=setTimeout(function(){if(view.screen!=='home'&&!tm){if(!$ov.hidden)closeModal();view={screen:'home'};render();}},IDLE_MS);}
@@ -848,7 +1019,7 @@ var lastDay=dkey(new Date());setInterval(function(){var d=dkey(new Date());if(d!
 var alarmIv=null,fired={};
 function alarmStop(){if(alarmIv){clearInterval(alarmIv);alarmIv=null;}}
 function checkAlarms(){if(!cfg||!cfg.kids)return;var n=nowMins(),today=dkey(new Date());var hits={wake:[],sleep:[]};
-  visKids().forEach(function(k){['wake','sleep'].forEach(function(t){var m=mins(k[t]);var id=today+t+k.id;if(m!=null&&n>=m&&n<m+2&&!fired[id]){fired[id]=true;hits[t].push(k);}});});
+  visKids().forEach(function(k){['wake','sleep'].forEach(function(t){if(t==='wake'&&offInfo(k.id,today))return;var m=mins(k[t]);var id=today+t+k.id;if(m!=null&&n>=m&&n<m+2&&!fired[id]){fired[id]=true;hits[t].push(k);}});});
   ['wake','sleep'].forEach(function(t){if(!hits[t].length||tm)return;var names=hits[t].map(function(k){return esc(k.name);}).join(', ');
     openModal(t==='wake'?'<div class="big">☀️</div><h1>בוקר טוב '+names+'!</h1><p>זמן לקום. המשימות של היום מחכות לכם.</p><button class="btn primary block" data-act="alarm-off">קמתי! ☀️</button>':'<div class="big">🌙</div><h1>שעת שינה, '+names+'</h1><p>לילה טוב. מחר יום חדש עם כוכבים חדשים ⭐</p><button class="btn primary block" data-act="alarm-off">לילה טוב 🌙</button>','center cele',true);
     alarmStop();var c=0;var play=function(){if(t==='wake')tone([523,659,784,659,523],0.3,0.22);else tone([392,330,262],0.6,0.45);};

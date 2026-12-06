@@ -1,0 +1,16 @@
+rules_version = '2';
+// Regras sugeridas para o Firestore do "כוכבי היום".
+// Cada família fica em families/<id aleatório de 36 caracteres>.
+// Só quem conhece esse id (o link de convite) consegue ler/escrever.
+// Ninguém consegue listar as famílias para descobrir ids.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /families/{fam}/app/{doc} {
+      allow read, write: if fam.size() >= 32 && doc == 'config';
+    }
+    match /families/{fam}/progress/{kid} {
+      allow read, write: if fam.size() >= 32 && kid.size() <= 40;
+    }
+    // qualquer outro caminho (incluindo listar /families) é negado
+  }
+}

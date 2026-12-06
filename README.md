@@ -1,1 +1,28 @@
-# kochavei-hayom
+# כוכבי היום
+
+App (PWA) de rotina diária para crianças: tarefas do dia, estrelas, mesada, figurinhas e um bichinho que cresce.
+
+## Funcionalidades
+
+**Crianças**
+- Lista de tarefas do dia (manhã / depois da escola / noite opcional), "próxima tarefa", timer e horário.
+- 🔊 Leitura em voz alta das tarefas (ativar por criança em ילדים).
+- Estrela + dinheiro por dia completo, bônus semanal opcional, sequência 🔥, figurinhas, bichinho.
+- 🛍️ Lojinha de prêmios e 🎯 meta de poupança.
+- Textos no masculino/feminino/neutro conforme escolhido para cada criança.
+
+**Pais** (código de 4 dígitos)
+- 📋 Tarefas por dia da semana (escolher vários dias ao criar), tarefas só para uma data 📌, 🔄 revezamento entre irmãos, ✅ tarefas que precisam de aprovação.
+- 🎁 Dinheiro, loja de prêmios, pedidos a entregar, metas.
+- 📅 Histórico: tocar num dia para ver/marcar tarefas, dar/tirar estrela, marcar 🏖️ folga ou 🤒 doença (também com antecedência e em intervalo de datas).
+- 📊 Relatório: últimas 4 semanas, humor, tarefas mais esquecidas.
+- 👧 Crianças: nome, código, cor, bichinho, sons, voz, gênero, 🙈 esconder temporariamente (com data de volta).
+- ⚙️ Valores, bônus semanal, 🎉 feriados judaicos automáticos (calendário hebraico do navegador), 💾 backup e restauração, ↩ desfazer depois de apagar.
+- No celular da criança a área dos pais fica escondida: segurar o ⭐ do topo por ~3 segundos abre o código dos pais.
+
+## Segurança
+
+Os dados ficam no Firestore em `families/<id>`. Publique as regras de `firestore.rules`
+(Firebase Console → Firestore → Rules) para que ninguém consiga listar famílias.
+O link de convite dá acesso total à família: não compartilhe fora de casa.
+Os códigos (PIN) protegem contra as crianças, não contra quem tem o link.
