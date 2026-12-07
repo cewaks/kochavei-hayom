@@ -8,6 +8,10 @@ App (PWA) de rotina diária para crianças: tarefas do dia, estrelas, mesada, fi
 - Lista de tarefas do dia (manhã / depois da escola / noite opcional), "próxima tarefa", timer e horário.
 - 🔊 Leitura em voz alta das tarefas (ativar por criança em ילדים).
 - Estrela + dinheiro por dia completo, bônus semanal opcional, sequência 🔥, figurinhas, bichinho.
+- 📖 Álbum de adesivos com 9 páginas temáticas (9 adesivos cada) e 3 raridades:
+  comum (todo dia completo), 💎 rara (a cada 3 dias seguidos, ou 15% de sorte) e ✨ brilhante (semana perfeita).
+  Página completa dá um bônus em ₪ (padrão 3 ₪, configurável em ⚙️). Adesivos novos vão para a página mais
+  perto de ser completada e não se repetem enquanto faltar algum daquela raridade.
 - 🛍️ Lojinha de prêmios e 🎯 meta de poupança.
 - Textos no masculino/feminino/neutro conforme escolhido para cada criança.
 
