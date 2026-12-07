@@ -16,6 +16,9 @@ App (PWA) de rotina diária para crianças: tarefas do dia, estrelas, mesada, fi
 - Textos no masculino/feminino/neutro conforme escolhido para cada criança.
 
 **Pais** (código de 4 dígitos)
+- ✅ **Aprovação do dia** (ligada por padrão, desliga em ⚙️): quando a criança marca todas as tarefas, o dia fica
+  ⏳ esperando. Um dos pais confere (🔍 abre o dia, dá para desmarcar o que não foi feito) e aprova; só então vêm
+  a estrela, o dinheiro e o adesivo. A criança vê a comemoração assim que o dia é aprovado.
 - 📋 Tarefas por dia da semana (escolher vários dias ao criar), tarefas só para uma data 📌, 🔄 revezamento entre irmãos, ✅ tarefas que precisam de aprovação.
 - 🎁 Dinheiro, loja de prêmios, pedidos a entregar, metas.
 - 📅 Histórico: tocar num dia para ver/marcar tarefas, dar/tirar estrela, marcar 🏖️ folga ou 🤒 doença (também com antecedência e em intervalo de datas).

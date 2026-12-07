@@ -586,7 +586,7 @@ function setKidColor(kid){var c=kid&&kid.color||'#2E86C1';document.documentEleme
 var OFFS={vac:['🏖️','יום חופש'],sick:['🤒','יום מחלה']};
 function dateFromKey(k){var a=String(k).split('-');return new Date(+a[0],+a[1]-1,+a[2],12);}
 function fmtKey(k){return fmtD(dateFromKey(k));}
-function normP(p){p=p||{};['done','complete','pend','forced','off','mood'].forEach(function(f){p[f]=p[f]||{};});p.ledger=p.ledger||[];p.stickers=p.stickers||[];p.orders=p.orders||[];return p;}
+function normP(p){p=p||{};['done','complete','pend','forced','off','mood','dayOk'].forEach(function(f){p[f]=p[f]||{};});p.ledger=p.ledger||[];p.stickers=p.stickers||[];p.orders=p.orders||[];return p;}
 var ROT_EPOCH=new Date(2024,0,7,12);
 function rotWho(r,key){var ks=(r.kids||[]).filter(function(id){var k=kidById(id);return k&&!isHidden(k);});if(!ks.length)return null;
   var d=dateFromKey(key),days=(r.days||[]).slice().sort();var w=Math.round((weekStart(d)-ROT_EPOCH)/(7*864e5));
@@ -615,10 +615,13 @@ function weekBonus(p,k,key){var b=+cfg.weekBonus||0,ws=weekStart(dateFromKey(key
   if(has&&!ok)p.ledger=p.ledger.filter(function(e){return e.w!==wk;});return false;}
 /* decides if a day has its star: parent override > day off (no change) > all required tasks approved */
 function settle(p,k,key){normP(p);var f=p.forced[key],c=!!p.complete[key],want;
-  if(f==='on')want=true;else if(f==='off')want=false;else if(offInfo(k.id,key,p))want=c;else want=dayInfo(k,p,key).all;
+  if(f==='on')want=true;else if(f==='off')want=false;else if(offInfo(k.id,key,p))want=c;else want=dayInfo(k,p,key).all&&(c||!needDayOk()||!!p.dayOk[key]);
   if(want===c)return '';
   if(want){p.complete[key]=true;awardDay(p,key,k);return weekBonus(p,k,key)?'week':'day';}
   revokeDay(p,key);weekBonus(p,k,key);return 'rev';}
+function needDayOk(){return cfg.dayApproval!==false;}
+/* all required tasks marked, day not yet won: waiting for the parent to check */
+function waitingDay(k,p,key){if(!needDayOk()||p.complete[key]||offInfo(k.id,key,p))return false;var di=dayInfo(k,p,key);return di.rq.length>0&&di.marked>=di.rq.length;}
 function unpend(p,key,id){var l=p.pend[key];if(!l)return;var i=l.indexOf(id);if(i>=0)l.splice(i,1);if(!l.length)delete p.pend[key];}
 function pruneExtra(ek){var lim=dkey(addDays(new Date(),-30));Object.keys(ek).forEach(function(k){if(k<lim||!(ek[k]||[]).length)delete ek[k];});}
 function speak(text){try{if(!window.speechSynthesis)return toast('אין הקראה במכשיר הזה');var u=new SpeechSynthesisUtterance(text);u.lang='he-IL';u.rate=0.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
@@ -739,10 +742,10 @@ function renderKid(){
     var nextT=rq.find(function(t){return !done.has(t.id);});
     if(nextT){
       html+='<button class="next" data-act="toggle" data-id="'+nextT.id+'"><span class="ne" aria-hidden="true">'+esc(nextT.e)+'</span><span><span class="nl">המשימה הבאה · '+di.marked+' מתוך '+rq.length+' בוצעו</span><br><span class="nt">'+esc(nextT.t)+'</span></span></button>';
-    } else if(di.all){
+    } else if(p.complete[tk]){
       html+='<div class="alldone"><div class="big">🏆</div><h2>סיימת את כל המשימות של היום!</h2><span>קיבלת כוכב ⭐</span></div>';
     } else if(rq.length){
-      html+='<div class="alldone" style="background:var(--star-soft)"><div class="big">⏳</div><h2>סימנת הכול!</h2><span>מחכים לאישור של אבא/אמא, ואז מקבלים כוכב ⭐</span></div>';
+      html+='<div class="alldone" style="background:var(--star-soft)"><div class="big">⏳</div><h2>'+G(k,'סימנת הכול! כל הכבוד','סימנת הכול! כל הכבוד','סימנת הכול! כל הכבוד')+'</h2><span>עכשיו אבא/אמא בודקים שבאמת הכול נעשה, ואז מקבלים כוכב ⭐</span></div>';
     }
     PERIODS.forEach(function(pr){var list=tasks.filter(function(t){return (t.p||'morning')===pr.k;});if(!list.length)return;
       if(pr.k==='afternoon'&&tasks.some(function(t){return (t.p||'morning')==='morning';}))html+='<div class="school" role="separator">🏫 עכשיו בבית הספר 📚✏️</div>';
@@ -755,6 +758,7 @@ function renderKid(){
   }
   html+=shopHtml(k,p);
   $app.innerHTML=html;
+  var pl=P(k.id);if(pl.complete&&pl.complete[tk]&&pl.celeb!==tk&&$ov.hidden){var q=normP(clone(pl));q.celeb=tk;saveProg(k.id,q);var ck=q.ledger.some(function(e){return e.w&&e.d===tk;})?'week':'day';setTimeout(function(){if(view.screen==='kid'&&view.kidId===k.id)celebrate(ck,k,-1,q);},60);}
 }
 function shopHtml(k,p){var pr=cfg.prizes||[],bal=balance(p);var wait=p.orders.filter(function(o){return !o.given;});
   if(!pr.length&&!wait.length)return '';
@@ -768,11 +772,13 @@ function toggleTask(id){
   var list=p.done[tk]||(p.done[tk]=[]);var tt=tasksOn(k.id,tk).find(function(x){return x.id===id;});
   var beforeLv=dayStage(k,p);
   var i=list.indexOf(id);
-  if(i>=0){list.splice(i,1);unpend(p,tk,id);var rv=settle(p,k,tk);saveProg(k.id,p);render();if(rv==='rev')toast(G(k,'הכוכב והשקל של היום חוזרים כשתסיים הכול שוב','הכוכב והשקל של היום חוזרים כשתסיימי הכול שוב','הכוכב והשקל של היום חוזרים כשמסיימים הכול שוב'));return;}
+  if(i>=0){list.splice(i,1);unpend(p,tk,id);delete p.dayOk[tk];var rv=settle(p,k,tk);saveProg(k.id,p);render();if(rv==='rev')toast(G(k,'הכוכב והשקל של היום חוזרים כשתסיים הכול שוב','הכוכב והשקל של היום חוזרים כשתסיימי הכול שוב','הכוכב והשקל של היום חוזרים כשמסיימים הכול שוב'));return;}
   list.push(id);if(tt&&tt.ap)(p.pend[tk]=p.pend[tk]||[]).push(id);
   var res=settle(p,k,tk),kind=res==='week'?'week':res==='day'?'day':'task';
   var afterLv=dayStage(k,p);
+  if(kind!=='task')p.celeb=tk;
   saveProg(k.id,p);render();
+  if(kind==='task'&&waitingDay(k,p,tk)){sfx('day',k);confetti(k.calm?20:60,true);openModal('<div class="big">📋</div><h1>'+G(k,'סיימת הכול!','סיימת הכול!','סיימת הכול!')+'</h1><p>שלחנו לאבא/אמא לבדוק. כשהם יאשרו תקבל/י את הכוכב ⭐ והמדבקה של היום.</p><button class="btn primary block" data-act="close">אוקיי 👍</button>','center cele');return;}
   if(tt&&tt.ap&&kind==='task'){sfx('task',k);praise('⏳ נשלח לאישור');return;}
   celebrate(kind,k,afterLv>beforeLv?afterLv:-1,p);
 }
@@ -886,7 +892,7 @@ function pHistory(){
   visKids().forEach(function(k){var p=normP(clone(P(k.id)));var pts=weekPoints(p,ws);
     h+='<div class="card"><div class="row spread"><h3>'+esc(k.name)+'</h3><span>⭐ '+pts+' ימים</span></div><div class="hist">';
     for(var i=0;i<6;i++){var d=addDays(ws,i),key=dkey(d);var di=dayInfo(k,p,key),tot=di.rq.length,on=p.complete[key],of=offInfo(k.id,key,p),fut=key>td,pe=(p.pend[key]||[]).length;
-      h+='<button class="hd'+(on?' on':'')+(fut?' fut':'')+(key===td?' tday':'')+'" data-act="hday" data-id="'+k.id+'" data-k="'+key+'"><span>'+DSH[i]+'</span><small>'+fmtD(d)+'</small><b>'+(on?'⭐':of?of.e:pe?'⏳':'·')+'</b><span>'+(fut?'&nbsp;':Math.min(di.marked,tot)+'/'+tot)+'</span><span style="font-size:18px">'+(p.mood[key]||'&nbsp;')+'</span></button>';}
+      h+='<button class="hd'+(on?' on':'')+(fut?' fut':'')+(key===td?' tday':'')+'" data-act="hday" data-id="'+k.id+'" data-k="'+key+'"><span>'+DSH[i]+'</span><small>'+fmtD(d)+'</small><b>'+(on?'⭐':of?of.e:(pe||waitingDay(k,p,key))?'⏳':'·')+'</b><span>'+(fut?'&nbsp;':Math.min(di.marked,tot)+'/'+tot)+'</span><span style="font-size:18px">'+(p.mood[key]||'&nbsp;')+'</span></button>';}
     h+='</div></div>';});
   return h;
 }
@@ -897,13 +903,19 @@ function dayModal(id,key){var k=kidById(id);if(!k)return;var p=normP(clone(P(id)
   h+='<h3>סוג היום</h3><div class="row">'+[['',hol?'🎉 חג':'📅 רגיל'],['vac','🏖️ חופש'],['sick','🤒 מחלה']].concat(hol?[['on','📅 רגיל למרות החג']]:[]).map(function(o){return '<button class="chip" data-act="doff" data-id="'+id+'" data-k="'+key+'" data-v="'+o[0]+'" aria-pressed="'+(ov===o[0])+'">'+o[1]+'</button>';}).join('')+'</div>'+
     '<label class="field"><span>להחיל את הבחירה גם על הימים הבאים, עד (לא חובה)</span><input type="date" id="offto" min="'+key+'"></label>';
   if(!fut){var di=dayInfo(k,p,key),dn=p.done[key]||[],pe=p.pend[key]||[],f=p.forced[key]||'';
+    if(waitingDay(k,p,key))h+='<div class="remind">🌟 '+esc(k.name)+' '+G(k,'סימן','סימנה','סימן/ה')+' את כל המשימות. בדקו למטה, הסירו סימון ממה שלא נעשה, ואז:<button class="btn good block" style="margin-top:8px" data-act="dayok" data-id="'+id+'" data-k="'+key+'">✅ בדקתי, לאשר את היום</button></div>';
     h+='<h3>כוכב '+(p.complete[key]?'⭐ (יש)':'(אין)')+'</h3><div class="row">'+[['','🤖 אוטומטי'],['on','⭐ לתת'],['off','✖ בלי כוכב']].map(function(o){return '<button class="chip" data-act="dforce" data-id="'+id+'" data-k="'+key+'" data-v="'+o[0]+'" aria-pressed="'+(f===o[0])+'">'+o[1]+'</button>';}).join('')+'</div>';
     h+='<h3>משימות ('+di.marked+'/'+di.rq.length+')</h3>'+(di.tasks.length?sortTasks(di.tasks).map(function(t){var isD=dn.indexOf(t.id)>=0,isP=isD&&pe.indexOf(t.id)>=0;return '<button class="prow" data-act="dtask" data-id="'+id+'" data-k="'+key+'" data-t="'+t.id+'"><span class="pe">'+esc(t.e)+'</span><span class="pb"><span>'+esc(t.t)+'</span><small>'+(t.p==='evening'?'אופציונלי':'')+(isP?' ⏳ מחכה לאישור (הקשה מאשרת)':'')+'</small></span><span style="font-size:24px">'+(isD?(isP?'⏳':'✅'):'⬜')+'</span></button>';}).join(''):'<p class="muted">אין משימות ביום הזה.</p>');
   } else h+='<p class="muted">יום עתידי: אפשר לסמן מראש חופש או מחלה.</p>';
   openModal(h+'<button class="btn block" data-act="close">סגירה</button>');}
-function pApprovals(){var items=[];cfg.kids.forEach(function(k){var pe=P(k.id).pend||{};Object.keys(pe).sort().forEach(function(key){(pe[key]||[]).forEach(function(tid){items.push({k:k,key:key,tid:tid,t:tasksOn(k.id,key).find(function(x){return x.id===tid;})});});});});
-  if(!items.length)return '';
-  return '<div class="card" style="border:2px solid var(--star)"><h3>✅ מחכה לאישור ('+items.length+')</h3>'+items.map(function(x){var a='data-id="'+x.k.id+'" data-k="'+x.key+'" data-t="'+x.tid+'"';return '<div class="prow"><span class="pe">'+esc(x.t?x.t.e:'❔')+'</span><span class="pb"><span>'+esc(x.t?x.t.t:'משימה שנמחקה')+'</span><small>'+esc(x.k.name)+' · '+fmtKey(x.key)+'</small></span><button class="iconbtn" data-act="apok" '+a+' aria-label="אישור">✅</button><button class="iconbtn" data-act="apno" '+a+' aria-label="לא אושר">✖️</button></div>';}).join('')+'</div>';}
+function pApprovals(){var days=[],items=[],lim=dkey(addDays(new Date(),-14)),td=dkey(new Date());
+  cfg.kids.forEach(function(k){var p=normP(clone(P(k.id))),dset={};
+    Object.keys(p.done).sort().forEach(function(key){if(key>=lim&&key<=td&&waitingDay(k,p,key)){days.push({k:k,key:key,n:dayInfo(k,p,key).rq.length});dset[key]=1;}});
+    Object.keys(p.pend).sort().forEach(function(key){if(dset[key])return;(p.pend[key]||[]).forEach(function(tid){items.push({k:k,key:key,tid:tid,t:tasksOn(k.id,key).find(function(x){return x.id===tid;})});});});});
+  if(!days.length&&!items.length)return '';
+  return '<div class="card" style="border:2px solid var(--star)"><h3>✅ מחכה לאישור ('+(days.length+items.length)+')</h3>'+
+    days.map(function(x){var a='data-id="'+x.k.id+'" data-k="'+x.key+'"';return '<div class="prow"><span class="pe">🌟</span><span class="pb"><span>'+esc(x.k.name)+' '+G(x.k,'סימן','סימנה','סימן/ה')+' את כל '+x.n+' המשימות</span><small>יום '+DAYS[dateFromKey(x.key).getDay()]+' '+fmtKey(x.key)+' · לבדוק שבאמת נעשה</small></span><button class="iconbtn" data-act="hday" '+a+' aria-label="לבדוק משימות">🔍</button><button class="btn small good" data-act="dayok" '+a+'>✅ לאשר</button></div>';}).join('')+
+    items.map(function(x){var a='data-id="'+x.k.id+'" data-k="'+x.key+'" data-t="'+x.tid+'"';return '<div class="prow"><span class="pe">'+esc(x.t?x.t.e:'❔')+'</span><span class="pb"><span>'+esc(x.t?x.t.t:'משימה שנמחקה')+'</span><small>'+esc(x.k.name)+' · '+fmtKey(x.key)+'</small></span><button class="iconbtn" data-act="apok" '+a+' aria-label="אישור">✅</button><button class="iconbtn" data-act="apno" '+a+' aria-label="לא אושר">✖️</button></div>';}).join('')+'</div>';}
 function pReport(){var today=new Date();today.setHours(12,0,0,0);var ws=weekStart(today);var h='<p class="muted">סיכום של 14 הימים האחרונים (בלי היום). ימי חופש, מחלה וחג לא נספרים.</p>'+hiddenNote();
   visKids().forEach(function(k){var p=normP(clone(P(k.id)));var miss={},moods={},work=0,full=0;
     var first=Object.keys(p.done).concat(Object.keys(p.complete),Object.keys(p.mood)).sort()[0]||'9999';
@@ -925,6 +937,7 @@ function pSettings(){
   return '<div class="card"><label class="field"><span>קוד הורה (4 ספרות)</span><input id="s-pin" data-sf="parentPin" value="'+esc(cfg.parentPin)+'" inputmode="numeric" maxlength="4"></label><div class="grid2"><label class="field"><span>ערך שובר למימוש (₪)</span><input id="s-val" data-sf="voucherValue" type="number" min="1" value="'+cfg.voucherValue+'" inputmode="numeric"></label><label class="field"><span>ערך יום מלא (₪)</span><input id="s-day" data-sf="dayValue" type="number" min="1" value="'+(cfg.dayValue||1)+'" inputmode="numeric"></label></div>'+
     '<div class="grid2"><label class="field"><span>🎁 בונוס שבועי (₪, 0 = בלי)</span><input id="s-wb" data-sf="weekBonus" type="number" min="0" value="'+(+cfg.weekBonus||0)+'" inputmode="numeric"></label><label class="field"><span>📖 בונוס לעמוד שלם באלבום (₪)</span><input id="s-pb" data-sf="pageBonus" type="number" min="0" value="'+pageBonus()+'" inputmode="numeric"></label><label class="field"><span>ימים מלאים לבונוס (1–6)</span><input id="s-pn" data-sf="pointsNeeded" type="number" min="1" max="6" value="'+(Math.min(6,+cfg.pointsNeeded||6))+'" inputmode="numeric"></label></div>'+
     '<p class="muted">כל יום שבו כל המשימות סומנו = כוכב ו־'+dayVal()+' ₪. מי שמגיע למספר הימים המלאים בשבוע מקבל גם את הבונוס השבועי (בשבוע עם חג או חופש צריך פחות ימים). אם מסירים סימון ממשימה, הכוכב והכסף של אותו יום נעלמים עד שמשלימים שוב.</p>'+
+    '<label class="toggle"><span>✅ יום מלא רק אחרי אישור הורה (הילד/ה מסמנים הכול, ההורה בודק ומאשר, ורק אז מגיעים הכוכב, הכסף והמדבקה)</span><input type="checkbox" id="s-dap" data-sft="dayApproval"'+(cfg.dayApproval!==false?' checked':'')+'></label>'+
     '<label class="toggle"><span>🎉 חגים = ימי חופש אוטומטיים (ראש השנה, כיפור, סוכות, פורים, פסח, שבועות)</span><input type="checkbox" id="s-hol" data-sft="holidays"'+(cfg.holidays!==false?' checked':'')+'></label></div>'+
     '<div class="card"><h3>💾 גיבוי</h3><p class="muted">שומר קובץ עם כל ההגדרות, המשימות, הכוכבים והכסף. אפשר לשחזר ממנו בכל טלפון.</p><button class="btn" data-act="backup">⬇️ הורדת גיבוי</button><label class="btn">⬆️ שחזור מגיבוי<input type="file" id="restore" accept=".json,application/json" hidden></label></div>'+
     '<div class="card"><h3>איפוס רשימות</h3><p class="muted">מחליף את כל המשימות של כל הילדים ברשימה המוצעת. הכוכבים והשוברים נשמרים.</p><button class="btn danger" data-act="resetlists">איפוס לרשימה המוצעת</button></div>'+
@@ -1004,6 +1017,8 @@ document.addEventListener('click',function(ev){
     case 'apok': case 'apno': (function(){var k=kidById(id),p=normP(clone(P(id))),key=b.dataset.k,t=b.dataset.t;unpend(p,key,t);if(a==='apno'){var l=p.done[key]||[],j=l.indexOf(t);if(j>=0)l.splice(j,1);}
       var res=settle(p,k,key);saveProg(id,p);render();toast(a==='apok'?(res==='day'||res==='week'?'אושר! '+k.name+' קיבל/ה כוכב ⭐':'אושר ✓'):'הסימון הוסר');})(); break;
     case 'undo': if(undoFn){var uf=undoFn;undoFn=null;uf();}var te=b.closest('.toast');if(te)te.remove(); break;
+    case 'dayok': (function(){var k=kidById(id),p=normP(clone(P(id))),key=b.dataset.k;p.dayOk[key]=true;delete p.pend[key];var res=settle(p,k,key);saveProg(id,p);
+      var open=!$ov.hidden;render();if(open)dayModal(id,key);toast(res==='day'||res==='week'?'אושר! '+k.name+' '+G(k,'קיבל','קיבלה','קיבל/ה')+' כוכב ⭐':'אושר ✓');})(); break;
     case 'albpg': view.albumPg=+b.dataset.i; render(); break;
     case 'say': var st=tasksOn(view.kidId,dkey(new Date())).find(function(x){return x.id===id;});if(st)speak(st.t); break;
     case 'kg': var cg=clone(cfg);kidOf(cg,id).g=b.dataset.g;if(!b.dataset.g)delete kidOf(cg,id).g;saveCfg(cg);render(); break;
