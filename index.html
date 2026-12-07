@@ -1192,8 +1192,8 @@ render();
   else{try{c=(window.claude&&window.claude.use)?await window.claude.use('db'):null;}catch(e){c=null;}}
   if(!c){cfg=lsGet('app/config');(cfg&&cfg.kids||[]).forEach(function(k){var p=lsGet('progress/'+k.id);if(p)prog[k.id]=p;});ready=true;render();return;}
   db=c;var gotCfg=false,gotProg=false;
-  db.doc('app/config').onSnapshot(function(s){if(busy('app/config'))return;cfg=s.exists?s.data():null;gotCfg=true;if(gotProg){ready=true;migrate();reconcileAll();scheduleRender();}},function(e){toast('בעיה בטעינת הנתונים');});
-  db.collection('progress').onSnapshot(function(s){var np={};s.docs.forEach(function(d){np[d.id]=busy('progress/'+d.id)?prog[d.id]:d.data();});for(var k in prog)if(busy('progress/'+k))np[k]=prog[k];prog=np;gotProg=true;if(gotCfg){ready=true;migrate();reconcileAll();scheduleRender();}},function(e){toast('בעיה בטעינת הנתונים');});
+  db.doc('app/config').onSnapshot(function(s){if(busy('app/config'))return;cfg=s.exists?s.data():null;gotCfg=true;if(gotProg){ready=true;migrate();reconcileAll();scheduleRender();}},function(e){toast('בעיה בטעינת הנתונים'+(e&&e.code?' ('+e.code+')':''));});
+  db.collection('progress').onSnapshot(function(s){var np={};s.docs.forEach(function(d){np[d.id]=busy('progress/'+d.id)?prog[d.id]:d.data();});for(var k in prog)if(busy('progress/'+k))np[k]=prog[k];prog=np;gotProg=true;if(gotCfg){ready=true;migrate();reconcileAll();scheduleRender();}},function(e){toast('בעיה בטעינת הנתונים'+(e&&e.code?' ('+e.code+')':''));});
 })();
 })();
 </script>

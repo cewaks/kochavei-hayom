@@ -6,10 +6,10 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /families/{fam}/app/{doc} {
-      allow read, write: if fam.size() >= 32 && doc == 'config';
+      allow read, write: if fam.size() >= 32;
     }
     match /families/{fam}/progress/{kid} {
-      allow read, write: if fam.size() >= 32 && kid.size() <= 40;
+      allow read, write: if fam.size() >= 32;
     }
     // qualquer outro caminho (incluindo listar /families) é negado
   }
