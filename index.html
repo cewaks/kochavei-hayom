@@ -51,13 +51,6 @@ input,select{font:inherit;color:var(--ink);background:var(--surface-2);border:2p
 .brand .logo{font-size:30px}
 .date{font-size:15px;color:var(--muted)}
 
-/* profiles */
-.profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.profile{background:var(--surface);border-radius:26px;box-shadow:var(--shadow);padding:22px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;border:3px solid transparent;transition:transform .15s}
-.profile:active{transform:scale(.97)}
-.profile .pm{font-size:64px;line-height:1;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:var(--kid-soft)}
-.profile .pn{font-family:var(--f-display);font-size:22px}
-.profile .ps{font-size:14px;color:var(--muted)}
 .parentlink{align-self:center;color:var(--muted);font-size:15px;min-height:44px;padding:0 14px}
 
 /* pin */
@@ -210,6 +203,21 @@ button.prow{width:100%;text-align:start}
 .wrow{display:grid;grid-template-columns:40px 1fr 22px;gap:8px;align-items:center;font-size:13px;color:var(--ink)}
 .toast .undo{color:var(--star);font-weight:bold;margin-inline-start:8px;min-height:32px;padding:0 6px}
 .brand .logo{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+/* front page */
+.hq{text-align:center;font-size:28px;margin-top:4px}
+.whos{display:grid;gap:12px}
+.who{display:flex;align-items:center;gap:16px;width:100%;min-height:116px;padding:12px 16px;text-align:start;color:#fff;border-radius:30px;background:color-mix(in srgb,var(--kid) 84%,#000);box-shadow:var(--shadow);transition:transform .15s}.who:active{transform:scale(.98)}
+.wf{width:92px;height:92px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:58px;line-height:1;flex:none}.wf .two{font-size:.6em;white-space:nowrap}
+.wi{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.wn{font-family:var(--f-display);font-size:29px;line-height:1.1;overflow-wrap:anywhere}.ws{font-size:16px}.wb{height:12px;border-radius:99px;background:rgba(0,0,0,.28);overflow:hidden}.wb i{display:block;height:100%;border-radius:99px;background:#fff}
+.hfam b{font-weight:400}
+/* little-kid mode */
+.ltop{display:flex;align-items:center;gap:12px}.ltop .mascot{flex:none}.lsteps{display:flex;flex-wrap:wrap;gap:6px}.lsteps span{width:50px;height:50px;border-radius:16px;background:var(--surface);display:grid;place-items:center;font-size:27px;line-height:1;border:3px solid transparent}.lsteps .cur{border-color:var(--kid)}.lsteps .on{background:var(--star-soft)}
+.lbig{width:100%;min-height:min(62vh,460px);border-radius:34px;padding:16px;background:color-mix(in srgb,var(--kid) 84%,#000);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}.lbig.gift{background:var(--star-soft)}.lbig.done{background:var(--good-soft)}
+.le{font-size:clamp(110px,26vh,180px);line-height:1.1}.gift .le{animation:wig 1.4s infinite}.lcap{min-height:44px;font-size:21px}
+.lgo{display:flex;gap:12px;width:100%}.lgo button{flex:1;min-height:92px;border-radius:28px;font-size:56px;line-height:1;background:#fff;color:#14774F}.lgo .no{flex:.6;color:#B3372D}.lbig button:focus-visible{outline-color:#fff}
+.lpick{display:grid;gap:12px;width:100%}.lpick button{min-height:104px;border-radius:26px;background:#fff;font-size:68px;line-height:1}
+.lalbum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.lalbum .slot{font-size:56px;background:var(--surface)}.knav.lit{gap:14px}.knav.lit button{font-size:0}.knav.lit b{font-size:40px}
+@media (max-height:660px){.lbig{min-height:50vh;padding:10px;gap:6px}.le{font-size:clamp(76px,18vh,110px)}.lgo button{min-height:76px}.ltop .mascot{width:64px;height:64px;font-size:38px}}
 /* kid screen: tabs, one task at a time */
 textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--surface-2);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
 .pill{background:var(--surface);border-radius:99px;padding:6px 12px;font-size:14px;white-space:nowrap}
@@ -664,18 +672,18 @@ function dayInfo(k,p,key){var tasks=tasksOn(k.id,key),rq=reqT(tasks),dn=(p.done|
   return {tasks:tasks,rq:rq,ok:ok,marked:marked,all:rq.length>0&&ok>=rq.length};}
 function workDays(k,p,ws){var n=0;for(var i=0;i<6;i++){var key=dkey(addDays(ws,i));if(!offInfo(k.id,key,p)&&reqT(tasksOn(k.id,key)).length)n++;}return n;}
 function weekNeed(k,p,ws){return Math.max(1,Math.min(Math.min(6,+cfg.pointsNeeded||6),workDays(k,p,ws)));}
-function weekBonus(p,k,key){var b=+cfg.weekBonus||0,ws=weekStart(dateFromKey(key)),wk=dkey(ws);var has=p.ledger.some(function(e){return e.w===wk;});var ok=weekPoints(p,ws)>=weekNeed(k,p,ws);
+function weekBonus(p,k,key){var b=k.little?0:+cfg.weekBonus||0,ws=weekStart(dateFromKey(key)),wk=dkey(ws);var has=p.ledger.some(function(e){return e.w===wk;});var ok=weekPoints(p,ws)>=weekNeed(k,p,ws);
   if(b>0&&ok&&!has){p.ledger.push({id:uid(),d:key,a:b,n:'בונוס שבועי 🎁',w:wk});return true;}
   if(has&&!ok)p.ledger=p.ledger.filter(function(e){return e.w!==wk;});return false;}
 /* decides if a day has its star: parent override > day off (no change) > all required tasks approved */
 function settle(p,k,key){normP(p);var f=p.forced[key],c=!!p.complete[key],want;
-  if(f==='on')want=true;else if(f==='off')want=false;else if(offInfo(k.id,key,p))want=c;else want=dayInfo(k,p,key).all&&(c||!needDayOk()||!!p.dayOk[key]);
+  if(f==='on')want=true;else if(f==='off')want=false;else if(offInfo(k.id,key,p))want=c;else want=dayInfo(k,p,key).all&&(c||!needDayOk()||!!k.little||!!p.dayOk[key]);
   if(want===c)return '';
-  if(want){p.complete[key]=true;awardDay(p,key,k);return weekBonus(p,k,key)?'week':'day';}
+  if(want){p.complete[key]=true;awardDay(p,key,k);if(k.little)p.ledger=p.ledger.filter(function(e){return e.d!==key||!(e.day||e.pg);});return weekBonus(p,k,key)?'week':'day';}
   revokeDay(p,key);weekBonus(p,k,key);return 'rev';}
 function needDayOk(){return cfg.dayApproval!==false;}
 /* all required tasks marked, day not yet won: waiting for the parent to check */
-function waitingDay(k,p,key){if(!needDayOk()||p.complete[key]||offInfo(k.id,key,p))return false;var di=dayInfo(k,p,key);return di.rq.length>0&&di.marked>=di.rq.length;}
+function waitingDay(k,p,key){if(!needDayOk()||k.little||p.complete[key]||offInfo(k.id,key,p))return false;var di=dayInfo(k,p,key);return di.rq.length>0&&di.marked>=di.rq.length;}
 function unpend(p,key,id){var l=p.pend[key];if(!l)return;var i=l.indexOf(id);if(i>=0)l.splice(i,1);if(!l.length)delete p.pend[key];}
 function pruneExtra(ek){var lim=dkey(addDays(new Date(),-30));Object.keys(ek).forEach(function(k){if(k<lim||!(ek[k]||[]).length)delete ek[k];});}
 /* ---------- choice tasks, secret mission, own pet, family goal ---------- */
@@ -813,14 +821,15 @@ function headerBar(right){
   return '<div class="top"><div class="brand"><span class="logo" aria-hidden="true">⭐</span><div><h1 style="font-size:24px">כוכבי היום</h1><div class="date">יום '+DAYS[now.getDay()]+' · '+fmtD(now)+(cfg&&cfg.holidays!==false&&holidayOf(now)?' · 🎉 '+holidayOf(now):'')+'</div></div></div>'+(right||'')+'</div>';
 }
 
+function homeFam(){var f=famGoal();if(!f)return '';var n=Math.min(f.a,famCount(f));return '<div class="card hfam"><div class="row spread"><b>'+esc(f.e+' '+f.n)+'</b><span>'+(n>=f.a?'הגענו! 🎉':n+' / '+f.a+' ⭐')+'</span></div><div class="bar big"><i style="width:'+Math.round(n/f.a*100)+'%;background:var(--star)"></i></div></div>';}
 function renderHome(){
   setKidColor(null);
-  var ws=weekStart(new Date());
-  var cards=visKids().map(function(k){var p=P(k.id);var pts=weekPoints(p,ws);
-    return '<button class="profile" data-act="pick" data-id="'+k.id+'" style="--kid:'+k.color+';--kid-soft:color-mix(in srgb, '+k.color+' 18%, var(--surface));border-color:'+k.color+'"><span class="pm" aria-hidden="true">'+mascotOf(k,totalDone(p))+'</span><span class="pn">'+esc(k.name)+'</span><span class="ps">'+(function(){var o=offInfo(k.id,dkey(new Date()),p);return o?o.e+' '+esc(o.n):'⭐ '+pts+' ימים השבוע';})()+'</span></button>';}).join('');
+  var tk=dkey(new Date()),cards=visKids().map(function(k){var p=normP(clone(P(k.id))),o=offInfo(k.id,tk,p),di=dayInfo(k,p,tk),n=di.rq.length,sk=streakOf(p,k);
+    var st=o?o.e+' '+esc(o.n):p.complete[tk]?'⭐ היום הושלם!':waitingDay(k,p,tk)?'⏳ מחכה לאישור':!n?(new Date().getDay()===6?'🕯️ שבת שלום':'🎈 אין משימות היום'):di.marked?di.marked+' מתוך '+n:'מתחילים?';
+    return '<button class="who" data-act="pick" data-id="'+k.id+'" style="--kid:'+k.color+'"><span class="wf" aria-hidden="true">'+faceHtml(mascotOf(k))+'</span><span class="wi"><span class="wn">'+esc(k.name)+'</span><span class="ws">'+st+(sk>1?' · 🔥 '+sk:'')+'</span>'+(n&&!o?'<span class="wb"><i style="width:'+Math.round(di.marked/n*100)+'%"></i></span>':'')+'</span></button>';}).join('');
   var rems=visKids().map(function(k){var r=reminderFor(k);return r?{k:k,r:r}:null;}).filter(Boolean);
   var remHtml='';if(rems.length){var byT={};rems.forEach(function(x){(byT[x.r.text]=byT[x.r.text]||[]).push(x.k.name);});for(var t in byT)remHtml+='<div class="remind" role="status">'+t+' · '+byT[t].map(esc).join(', ')+'</div>';}
-  $app.innerHTML=headerBar('')+remHtml+'<h2>מי משתמש עכשיו?</h2>'+(cards?'<div class="profiles">'+cards+'</div>':'<div class="card empty"><div class="big">🙈</div><p class="muted">כל הפרופילים מוסתרים כרגע. אפשר להחזיר אותם באזור ההורים ← ילדים.</p></div>')+(isInstalled()?'':'<button class="parentlink" data-act="pick-parent">🔒 אזור הורים</button>');
+  $app.innerHTML=headerBar('')+remHtml+'<h2 class="hq">מי כאן?</h2>'+(cards?'<div class="whos">'+cards+'</div>'+homeFam():'<div class="card empty"><div class="big">🙈</div><p class="muted">כל הפרופילים מוסתרים כרגע. אפשר להחזיר אותם באזור ההורים ← ילדים.</p></div>')+(isInstalled()?'':'<button class="parentlink" data-act="pick-parent">🔒 אזור הורים</button>');
 }
 
 function renderPin(){
@@ -841,13 +850,13 @@ function dayParts(c){return PERIODS.map(function(pr){var l=partTasks(c,pr.k);ret
 function nowPart(parts){var sel=parts.find(function(x){return x.k===view.part;});if(sel)return sel;var h=new Date().getHours(),want=h<12?'morning':h<18?'afternoon':'evening';
   return parts.find(function(x){return x.k===want;})||parts[want==='evening'?parts.length-1:0];}
 function partLeft(c,part){var l=part.l.filter(function(t){return !isDone(c,t);}),i=l.findIndex(function(t){return t.id===view.first;});if(i>0)l.unshift(l.splice(i,1)[0]);return l;}
-function faceHtml(s){return '<span'+(Array.from(s).length>2?' class="two"':'')+'>'+s+'</span>';}
+function faceHtml(s){return '<span'+(Array.from(s.replace(/\uFE0F|\u200D./gu,'')).length>1?' class="two"':'')+'>'+s+'</span>';}
 
 function renderKid(){
-  var c=kidCtx(),k=c.k,p=c.p,tab=view.kt||'today',sk=streakOf(p,k);setKidColor(k);
-  var html='<div class="top"><div class="brand"><span class="logo" aria-hidden="true">⭐</span><h1 style="font-size:24px">'+G(k,'היי','היי','היי')+' '+esc(k.name)+'!</h1></div><div class="row" style="flex-wrap:nowrap">'+(sk>1?'<span class="pill">🔥 '+sk+' ימים</span>':'')+'<button class="btn small" data-act="home">יציאה</button></div></div>';
-  html+=tab==='album'?kAlbum(c):tab==='shop'?kShop(c):tab==='home'?kHome(c):kToday(c);
-  html+='<nav class="knav">'+KTABS.map(function(t){return '<button data-act="kt" data-t="'+t[0]+'"'+(tab===t[0]?' aria-current="page"':'')+'><b aria-hidden="true">'+t[1]+'</b>'+t[2]+'</button>';}).join('')+'</nav>';
+  var c=kidCtx(),k=c.k,p=c.p,tab=view.kt||'today',sk=streakOf(p,k),lit=!!k.little,tabs=lit?KTABS.slice(0,2):KTABS;setKidColor(k);if(lit&&tab!=='album')tab='today';
+  var html='<div class="top"><div class="brand"><span class="logo" aria-hidden="true">⭐</span><h1 style="font-size:24px">'+G(k,'היי','היי','היי')+' '+esc(k.name)+'!</h1></div><div class="row" style="flex-wrap:nowrap">'+(sk>1&&!lit?'<span class="pill">🔥 '+sk+' ימים</span>':'')+'<button class="btn small" data-act="home">יציאה</button></div></div>';
+  html+=lit?(tab==='album'?kLittleAlbum(c):kLittle(c)):tab==='album'?kAlbum(c):tab==='shop'?kShop(c):tab==='home'?kHome(c):kToday(c);
+  html+='<nav class="knav'+(lit?' lit':'')+'">'+tabs.map(function(t){return '<button data-act="kt" data-t="'+t[0]+'"'+(tab===t[0]?' aria-current="page"':'')+'><b aria-hidden="true">'+t[1]+'</b>'+t[2]+'</button>';}).join('')+'</nav>';
   $app.innerHTML=html;
   var pl=P(k.id),tk=c.tk;if(pl.complete&&pl.complete[tk]&&pl.celeb!==tk&&$ov.hidden){var q=normP(clone(pl));q.celeb=tk;saveProg(k.id,q);var ck=q.ledger.some(function(e){return e.w&&e.d===tk;})?'week':'day';setTimeout(function(){if(view.screen==='kid'&&view.kidId===k.id)celebrate(ck,k,-1,q);},60);}
 }
@@ -927,12 +936,32 @@ function fridayModal(){var ws=weekStart(new Date());
     return '<div><h3>'+esc(k.name)+'</h3>'+(l.join('')||'<span class="muted">עוד לא נשמרו רגעים השבוע.</span>')+'</div>';}).join('')+'<button class="btn primary block" data-act="close">שבת שלום!</button>');}
 function goodText(g){return g[1]||(GOOD.find(function(x){return x[0]===g[0];})||['',''])[1];}
 
+/* ---------- little-kid mode (k.little): pictures and voice, no reading, no code ---------- */
+var LITTLE=[['👕','להתלבש','morning'],['🪥','לצחצח שיניים','morning'],['🧼','לשטוף ידיים','afternoon'],['🧸','להחזיר צעצועים לקופסה','afternoon'],['🧺','לשים בגדים בסל הכביסה','afternoon'],['🛌','פיג׳מה ולמיטה','afternoon']];
+function littleWeek(){var s={};for(var d=0;d<6;d++)s[d]=LITTLE.map(function(x){return mkTask(x[0],x[1],x[2],'',0);});s[6]=[];return s;}
+/* the part for now; when it is finished, whatever is left from earlier today */
+function littlePart(c){var ps=dayParts(c);if(!ps.length)return null;var now=nowPart(ps),i=ps.indexOf(now);if(now.d<now.l.length||!((c.p.gift[c.tk]||{})[now.k]))return now;
+  return ps.slice(0,i).find(function(x){return x.d<x.l.length||!((c.p.gift[c.tk]||{})[x.k]);})||now;}
+function littleNow(c){var part=!c.off&&littlePart(c),l=part?partLeft(c,part):[];return {part:part,t:l[0]};}
+function littleSay(pre){var c=kidCtx(),k=c.k;if(k.sound===false||!hasHebrewVoice())return;var n=littleNow(c),s=n.t?(n.t.q||showT(n.t,c.p,c.tk).t):n.part&&!((c.p.gift[c.tk]||{})[n.part.k])?'יש לך מתנה!':'סיימנו!';
+  speak((pre?pre+' ':'')+s);}
+function kLittle(c){var p=c.p,n=littleNow(c),part=n.part,t=n.t,st=petStage(c.k,p),h='<div class="ltop"><button class="mascot" id="mascot" data-act="'+(!p.mypet||st>=4?'petnew':'mascot')+'" aria-label="החבר שלי">'+(p.mypet?faceHtml(petOf(c.k).s[st]):'🥚')+'</button><div class="lsteps" aria-hidden="true">'+(part?part.l.map(function(x){return '<span class="'+(isDone(c,x)?'on':t&&x.id===t.id?'cur':'')+'">'+(isDone(c,x)?'⭐':esc(showT(x,p,c.tk).e))+'</span>';}).join(''):'')+'</div></div>';
+  if(!part)return h+'<section class="lbig"><div class="le">'+(c.off?c.off.e:new Date().getDay()===6?'🕯️':'🎈')+'</div></section>';
+  if(!t){if(!((p.gift[c.tk]||{})[part.k]))return h+'<button class="lbig gift" data-act="gift" data-p="'+part.k+'" aria-label="לפתוח את המתנה"><span class="le">🎁</span></button>';
+    return h+'<section class="lbig done"><div class="le">'+(p.complete[c.tk]?'🏆':'🎉')+'</div></section>';}
+  var s=showT(t,p,c.tk);
+  if(t.pk&&!s.picked)return h+'<section class="lbig"><div class="lpick">'+poolFor(c.k.id,c.tk,t.id).map(function(o,i){return '<button data-act="choose" data-id="'+t.id+'" data-i="'+i+'" aria-label="'+esc(o.t)+'">'+esc(o.e)+'</button>';}).join('')+'</div></section>';
+  return h+'<section class="lbig"><button class="le" data-act="lsay" aria-label="להקשיב">'+esc(s.e)+'</button><button class="lcap" data-act="lsay">🔊 '+esc(t.q||s.t)+'</button><div class="lgo">'+(t.q?'<button class="no" data-act="noneed" data-id="'+t.id+'" aria-label="לא, אין צורך היום">✗</button>':'')+'<button class="yes" data-act="toggle" data-id="'+t.id+'" aria-label="סיימתי">✓</button></div></section>';}
+function littleParty(k,p){var tk=dkey(new Date()),ns=p.stickers.filter(function(x){return x.d===tk&&!x.g;});sfx('day',k);confetti(k.calm?30:130,!!k.calm);if(k.sound!==false&&hasHebrewVoice())speak('כל הכבוד! סיימת את היום!');
+  openModal('<div class="big">🏆</div>'+(ns.length?'<p class="cstk">'+ns.map(function(x){return '<span class="slot got">'+stk(x.e)+'</span>';}).join('')+'</p>':'')+'<button class="btn primary block" data-act="close" aria-label="סגירה">🎉</button>','center cele');}
+function kLittleAlbum(c){var o=Object.keys(owned(c.p)).filter(pageOf),h='';o.reverse().forEach(function(e){h+='<span class="slot got">'+stk(e)+'</span>';});for(var i=o.length;i<9;i++)h+='<span class="slot"></span>';return '<div class="lalbum">'+h+'</div>';}
+
 /* ---------- kid actions: gift, mission, pet, choices ---------- */
 function giftModal(per){view.gift=per;var o=owned(P(view.kidId)),all=[].concat.apply([],ALBUM.filter(function(g){return g.s;}).map(pageAll)),free=all.filter(function(e){return !o[e];}),src=free.length>=2?free:all;
   /* finish the fullest surprise page first */
   if(free.length>=2){var pg=ALBUM.filter(function(g){return g.s&&!pageDone(P(view.kidId),g,o);}).sort(function(a,b){return pageProg(0,b,o).have-pageProg(0,a,o).have;})[0],f2=pageAll(pg).filter(function(e){return !o[e];});if(f2.length>=2)src=f2;}
   var a=src[Math.floor(Math.random()*src.length)],b;do{b=src[Math.floor(Math.random()*src.length)];}while(b===a);view.pair=[a,b];
-  sfx('day',kidById(view.kidId));openModal('<div class="big giftb">🎁</div><h2>איזו מדבקה בא לך?</h2><div class="pickst">'+view.pair.map(function(e,i){return '<button data-act="gtake" data-i="'+i+'" aria-label="מדבקה '+(i+1)+'">'+stk(e)+'</button>';}).join('')+'</div>','center');}
+  sfx('day',kidById(view.kidId));if(kidById(view.kidId).little&&hasHebrewVoice())speak('איזו מדבקה בא לך?');openModal('<div class="big giftb">🎁</div><h2>איזו מדבקה בא לך?</h2><div class="pickst">'+view.pair.map(function(e,i){return '<button data-act="gtake" data-i="'+i+'" aria-label="מדבקה '+(i+1)+'">'+stk(e)+'</button>';}).join('')+'</div>','center');}
 function takeGift(i){var c=kidCtx(),e=view.pair&&view.pair[i],per=view.gift;view.pair=null;if(!e)return closeModal();var g=c.p.gift[c.tk]=c.p.gift[c.tk]||{};if(g[per])return closeModal();
   g[per]=e;c.p.stickers.push({d:c.tk,e:e,r:0,g:per});saveProg(c.k.id,c.p);view.kt='album';view.albumPg=ALBUM.indexOf(pageOf(e));closeModal();window.scrollTo(0,0);confetti(c.k.calm?14:50,true);praise('המדבקה באלבום! '+e);}
 function missionTile(c,n){var st=c.p.mis[c.tk];return '<button class="tile env" data-act="mission"'+(n?'':' style="grid-column:1/-1"')+'><b aria-hidden="true">'+(st==='done'?'🤫':st?'💌':'✉️')+'</b>'+(st==='done'?'המשימה הסודית הושלמה':st?'המשימה הסודית שלי':'משימה סודית')+'</button>';}
@@ -951,11 +980,13 @@ function toggleTask(id,skip){
   var beforeLv=petStage(k,p);
   var i=list.indexOf(id);
   if(i>=0){list.splice(i,1);unpend(p,tk,id);unskip(p,tk,id);delete p.dayOk[tk];var rv=settle(p,k,tk);saveProg(k.id,p);render();if(rv==='rev')toast(G(k,'הכוכב והשקל של היום חוזרים כשתסיים הכול שוב','הכוכב והשקל של היום חוזרים כשתסיימי הכול שוב','הכוכב והשקל של היום חוזרים כשמסיימים הכול שוב'));return;}
+  if(k.little){if(Date.now()-(view.lt||0)<1200)return;view.lt=Date.now();}
   view.first=null;list.push(id);if(skip)(p.skip[tk]=p.skip[tk]||[]).push(id);if(tt&&tt.ap)(p.pend[tk]=p.pend[tk]||[]).push(id);
   var res=settle(p,k,tk),kind=res==='week'?'week':res==='day'?'day':'task';
   var afterLv=petStage(k,p);
   if(kind!=='task')p.celeb=tk;
   saveProg(k.id,p);render();
+  if(k.little&&kind==='task'){sfx('task',k);confetti(k.calm?14:50,true);praise(afterLv>beforeLv?petOf(k).s[afterLv]+' 🎉':'⭐');littleSay(PRAISE[Math.floor(Math.random()*PRAISE.length)]);return;}
   if(kind==='task'&&waitingDay(k,p,tk)&&reqT([tt||{}]).length){sfx('day',k);confetti(k.calm?20:60,true);openModal('<div class="big">📋</div><h1>'+G(k,'סיימת הכול!','סיימת הכול!','סיימת הכול!')+'</h1><p>שלחנו לאבא/אמא לבדוק. כשהם יאשרו '+G(k,'תקבל','תקבלי','תקבל/י')+' את הכוכב ⭐ והמדבקה של היום.</p><button class="btn primary block" data-act="close">אוקיי 👍</button>','center cele');return;}
   if(tt&&tt.ap&&kind==='task'){sfx('task',k);praise('⏳ נשלח לאישור');return;}
   if(skip&&kind==='task'&&afterLv<=beforeLv){sfx('tap',k);praise('בסדר גמור, ממשיכים!');return;}
@@ -963,6 +994,7 @@ function toggleTask(id,skip){
 }
 function unskip(p,key,id){var l=p.skip[key];if(l){p.skip[key]=l.filter(function(x){return x!==id;});if(!p.skip[key].length)delete p.skip[key];}}
 function celebrate(kind,k,newLv,p){
+  if(k.little&&kind!=='task')return littleParty(k,p);
   var calm=!!k.calm;sfx(kind,k);
   if(kind==='task'&&newLv<0){confetti(calm?14:40,calm);praise(PRAISE[Math.floor(Math.random()*PRAISE.length)]);return;}
   confetti(calm?30:(kind==='week'?220:130),calm);
@@ -1061,7 +1093,7 @@ function pWallet(){
   var h='<div class="card"><h3>🛍️ חנות הפרסים</h3><p class="muted">פרסים שהילדים יכולים "לקנות" בכסף שצברו. אחרי קנייה מופיעה כאן בקשה לתת את הפרס.</p>'+
     (pr.length?pr.map(function(x){return '<div class="prow"><span class="pe">'+esc(x.e)+'</span><span class="pb"><span>'+esc(x.n)+'</span><small>'+x.c+' ₪</small></span><button class="iconbtn" data-act="prizedel" data-id="'+x.id+'" aria-label="מחיקה">🗑️</button></div>';}).join(''):'<p class="muted">עוד אין פרסים.</p>')+
     '<div class="row" style="flex-wrap:nowrap"><input id="pz-e" maxlength="4" value="🍦" style="width:60px;font-size:22px;flex:none"><input id="pz-n" maxlength="30" placeholder="פרס (למשל: גלידה)"><input id="pz-c" type="number" min="1" inputmode="numeric" placeholder="₪" style="width:70px;flex:none"></div><button class="btn" data-act="prizeadd">+ הוספת פרס</button></div>';
-  return famCard()+h+hiddenNote()+visKids().map(function(k){var p=normP(clone(P(k.id)));var led=p.ledger.slice().reverse().slice(0,15);var wait=p.orders.filter(function(o){return !o.given;});
+  return famCard()+h+hiddenNote()+visKids().filter(function(k){return !k.little;}).map(function(k){var p=normP(clone(P(k.id)));var led=p.ledger.slice().reverse().slice(0,15);var wait=p.orders.filter(function(o){return !o.given;});
     return '<div class="card" style="--kid:'+k.color+'"><div class="row spread"><h3>'+esc(k.name)+'</h3><span class="money">'+balance(p)+' ₪</span></div>'+
       (wait.length?'<div class="remind">🎁 '+esc(k.name)+' קנה/תה:'+wait.map(function(o){return '<div class="row spread" style="margin-top:6px"><span>'+esc(o.e+' '+o.n)+' · '+o.c+' ₪</span><span class="row"><button class="btn small good" data-act="ordgive" data-id="'+k.id+'" data-o="'+o.id+'">✓ ניתן</button><button class="btn small" data-act="ordundo" data-id="'+k.id+'" data-o="'+o.id+'">↩ ביטול והחזר</button></span></div>';}).join('')+'</div>':'')+
       '<div class="row"><button class="btn primary" data-act="spend" data-id="'+k.id+'">🧸 השתמש בשובר (−'+cfg.voucherValue+' ₪)</button></div><div class="grid2"><input id="amt-'+k.id+'" type="number" inputmode="numeric" placeholder="סכום ₪" min="1"><input id="note-'+k.id+'" placeholder="הערה (לא חובה)" maxlength="40"></div><div class="row"><button class="btn small" data-act="adj" data-sign="1" data-id="'+k.id+'">+ הוספה</button><button class="btn small" data-act="adj" data-sign="-1" data-id="'+k.id+'">− הורדה</button><button class="btn small danger" data-act="zero" data-id="'+k.id+'">איפוס ל־0</button></div>'+
@@ -1113,8 +1145,8 @@ function pReport(){var today=new Date();today.setHours(12,0,0,0);var ws=weekStar
       '<div class="field"><span>🤔 המשימות שהכי מתפספסות</span>'+(top.length?top.map(function(n){return '<div>'+esc(n)+' · '+miss[n]+' פעמים</div>';}).join(''):'<div>אין! כל הכבוד 👏</div>')+'</div></div>';});
   return h;}
 function pKids(){
-  var h=cfg.kids.map(function(k){return '<div class="card" style="--kid:'+k.color+'"><div class="row"><span style="font-size:40px">'+mascotOf(k,totalDone(P(k.id)))+'</span><h3>'+esc(k.name)+'</h3>'+(isHidden(k)?'<span class="chip" style="min-height:30px">🙈 מוסתר/ת'+(k.hideUntil?' עד '+esc(k.hideUntil.split('-').reverse().join('/')):'')+'</span>':'')+'</div><div class="grid2"><label class="field"><span>שם</span><input data-kf="name" data-id="'+k.id+'" id="kn-'+k.id+'" value="'+esc(k.name)+'" maxlength="20"></label><label class="field"><span>קוד (3 ספרות)</span><input data-kf="pin" data-id="'+k.id+'" id="kp-'+k.id+'" value="'+esc(k.pin)+'" inputmode="numeric" maxlength="3" pattern="[0-9]{3}"></label></div><div class="grid2"><label class="field"><span>☀️ שעת קימה</span><input type="time" data-kf="wake" data-id="'+k.id+'" id="kw-'+k.id+'" value="'+esc(k.wake||'')+'"></label><label class="field"><span>🌙 שעת שינה</span><input type="time" data-kf="sleep" data-id="'+k.id+'" id="kz-'+k.id+'" value="'+esc(k.sleep||'')+'"></label></div><div class="field"><span>צבע</span><div class="swatches">'+COLORS.map(function(c){return '<button class="sw" style="background:'+c+'" data-act="kcolor" data-id="'+k.id+'" data-c="'+c+'" aria-pressed="'+(k.color===c)+'" aria-label="צבע"></button>';}).join('')+'</div></div><div class="field"><span>איך לפנות בטקסטים</span><div class="row">'+[['m','👦 בן'],['f','👧 בת'],['','🙂 ניטרלי']].map(function(g){return '<button class="chip" data-act="kg" data-id="'+k.id+'" data-g="'+g[0]+'" aria-pressed="'+((k.g||'')===g[0])+'">'+g[1]+'</button>';}).join('')+'</div></div><label class="toggle"><span>🔊 כפתור הקראה של המשימות (לילדים שעוד לא קוראים)</span><input type="checkbox" data-kt="speak" data-id="'+k.id+'" id="ksp-'+k.id+'"'+(k.speak?' checked':'')+'></label>'+(k.speak?voiceHelp():'')+'<label class="toggle"><span>🔈 צלילים</span><input type="checkbox" data-kt="sound" data-id="'+k.id+'" id="ks-'+k.id+'"'+(k.sound!==false?' checked':'')+'></label><label class="toggle"><span>🌙 חגיגה רגועה (פחות קונפטי, בלי הבהובים)</span><input type="checkbox" data-kt="calm" data-id="'+k.id+'" id="kc-'+k.id+'"'+(k.calm?' checked':'')+'></label><label class="toggle"><span>🙈 להסתיר זמנית (לא מופיע במסך הראשי, בהתראות ובדוחות. הכוכבים, הכסף והמשימות נשמרים)</span><input type="checkbox" data-kt="hidden" data-id="'+k.id+'" id="kh-'+k.id+'"'+(isHidden(k)?' checked':'')+'></label>'+(isHidden(k)?'<label class="field"><span>להחזיר אוטומטית אחרי תאריך (לא חובה)</span><input type="date" data-kh="1" data-id="'+k.id+'" id="khu-'+k.id+'" value="'+esc(k.hideUntil||'')+'"></label>':'')+(cfg.kids.length>1?'<button class="btn small danger" data-act="kdel" data-id="'+k.id+'">הסרת הפרופיל</button>':'')+'</div>';}).join('');
-  if(cfg.kids.length<4)h+='<button class="btn" data-act="kadd">+ הוספת ילד/ה</button>';
+  var h=cfg.kids.map(function(k){return '<div class="card" style="--kid:'+k.color+'"><div class="row"><span style="font-size:40px">'+mascotOf(k,totalDone(P(k.id)))+'</span><h3>'+esc(k.name)+'</h3>'+(isHidden(k)?'<span class="chip" style="min-height:30px">🙈 מוסתר/ת'+(k.hideUntil?' עד '+esc(k.hideUntil.split('-').reverse().join('/')):'')+'</span>':'')+'</div><div class="grid2"><label class="field"><span>שם</span><input data-kf="name" data-id="'+k.id+'" id="kn-'+k.id+'" value="'+esc(k.name)+'" maxlength="20"></label><label class="field"><span>קוד (3 ספרות)</span><input data-kf="pin" data-id="'+k.id+'" id="kp-'+k.id+'" value="'+esc(k.pin)+'" inputmode="numeric" maxlength="3" pattern="[0-9]{3}"></label></div><div class="grid2"><label class="field"><span>☀️ שעת קימה</span><input type="time" data-kf="wake" data-id="'+k.id+'" id="kw-'+k.id+'" value="'+esc(k.wake||'')+'"></label><label class="field"><span>🌙 שעת שינה</span><input type="time" data-kf="sleep" data-id="'+k.id+'" id="kz-'+k.id+'" value="'+esc(k.sleep||'')+'"></label></div><div class="field"><span>צבע</span><div class="swatches">'+COLORS.map(function(c){return '<button class="sw" style="background:'+c+'" data-act="kcolor" data-id="'+k.id+'" data-c="'+c+'" aria-pressed="'+(k.color===c)+'" aria-label="צבע"></button>';}).join('')+'</div></div><div class="field"><span>איך לפנות בטקסטים</span><div class="row">'+[['m','👦 בן'],['f','👧 בת'],['','🙂 ניטרלי']].map(function(g){return '<button class="chip" data-act="kg" data-id="'+k.id+'" data-g="'+g[0]+'" aria-pressed="'+((k.g||'')===g[0])+'">'+g[1]+'</button>';}).join('')+'</div></div><label class="toggle"><span>🧸 מצב קטנטנים: ציורים גדולים וקול במקום טקסט, בלי קוד כניסה, בלי כסף ובלי חנות</span><input type="checkbox" data-kt="little" data-id="'+k.id+'" id="kl-'+k.id+'"'+(k.little?' checked':'')+'></label>'+(k.little?'<button class="btn small" data-act="littlelist" data-id="'+k.id+'">📋 רשימה קצרה ופשוטה (6 משימות ביום)</button>'+voiceHelp():'')+'<label class="toggle"><span>🔊 כפתור הקראה של המשימות (לילדים שעוד לא קוראים)</span><input type="checkbox" data-kt="speak" data-id="'+k.id+'" id="ksp-'+k.id+'"'+(k.speak?' checked':'')+'></label>'+(k.speak&&!k.little?voiceHelp():'')+'<label class="toggle"><span>🔈 צלילים</span><input type="checkbox" data-kt="sound" data-id="'+k.id+'" id="ks-'+k.id+'"'+(k.sound!==false?' checked':'')+'></label><label class="toggle"><span>🌙 חגיגה רגועה (פחות קונפטי, בלי הבהובים)</span><input type="checkbox" data-kt="calm" data-id="'+k.id+'" id="kc-'+k.id+'"'+(k.calm?' checked':'')+'></label><label class="toggle"><span>🙈 להסתיר זמנית (לא מופיע במסך הראשי, בהתראות ובדוחות. הכוכבים, הכסף והמשימות נשמרים)</span><input type="checkbox" data-kt="hidden" data-id="'+k.id+'" id="kh-'+k.id+'"'+(isHidden(k)?' checked':'')+'></label>'+(isHidden(k)?'<label class="field"><span>להחזיר אוטומטית אחרי תאריך (לא חובה)</span><input type="date" data-kh="1" data-id="'+k.id+'" id="khu-'+k.id+'" value="'+esc(k.hideUntil||'')+'"></label>':'')+(cfg.kids.length>1?'<button class="btn small danger" data-act="kdel" data-id="'+k.id+'">הסרת הפרופיל</button>':'')+'</div>';}).join('');
+  if(cfg.kids.length<4)h+='<div class="row"><button class="btn" data-act="kadd">+ הוספת ילד/ה</button><button class="btn" data-act="kadd" data-l="1">🧸 + קטנטן/ה שעוד לא קורא/ת</button></div>';
   return h;
 }
 function pSettings(){
@@ -1152,7 +1184,7 @@ document.addEventListener('click',function(ev){
   var a=b.dataset.act,id=b.dataset.id;
   switch(a){
     case 'setup': saveCfg(buildDefault()); view={screen:'home'}; render(); break;
-    case 'pick': view={screen:'pin',pinFor:id,pin:''}; render(); break;
+    case 'pick': if((kidById(id)||{}).little){view={screen:'kid',kidId:id};render();window.scrollTo(0,0);littleSay();break;} view={screen:'pin',pinFor:id,pin:''}; render(); break;
     case 'pick-parent': if(isInstalled())break; view={screen:'pin',pinFor:'parent',pin:''}; render(); break;
     case 'key': onKey(b.dataset.k); break;
     case 'home': stopTimer(); view={screen:'home'}; render(); break;
@@ -1161,7 +1193,8 @@ document.addEventListener('click',function(ev){
     case 'timer': startTimer(id); break;
     case 'tpause': if(tm){tm.run=!tm.run;tm.last=Date.now();b.textContent=tm.run?'⏸ עצירה':'▶️ המשך';} break;
     case 'tdone': var tid=tm&&tm.id;closeModal();if(tid){var p0=P(view.kidId);if((p0.done[dkey(new Date())]||[]).indexOf(tid)<0)toggleTask(tid);} break;
-    case 'kt': view.kt=b.dataset.t; render(); window.scrollTo(0,0); break;
+    case 'kt': view.kt=b.dataset.t; render(); window.scrollTo(0,0); if(view.kt==='today'&&kidById(view.kidId).little)littleSay(); break;
+    case 'lsay': if(hasHebrewVoice())littleSay();else toast('לא נמצא קול בעברית בטלפון הזה'); break;
     case 'part': view.part=b.dataset.p;view.first=null; render(); break;
     case 'first': view.first=id; render(); break;
     case 'plist': listModal(); break;
@@ -1258,11 +1291,13 @@ document.addEventListener('click',function(ev){
     case 'backup': (function(){var data={app:'kochavei-hayom',at:new Date().toISOString(),cfg:cfg,prog:prog};var bl=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});var u=URL.createObjectURL(bl),ae=document.createElement('a');ae.href=u;ae.download='kochavei-hayom-'+dkey(new Date())+'.json';document.body.appendChild(ae);ae.click();ae.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);})(); break;
     case 'kcolor': var c1=clone(cfg);kidOf(c1,id).color=b.dataset.c;saveCfg(c1);render(); break;
     case 'kmascot': var c2=clone(cfg);kidOf(c2,id).mascot=b.dataset.m;saveCfg(c2);render(); break;
-    case 'kadd': var c3=clone(cfg);var nid='k'+uid();var first=c3.kids[0];c3.kids.push({id:nid,name:'ילד '+(c3.kids.length+1),pin:String(100+Math.floor(Math.random()*900)),color:COLORS[c3.kids.length%COLORS.length],mascot:'moon',calm:false,sound:true,wake:'06:45',sleep:'20:30'});c3.schedule[nid]=first?clone(c3.schedule[first.id]||defaultSchedule()):defaultSchedule();saveCfg(c3);render();toast('נוסף פרופיל חדש. בדקו את הקוד שלו.'); break;
+    case 'littlelist': askLittle(id); break;
+    case 'kadd': var c3=clone(cfg);var nid='k'+uid();var first=c3.kids[0];c3.kids.push({id:nid,name:'ילד '+(c3.kids.length+1),pin:String(100+Math.floor(Math.random()*900)),color:COLORS[c3.kids.length%COLORS.length],mascot:'moon',calm:false,sound:true,wake:'06:45',sleep:'20:30'});c3.schedule[nid]=first?clone(c3.schedule[first.id]||defaultSchedule()):defaultSchedule();if(b.dataset.l){var nk=c3.kids[c3.kids.length-1];nk.little=true;nk.calm=true;nk.speak=true;c3.schedule[nid]=littleWeek();}saveCfg(c3);render();toast(b.dataset.l?'נוסף פרופיל לקטנטנים, עם 6 משימות פשוטות. נשאר לכתוב את השם.':'נוסף פרופיל חדש. בדקו את הקוד שלו.'); break;
     case 'kdel': confirmBox('להסיר את '+kidById(id).name+'?','הסרה',function(){var pk0=clone(cfg),c4=clone(cfg);c4.kids=c4.kids.filter(function(k){return k.id!==id;});delete c4.schedule[id];saveCfg(c4);view.pk=null;render();toastUndo('הפרופיל הוסר',function(){saveCfg(pk0);render();});}); break;
     case 'resetlists': confirmBox('להחליף את כל הרשימות ברשימה המוצעת?','איפוס',function(){var c5=clone(cfg);c5.kids.forEach(function(k){c5.schedule[k.id]=defaultSchedule();});saveCfg(c5);render();}); break;
   }
 });
+function askLittle(id){confirmBox('להחליף את כל המשימות הקבועות של '+kidById(id).name+' ברשימה קצרה של 6 משימות פשוטות ביום?','כן, להחליף',function(){var pv=clone(cfg),c=clone(cfg);c.schedule[id]=littleWeek();saveCfg(c);reconcileAll();render();toastUndo('הרשימה הוחלפה',function(){saveCfg(pv);render();});});}
 function kidOf(c,id){return c.kids.find(function(k){return k.id===id;});}
 document.addEventListener('change',function(ev){
   var el=ev.target;
@@ -1271,7 +1306,7 @@ document.addEventListener('change',function(ev){
       confirmBox('לשחזר את הגיבוי מ־'+(data.at?new Date(data.at).toLocaleDateString('he-IL'):'?')+'? כל הנתונים הנוכחיים יוחלפו.','שחזור',function(){saveCfg(data.cfg);Object.keys(data.prog||{}).forEach(function(id){saveProg(id,data.prog[id]);});render();toast('הגיבוי שוחזר');});};rd.readAsText(fl);return;}
   if(el.dataset.sft){var cs=clone(cfg);cs[el.dataset.sft]=el.checked;saveCfg(cs);reconcileAll();render();toast('נשמר');return;}
   if(el.dataset.kf){var v=el.value.trim();if(el.dataset.kf==='pin'&&!/^\d{3}$/.test(v)){toast('הקוד צריך 3 ספרות');return;}if(!v)return;var c=clone(cfg);kidOf(c,el.dataset.id)[el.dataset.kf]=v;saveCfg(c);toast('נשמר');}
-  else if(el.dataset.kt){var c2=clone(cfg),kk=kidOf(c2,el.dataset.id);kk[el.dataset.kt]=el.checked;if(el.dataset.kt==='hidden'){delete kk.hideUntil;saveCfg(c2);render();toast(el.checked?kk.name+' מוסתר/ת. הנתונים נשמרים':kk.name+' חזר/ה למסך הראשי');return;}saveCfg(c2);}
+  else if(el.dataset.kt){var c2=clone(cfg),kk=kidOf(c2,el.dataset.id);kk[el.dataset.kt]=el.checked;if(el.dataset.kt==='hidden'){delete kk.hideUntil;saveCfg(c2);render();toast(el.checked?kk.name+' מוסתר/ת. הנתונים נשמרים':kk.name+' חזר/ה למסך הראשי');return;}saveCfg(c2);if(el.dataset.kt==='little'){render();if(el.checked)askLittle(kk.id);}}
   else if(el.dataset.kh){var c4=clone(cfg),kh=kidOf(c4,el.dataset.id);if(el.value)kh.hideUntil=el.value;else delete kh.hideUntil;saveCfg(c4);render();toast('נשמר');}
   else if(el.dataset.sf){var f=el.dataset.sf,val=el.value.trim();var c3=clone(cfg);
     if(f==='parentPin'){if(!/^\d{4}$/.test(val)){toast('הקוד צריך 4 ספרות');return;}c3.parentPin=val;}
