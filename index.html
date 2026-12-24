@@ -219,6 +219,7 @@ button.prow{width:100%;text-align:start}
 .lalbum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.lalbum .slot{font-size:56px;background:var(--surface)}.knav.lit{gap:14px}.knav.lit button{font-size:0}.knav.lit b{font-size:40px}
 @media (max-height:660px){.lbig{min-height:50vh;padding:10px;gap:6px}.le{font-size:clamp(76px,18vh,110px)}.lgo button{min-height:76px}.ltop .mascot{width:64px;height:64px;font-size:38px}}
 /* kid screen: tabs, one task at a time */
+.nowc>.btn{color:var(--ink);margin-top:8px}
 textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--surface-2);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
 .pill{background:var(--surface);border-radius:99px;padding:6px 12px;font-size:14px;white-space:nowrap}
 .top h1{overflow-wrap:anywhere}
@@ -300,9 +301,9 @@ function defaultDay(d) {
   list.push(mkTask('👟','לשים נעליים ותיק במקום','afternoon','14:00',0));
   list.push(mkTask('📚','שיעורי בית','afternoon','16:00',20));
   list.push(mkTask(c[0], c[1], 'afternoon', '', c[2]));
-  list.push(mkTask('🚿','מקלחת ופיג׳מה','evening','19:00',0));
-  list.push(mkTask('🪥','לצחצח שיניים','evening','',2));
-  list.push(mkTask('📖','לקרוא ספר','evening','20:00',10));
+  list.push(mkTask('🚿','מקלחת ופיג׳מה','night','19:00',0));
+  list.push(mkTask('🪥','לצחצח שיניים','night','',2));
+  list.push(mkTask('📖','לקרוא ספר','night','20:00',10));
   return list;
 }
 
@@ -509,7 +510,7 @@ var $app = document.getElementById('app');
 var $ov = document.getElementById('overlay');
 var DAYS = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
 var DSH = ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
-var PERIODS = [{k:'morning',n:'לפני בית הספר',e:'🌅'},{k:'afternoon',n:'אחרי בית הספר',e:'☀️'},{k:'evening',n:'בערב (אופציונלי)',e:'🌙'}];
+var PERIODS = [{k:'morning',n:'לפני בית הספר',e:'🌅'},{k:'afternoon',n:'אחרי בית הספר',e:'☀️'},{k:'night',n:'בערב',e:'🌙'},{k:'evening',n:'בונוס (לא חובה)',e:'🎲'}];
 var MASCOTS = {dragon:{n:'דרקון',s:['🥚','🐣','🐥','🐲','🐉']},plant:{n:'עץ',s:['🌰','🌱','🌿','🪴','🌳']},moon:{n:'ירח',s:['🌑','🌒','🌓','🌔','🌕']},butterfly:{n:'פרפר',s:['🥚','🐛','🍃','🦋','🦋✨']}};
 /* pets of the day: 5 stages each (grows as today's tasks get done); f = feminine noun in Hebrew */
 var PETS=[
@@ -550,7 +551,7 @@ function kidById(id){return (cfg&&cfg.kids||[]).find(function(k){return k.id===i
 function P(id){var p=prog[id];return p?p:{done:{},complete:{},ledger:[]};}
 function reqT(l){return l.filter(function(t){return t.p!=='evening';});}
 function tasksFor(kid,dow){var s=cfg.schedule&&cfg.schedule[kid];return (s&&s[String(dow)])||[];}
-function sortTasks(list){var o={morning:0,afternoon:1,evening:2};return list.map(function(t,i){return [t,i];}).sort(function(a,b){var pa=o[a[0].p]||0,pb=o[b[0].p]||0;if(pa!==pb)return pa-pb;return a[1]-b[1];}).map(function(x){return x[0];});}
+function sortTasks(list){var o={morning:0,afternoon:1,night:2,evening:3};return list.map(function(t,i){return [t,i];}).sort(function(a,b){var pa=o[a[0].p]||0,pb=o[b[0].p]||0;if(pa!==pb)return pa-pb;return a[1]-b[1];}).map(function(x){return x[0];});}
 function balance(p){return (p.ledger||[]).reduce(function(s,e){return s+(+e.a||0);},0);}
 function totalDone(p){var n=0;for(var k in p.done)n+=(p.done[k]||[]).length;return n;}
 function level(total){var l=0;for(var i=0;i<LEVELS.length;i++)if(total>=LEVELS[i])l=i;return l;}
@@ -648,14 +649,16 @@ function setKidColor(kid){var c=kid&&kid.color||'#2E86C1';document.documentEleme
 var OFFS={vac:['🏖️','יום חופש'],sick:['🤒','יום מחלה']};
 function dateFromKey(k){var a=String(k).split('-');return new Date(+a[0],+a[1]-1,+a[2],12);}
 function fmtKey(k){return fmtD(dateFromKey(k));}
-function normP(p){p=p||{};['done','complete','pend','forced','off','mood','dayOk','skip','pick','gift','mis','good','sent'].forEach(function(f){p[f]=p[f]||{};});p.ledger=p.ledger||[];p.stickers=p.stickers||[];p.orders=p.orders||[];p.park=p.park||[];return p;}
+function normP(p){p=p||{};['done','complete','pend','forced','off','mood','dayOk','skip','pick','gift','mis','good','sent','ny','at'].forEach(function(f){p[f]=p[f]||{};});p.ledger=p.ledger||[];p.stickers=p.stickers||[];p.orders=p.orders||[];p.park=p.park||[];return p;}
 var ROT_EPOCH=new Date(2024,0,7,12);
 function rotWho(r,key){var ks=(r.kids||[]).filter(function(id){var k=kidById(id);return k&&!isHidden(k);});if(!ks.length)return null;
   var d=dateFromKey(key),days=(r.days||[]).slice().sort();var w=Math.round((weekStart(d)-ROT_EPOCH)/(7*864e5));
   var n=r.mode==='week'?w:w*days.length+days.indexOf(d.getDay());return ks[((n%ks.length)+ks.length)%ks.length];}
 function rotTasks(kidId,key){var dow=dateFromKey(key).getDay();return (cfg.rot||[]).filter(function(r){return (r.days||[]).indexOf(dow)>=0&&rotWho(r,key)===kidId;}).map(function(r){return {id:'r'+r.id,e:r.e,t:r.t,p:r.p||'afternoon',h:'',m:0,rot:1,ap:r.ap,q:r.q||''};});}
+/* t.hid: 1 = hidden, 'YYYY-MM-DD' = hidden from that day on, so earlier days keep their list */
+function hidOn(t,key){return !!t.hid&&(typeof t.hid!=='string'||key>=t.hid);}
 function tasksOn(kidId,key){var dow=dateFromKey(key).getDay();var ex=((cfg.extra||{})[kidId]||{})[key]||[];
-  return tasksFor(kidId,dow).filter(function(t){return !t.hid;}).concat(rotTasks(kidId,key),ex.map(function(t){var x=clone(t);x.once=1;return x;}));}
+  return tasksFor(kidId,dow).filter(function(t){return !hidOn(t,key);}).concat(rotTasks(kidId,key),ex.map(function(t){var x=clone(t);x.once=1;return x;}));}
 var HFMT=null,HCACHE={};
 function holidayOf(d){var key=dkey(d);if(key in HCACHE)return HCACHE[key];var r=null;
   try{HFMT=HFMT||new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric',month:'long'});var o={};HFMT.formatToParts(d).forEach(function(x){o[x.type]=x.value;});var m=o.month,n=+o.day;
@@ -677,13 +680,16 @@ function weekBonus(p,k,key){var b=k.little?0:+cfg.weekBonus||0,ws=weekStart(date
   if(has&&!ok)p.ledger=p.ledger.filter(function(e){return e.w!==wk;});return false;}
 /* decides if a day has its star: parent override > day off (no change) > all required tasks approved */
 function settle(p,k,key){normP(p);var f=p.forced[key],c=!!p.complete[key],want;
-  if(f==='on')want=true;else if(f==='off')want=false;else if(offInfo(k.id,key,p))want=c;else want=dayInfo(k,p,key).all&&(c||!needDayOk()||!!k.little||!!p.dayOk[key]);
+  if(f==='on')want=true;else if(f==='off')want=false;else if(offInfo(k.id,key,p))want=c;else want=(dayInfo(k,p,key).all||(!!p.dayOk[key]&&nyRest(k,p,key)))&&(c||!needDayOk()||!!k.little||!!p.dayOk[key]);
   if(want===c)return '';
   if(want){p.complete[key]=true;awardDay(p,key,k);if(k.little)p.ledger=p.ledger.filter(function(e){return e.d!==key||!(e.day||e.pg);});return weekBonus(p,k,key)?'week':'day';}
   revokeDay(p,key);weekBonus(p,k,key);return 'rev';}
+/* everything is marked except what the child said was not done; the parent decides about the star */
+function nyRest(k,p,key){var di=dayInfo(k,p,key),dn=p.done[key]||[],ny=(p.ny||{})[key]||[];return di.marked>0&&di.marked<di.rq.length&&di.rq.every(function(t){return dn.indexOf(t.id)>=0||ny.indexOf(t.id)>=0;});}
+function nyList(k,p,key){var dn=p.done[key]||[];return dayInfo(k,p,key).rq.filter(function(t){return dn.indexOf(t.id)<0&&((p.ny||{})[key]||[]).indexOf(t.id)>=0;});}
 function needDayOk(){return cfg.dayApproval!==false;}
 /* all required tasks marked, day not yet won: waiting for the parent to check */
-function waitingDay(k,p,key){if(!needDayOk()||k.little||p.complete[key]||offInfo(k.id,key,p))return false;var di=dayInfo(k,p,key);return di.rq.length>0&&di.marked>=di.rq.length;}
+function waitingDay(k,p,key){if(!needDayOk()||k.little||p.complete[key]||offInfo(k.id,key,p))return false;var di=dayInfo(k,p,key);return di.rq.length>0&&(di.marked>=di.rq.length||nyRest(k,p,key));}
 function unpend(p,key,id){var l=p.pend[key];if(!l)return;var i=l.indexOf(id);if(i>=0)l.splice(i,1);if(!l.length)delete p.pend[key];}
 function pruneExtra(ek){var lim=dkey(addDays(new Date(),-30));Object.keys(ek).forEach(function(k){if(k<lim||!(ek[k]||[]).length)delete ek[k];});}
 /* ---------- choice tasks, secret mission, own pet, family goal ---------- */
@@ -847,8 +853,8 @@ function partTasks(c,per){return c.di.tasks.filter(function(t){return (t.p||'mor
 function isDone(c,t){return (c.p.done[c.tk]||[]).indexOf(t.id)>=0;}
 function dayParts(c){return PERIODS.map(function(pr){var l=partTasks(c,pr.k);return {k:pr.k,n:pr.n,e:pr.e,l:l,d:l.filter(function(t){return isDone(c,t);}).length};}).filter(function(x){return x.l.length;});}
 /* the part of the day that matters now, by the clock; the child can tap another one */
-function nowPart(parts){var sel=parts.find(function(x){return x.k===view.part;});if(sel)return sel;var h=new Date().getHours(),want=h<12?'morning':h<18?'afternoon':'evening';
-  return parts.find(function(x){return x.k===want;})||parts[want==='evening'?parts.length-1:0];}
+function nowPart(parts){var sel=parts.find(function(x){return x.k===view.part;});if(sel)return sel;var h=new Date().getHours(),want=h<12?'morning':h<18?'afternoon':'night';
+  var must=parts.filter(function(x){return x.k!=='evening';});return parts.find(function(x){return x.k===want;})||(want==='night'?must[must.length-1]:must[0])||parts[0];}
 function partLeft(c,part){var l=part.l.filter(function(t){return !isDone(c,t);}),i=l.findIndex(function(t){return t.id===view.first;});if(i>0)l.unshift(l.splice(i,1)[0]);return l;}
 function faceHtml(s){return '<span'+(Array.from(s.replace(/\uFE0F|\u200D./gu,'')).length>1?' class="two"':'')+'>'+s+'</span>';}
 
@@ -878,6 +884,7 @@ function kToday(c){
     return h+moodRow(c);}
   var parts=dayParts(c),part=nowPart(parts),l=partLeft(c,part),nx=l.slice(1,3);
   if(parts.length>1)h+='<div class="parts">'+parts.map(function(x){return '<button data-act="part" data-p="'+x.k+'" aria-pressed="'+(x===part)+'" aria-label="'+x.n+'"><span aria-hidden="true">'+x.e+'</span> '+(x.d>=x.l.length?'✓':x.d+'/'+x.l.length)+'</button>';}).join('')+'</div>';
+  var lm=lateMorning(c,parts);if(lm)return h+petRow(c,parts[0])+lateCard(c,lm);
   h+=petRow(c,part);
   if(l.length)h+=nowCard(c,l[0]);else h+=partEnd(c,part,parts);
   var mis=missionOn()?missionTile(c,nx.length):'';
@@ -890,11 +897,11 @@ function nowCard(c,t){var k=c.k,p=c.p,s=showT(t,p,c.tk),meta=[];
   if(t.h)meta.push('🕐 '+esc(t.h));if(t.once)meta.push('📌 רק היום');if(t.rot)meta.push('🔄 תורנות');if(t.ap)meta.push('✅ אבא/אמא יאשרו');
   var sub=(s.m?'<button data-act="timer" data-id="'+t.id+'">⏱ '+s.m+' דקות</button>':'')+(t.q?'<button data-act="noneed" data-id="'+t.id+'">לא, אין צורך היום</button>':'')+sayBtn(k,t)+(t.pk?'<button data-act="unchoose" data-id="'+t.id+'">להחליף</button>':'');
   return '<section class="nowc"><div class="ne" aria-hidden="true">'+esc(s.e)+'</div><h2>'+esc(t.q||s.t)+'</h2>'+(t.q?'<p>'+esc(s.t)+'</p>':'')+(meta.length?'<p>'+meta.join(' · ')+'</p>':'')+'<button class="gob" data-act="toggle" data-id="'+t.id+'">'+(t.q?'כן, עשיתי! ✓':'✓ סיימתי!')+'</button>'+(sub?'<div class="subs">'+sub+'</div>':'')+'</section>';}
-function partEnd(c,part,parts){var k=c.k,p=c.p,tk=c.tk,name=part.k==='morning'?'את הבוקר':part.k==='afternoon'?'את אחר הצהריים':'את הערב';
+function partEnd(c,part,parts){var k=c.k,p=c.p,tk=c.tk,name=part.k==='morning'?'את הבוקר':part.k==='afternoon'?'את אחר הצהריים':part.k==='night'?'את הערב':'את הבונוס',bo=parts.find(function(x){return x!==part&&x.k==='evening'&&x.d<x.l.length;}),bb=bo?'<button class="btn block" data-act="part" data-p="evening">🎲 יש גם בונוס! (לא חובה)</button>':'';
   if(!((p.gift[tk]||{})[part.k]))return '<section class="endc"><div class="big">🎁</div><h2>סיימת '+name+'!</h2><button class="btn primary block" data-act="gift" data-p="'+part.k+'">לפתוח את המתנה</button></section>';
   var other=parts.find(function(x){return x!==part&&x.k!=='evening'&&x.d<x.l.length;});
-  if(p.complete[tk])return '<section class="endc"><div class="big">🏆</div><h2>סיימת את כל המשימות של היום!</h2><p>קיבלת כוכב ⭐</p></section>';
-  if(waitingDay(k,p,tk))return '<section class="endc" style="background:var(--star-soft)"><div class="big">⏳</div><h2>סימנת הכול! כל הכבוד</h2><p>עכשיו אבא/אמא בודקים, ואז מגיע הכוכב ⭐</p></section>';
+  if(p.complete[tk])return '<section class="endc"><div class="big">🏆</div><h2>סיימת את כל המשימות של היום!</h2><p>קיבלת כוכב ⭐</p>'+bb+'</section>';
+  if(waitingDay(k,p,tk))return '<section class="endc" style="background:var(--star-soft)"><div class="big">⏳</div><h2>סימנת הכול! כל הכבוד</h2><p>עכשיו אבא/אמא בודקים, ואז מגיע הכוכב ⭐</p>'+bb+'</section>';
   return '<section class="endc"><div class="big">🎉</div><h2>סיימת '+name+'!</h2>'+(other?'<button class="btn primary block" data-act="part" data-p="'+other.k+'">'+other.e+' '+(other.l.length-other.d===1?'נשארה עוד משימה אחת':'נשארו עוד '+(other.l.length-other.d)+' משימות')+'</button>':'')+'</section>';}
 function listModal(){var c=kidCtx(),part=nowPart(dayParts(c));if(!part)return;
   openModal('<h2>'+part.e+' '+part.n+'</h2><div class="tlist">'+part.l.map(function(t){var s=showT(t,c.p,c.tk),d=isDone(c,t),pe=(c.p.pend[c.tk]||[]).indexOf(t.id)>=0,sk=(c.p.skip[c.tk]||[]).indexOf(t.id)>=0;
@@ -973,15 +980,20 @@ function hatch(i){var c=kidCtx(),p=c.p,grown=p.mypet&&petStage(c.k,p)>=4;if(p.my
   p.mypet={i:i,b:totalDone(p),n:petSize(c.k)};saveProg(c.k.id,p);if(grown){view.kt='album';view.albumPg=-1;}closeModal();window.scrollTo(0,0);sfx('day',c.k);confetti(c.k.calm?14:60,true);}
 
 /* ---------- kid actions ---------- */
+function stampAt(p,tk,id){var d=new Date(),old=dkey(addDays(d,-30));(p.at[tk]=p.at[tk]||{})[id]=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);['at','ny'].forEach(function(f){Object.keys(p[f]).forEach(function(x){if(x<old)delete p[f][x];});});}
+/* after noon, morning tasks nobody marked are asked one by one */
+function lateMorning(c,parts){if(view.part||new Date().getHours()<12)return null;var m=parts.find(function(x){return x.k==='morning';}),ny=c.p.ny[c.tk]||[];return m?m.l.find(function(t){return !isDone(c,t)&&ny.indexOf(t.id)<0;}):null;}
+function lateCard(c,t){var k=c.k,s=showT(t,c.p,c.tk);return '<section class="nowc"><p>🌅 '+G(k,'מה עשית הבוקר?','מה עשית הבוקר?','מה עשיתם הבוקר?')+'</p><div class="ne" aria-hidden="true">'+esc(s.e)+'</div><h2>'+esc(s.t)+'</h2><button class="gob" data-act="toggle" data-id="'+t.id+'">✓ עשיתי</button><button class="btn block" data-act="notyet" data-id="'+t.id+'">עוד לא עשיתי</button>'+(k.speak?'<div class="subs">'+sayBtn(k,t)+'</div>':'')+'</section>';}
+function notYet(id){var c=kidCtx(),l=c.p.ny[c.tk]=c.p.ny[c.tk]||[];if(l.indexOf(id)<0)l.push(id);saveProg(c.k.id,c.p);render();praise('תודה על הכנות! 💛');}
 function toggleTask(id,skip){
   var k=kidById(view.kidId);if(!k)return;
   var tk=dkey(new Date());var p=normP(clone(P(k.id)));
   var list=p.done[tk]||(p.done[tk]=[]);var tt=tasksOn(k.id,tk).find(function(x){return x.id===id;});
   var beforeLv=petStage(k,p);
   var i=list.indexOf(id);
-  if(i>=0){list.splice(i,1);unpend(p,tk,id);unskip(p,tk,id);delete p.dayOk[tk];var rv=settle(p,k,tk);saveProg(k.id,p);render();if(rv==='rev')toast(G(k,'הכוכב והשקל של היום חוזרים כשתסיים הכול שוב','הכוכב והשקל של היום חוזרים כשתסיימי הכול שוב','הכוכב והשקל של היום חוזרים כשמסיימים הכול שוב'));return;}
+  if(i>=0){list.splice(i,1);unpend(p,tk,id);unskip(p,tk,id);if(p.at[tk])delete p.at[tk][id];delete p.dayOk[tk];var rv=settle(p,k,tk);saveProg(k.id,p);render();if(rv==='rev')toast(G(k,'הכוכב והשקל של היום חוזרים כשתסיים הכול שוב','הכוכב והשקל של היום חוזרים כשתסיימי הכול שוב','הכוכב והשקל של היום חוזרים כשמסיימים הכול שוב'));return;}
   if(k.little){if(Date.now()-(view.lt||0)<1200)return;view.lt=Date.now();}
-  view.first=null;list.push(id);if(skip)(p.skip[tk]=p.skip[tk]||[]).push(id);if(tt&&tt.ap)(p.pend[tk]=p.pend[tk]||[]).push(id);
+  view.first=null;list.push(id);stampAt(p,tk,id);if(skip)(p.skip[tk]=p.skip[tk]||[]).push(id);if(tt&&tt.ap)(p.pend[tk]=p.pend[tk]||[]).push(id);
   var res=settle(p,k,tk),kind=res==='week'?'week':res==='day'?'day':'task';
   var afterLv=petStage(k,p);
   if(kind!=='task')p.celeb=tk;
@@ -1118,19 +1130,20 @@ function dayModal(id,key){var k=kidById(id);if(!k)return;var p=normP(clone(P(id)
   h+='<h3>סוג היום</h3><div class="row">'+[['',hol?'🎉 חג':'📅 רגיל'],['vac','🏖️ חופש'],['sick','🤒 מחלה']].concat(hol?[['on','📅 רגיל למרות החג']]:[]).map(function(o){return '<button class="chip" data-act="doff" data-id="'+id+'" data-k="'+key+'" data-v="'+o[0]+'" aria-pressed="'+(ov===o[0])+'">'+o[1]+'</button>';}).join('')+'</div>'+
     '<label class="field"><span>להחיל את הבחירה גם על הימים הבאים, עד (לא חובה)</span><input type="date" id="offto" min="'+key+'"></label>';
   if(!fut){var di=dayInfo(k,p,key),dn=p.done[key]||[],pe=p.pend[key]||[],f=p.forced[key]||'';
-    if(waitingDay(k,p,key))h+='<div class="remind">🌟 '+esc(k.name)+' '+G(k,'סימן','סימנה','סימן/ה')+' את כל המשימות. בדקו למטה, הסירו סימון ממה שלא נעשה, ואז:<button class="btn good block" style="margin-top:8px" data-act="dayok" data-id="'+id+'" data-k="'+key+'">✅ בדקתי, לאשר את היום</button></div>';
+    if(waitingDay(k,p,key))h+='<div class="remind">🌟 '+esc(k.name)+' '+G(k,'סימן','סימנה','סימן/ה')+(nyRest(k,p,key)?' מה שנעשה, ואמר/ה בכנות מה לא 💛 אתם מחליטים אם מגיע כוכב.':' את כל המשימות.')+' בדקו למטה, הסירו סימון ממה שלא נעשה, ואז:<button class="btn good block" style="margin-top:8px" data-act="dayok" data-id="'+id+'" data-k="'+key+'">✅ בדקתי, לאשר את היום</button></div>';
     h+='<h3>כוכב '+(p.complete[key]?'⭐ (יש)':'(אין)')+'</h3><div class="row">'+[['','🤖 אוטומטי'],['on','⭐ לתת'],['off','✖ בלי כוכב']].map(function(o){return '<button class="chip" data-act="dforce" data-id="'+id+'" data-k="'+key+'" data-v="'+o[0]+'" aria-pressed="'+(f===o[0])+'">'+o[1]+'</button>';}).join('')+'</div>';
     if(p.good[key])h+='<div class="remind">💛 '+p.good[key][0]+' '+esc(goodText(p.good[key]))+'</div>';if(p.mis[key]==='done')h+='<p class="muted">🤫 משימה סודית: '+missionOf(id,key)+' ✓</p>';
-    h+='<h3>משימות ('+di.marked+'/'+di.rq.length+')</h3>'+(di.tasks.length?sortTasks(di.tasks).map(function(t){var isD=dn.indexOf(t.id)>=0,isP=isD&&pe.indexOf(t.id)>=0;var s=showT(t,p,key);return '<button class="prow" data-act="dtask" data-id="'+id+'" data-k="'+key+'" data-t="'+t.id+'"><span class="pe">'+esc(s.e)+'</span><span class="pb"><span>'+esc(s.t)+'</span><small>'+((p.skip[key]||[]).indexOf(t.id)>=0?'❓ סומן: לא היה צורך היום ':'')+(s.picked?'🎲 נבחרה מתוך 3 ':'')+(t.p==='evening'?'אופציונלי':'')+(isP?' ⏳ מחכה לאישור (הקשה מאשרת)':'')+'</small></span><span style="font-size:24px">'+(isD?(isP?'⏳':'✅'):'⬜')+'</span></button>';}).join(''):'<p class="muted">אין משימות ביום הזה.</p>');
+    var ats=p.at[key]||{},tm0={};Object.keys(ats).forEach(function(x){tm0[ats[x]]=(tm0[ats[x]]||0)+1;});Object.keys(tm0).sort().forEach(function(x){if(tm0[x]>=4)h+='<div class="remind">⚡ '+tm0[x]+' משימות סומנו באותה דקה ('+x+')</div>';});
+    h+='<h3>משימות ('+di.marked+'/'+di.rq.length+')</h3>'+(di.tasks.length?sortTasks(di.tasks).map(function(t){var isD=dn.indexOf(t.id)>=0,isP=isD&&pe.indexOf(t.id)>=0;var s=showT(t,p,key);return '<button class="prow" data-act="dtask" data-id="'+id+'" data-k="'+key+'" data-t="'+t.id+'"><span class="pe">'+esc(s.e)+'</span><span class="pb"><span>'+esc(s.t)+'</span><small>'+((p.skip[key]||[]).indexOf(t.id)>=0?'❓ סומן: לא היה צורך היום ':'')+(s.picked?'🎲 נבחרה מתוך 3 ':'')+(t.p==='evening'?'אופציונלי ':'')+(isD&&ats[t.id]?'🕐 '+ats[t.id]:'')+(!isD&&(p.ny[key]||[]).indexOf(t.id)>=0?'💛 אמר/ה בכנות: עוד לא עשיתי':'')+(isP?' ⏳ מחכה לאישור (הקשה מאשרת)':'')+'</small></span><span style="font-size:24px">'+(isD?(isP?'⏳':'✅'):'⬜')+'</span></button>';}).join(''):'<p class="muted">אין משימות ביום הזה.</p>');
   } else h+='<p class="muted">יום עתידי: אפשר לסמן מראש חופש או מחלה.</p>';
   openModal(h+'<button class="btn block" data-act="close">סגירה</button>');}
 function pApprovals(){var days=[],items=[],lim=dkey(addDays(new Date(),-14)),td=dkey(new Date());
   cfg.kids.forEach(function(k){var p=normP(clone(P(k.id))),dset={};
-    Object.keys(p.done).sort().forEach(function(key){if(key>=lim&&key<=td&&waitingDay(k,p,key)){days.push({k:k,key:key,n:dayInfo(k,p,key).rq.length});dset[key]=1;}});
+    Object.keys(p.done).sort().forEach(function(key){if(key>=lim&&key<=td&&waitingDay(k,p,key)){days.push({k:k,key:key,n:dayInfo(k,p,key).marked,ny:nyList(k,p,key)});dset[key]=1;}});
     Object.keys(p.pend).sort().forEach(function(key){if(dset[key])return;(p.pend[key]||[]).forEach(function(tid){items.push({k:k,key:key,tid:tid,t:(function(x){return x&&showT(x,p,key);})(tasksOn(k.id,key).find(function(x){return x.id===tid;})),sk:(p.skip[key]||[]).indexOf(tid)>=0});});});});
   if(!days.length&&!items.length)return '';
   return '<div class="card" style="border:2px solid var(--star)"><h3>✅ מחכה לאישור ('+(days.length+items.length)+')</h3>'+
-    days.map(function(x){var a='data-id="'+x.k.id+'" data-k="'+x.key+'"';return '<div class="prow"><span class="pe">🌟</span><span class="pb"><span>'+esc(x.k.name)+' '+G(x.k,'סימן','סימנה','סימן/ה')+' את כל '+x.n+' המשימות</span><small>יום '+DAYS[dateFromKey(x.key).getDay()]+' '+fmtKey(x.key)+' · לבדוק שבאמת נעשה</small></span><button class="iconbtn" data-act="hday" '+a+' aria-label="לבדוק משימות">🔍</button><button class="btn small good" data-act="dayok" '+a+'>✅ לאשר</button></div>';}).join('')+
+    days.map(function(x){var a='data-id="'+x.k.id+'" data-k="'+x.key+'"';return '<div class="prow"><span class="pe">🌟</span><span class="pb"><span>'+esc(x.k.name)+' '+G(x.k,'סימן','סימנה','סימן/ה')+(x.ny.length?' '+x.n+' משימות':' את כל '+x.n+' המשימות')+'</span><small>'+(x.ny.length?'💛 בכנות, לא נעשה: '+x.ny.map(function(t){return esc(t.t);}).join(', ')+' · ':'')+'יום '+DAYS[dateFromKey(x.key).getDay()]+' '+fmtKey(x.key)+' · לבדוק שבאמת נעשה</small></span><button class="iconbtn" data-act="hday" '+a+' aria-label="לבדוק משימות">🔍</button><button class="btn small good" data-act="dayok" '+a+'>✅ לאשר</button></div>';}).join('')+
     items.map(function(x){var a='data-id="'+x.k.id+'" data-k="'+x.key+'" data-t="'+x.tid+'"';return '<div class="prow"><span class="pe">'+esc(x.t?x.t.e:'❔')+'</span><span class="pb"><span>'+esc(x.t?x.t.t:'משימה שנמחקה')+'</span><small>'+esc(x.k.name)+' · '+fmtKey(x.key)+(x.sk?' · ❓ סומן: לא היה צורך':'')+'</small></span><button class="iconbtn" data-act="apok" '+a+' aria-label="אישור">✅</button><button class="iconbtn" data-act="apno" '+a+' aria-label="לא אושר">✖️</button></div>';}).join('')+'</div>';}
 function pReport(){var today=new Date();today.setHours(12,0,0,0);var ws=weekStart(today);var h='<p class="muted">סיכום של 14 הימים האחרונים (בלי היום). ימי חופש, מחלה וחג לא נספרים.</p>'+hiddenNote();
   visKids().forEach(function(k){var p=normP(clone(P(k.id)));var miss={},moods={},work=0,full=0;
@@ -1200,6 +1213,7 @@ document.addEventListener('click',function(ev){
     case 'plist': listModal(); break;
     case 'ltog': (function(){var c=kidCtx(),t=c.di.tasks.find(function(x){return x.id===id;});if(!t)return;if(!isDone(c,t)&&(t.q||(t.pk&&!showT(t,c.p,c.tk).picked))){view.first=id;closeModal();window.scrollTo(0,0);return;}toggleTask(id);if($ov.querySelector('.tlist'))listModal();})(); break;
     case 'noneed': toggleTask(id,true); break;
+    case 'notyet': notYet(id); break;
     case 'choose': case 'unchoose': (function(){var c=kidCtx(),m=c.p.pick[c.tk]=c.p.pick[c.tk]||{};if(a==='choose'){var o=poolFor(c.k.id,c.tk,id)[+b.dataset.i];if(!o)return;m[id]=o;}else delete m[id];view.first=id;saveProg(c.k.id,c.p);sfx('tap',c.k);render();})(); break;
     case 'gift': giftModal(b.dataset.p); break;
     case 'gtake': takeGift(+b.dataset.i); break;
@@ -1217,7 +1231,7 @@ document.addEventListener('click',function(ev){
       var c=clone(cfg),f=famGoal();c.fam=a==='famnew'||!f?newFam(e,n,v):Object.assign({},f,{e:e,n:n,a:v});saveCfg(c);render();toast('נשמר');})(); break;
     case 'famoff': var cf=clone(cfg);cf.fam={a:0};saveCfg(cf);render(); break;
     case 'poolsave': (function(){var l=document.getElementById('pool').value.split('\n').map(function(x){return x.trim().slice(0,70);}).filter(Boolean).slice(0,40);if(l.length&&l.length<3){toast('צריך לפחות 3 הצעות');return;}var c=clone(cfg);if(l.length)c.pool=l;else delete c.pool;saveCfg(c);render();toast('נשמר');})(); break;
-    case 'pickadd': (function(){var pv=clone(cfg),c=clone(cfg),n=0;[0,1,2,3,4].forEach(function(d){var s=c.schedule[view.pk]=c.schedule[view.pk]||{},l=s[d]=s[d]||[];if(l.some(function(x){return x.pk;}))return;l.push(Object.assign(mkTask('🎲','משימה לבחירה','afternoon','',0),{pk:1}));n++;});if(!n){toast('כבר יש משימה לבחירה בכל הימים');return;}saveCfg(c);render();toastUndo('נוסף ב־'+n+' ימים',function(){saveCfg(pv);render();});})(); break;
+    case 'pickadd': (function(){var pv=clone(cfg),c=clone(cfg),n=0;[0,1,2,3,4].forEach(function(d){var s=c.schedule[view.pk]=c.schedule[view.pk]||{},l=s[d]=s[d]||[];if(l.some(function(x){return x.pk;}))return;l.push(Object.assign(mkTask('🎲','משימה לבחירה','evening','',0),{pk:1}));n++;});if(!n){toast('כבר יש משימה לבחירה בכל הימים');return;}saveCfg(c);render();toastUndo('נוסף ב־'+n+' ימים',function(){saveCfg(pv);render();});})(); break;
     case 'mascot': var m=document.getElementById('mascot');if(m){var kk=kidById(view.kidId),pp=P(kk.id);m.classList.remove('bounce','spin','wig');void m.offsetWidth;m.classList.add(['bounce','spin','wig'][Math.floor(Math.random()*3)]);if(kk.sound!==false&&!kk.calm)tone([[440,660],[523,784],[392,587,880]][Math.floor(Math.random()*3)],0.2,0.1);if(!kk.calm)confetti(12,true);var bb=document.getElementById('bub');if(bb){bb.textContent=((pp.pet&&pp.pet.name)?pp.pet.name+': ':'')+petLine(kk);bb.hidden=false;clearTimeout(window._bt);window._bt=setTimeout(function(){bb.hidden=true;},2600);}} break;
     case 'petname': openModal('<h2>איך קוראים לחבר שלי?</h2><input id="petn" maxlength="12" style="font-size:22px;padding:10px;width:100%;text-align:center" value="'+esc((P(view.kidId).pet&&P(view.kidId).pet.name)||'')+'"><button class="btn primary block" data-act="petsave">שמור 💛</button>','center'); break;
     case 'petsave': var ni=document.getElementById('petn'),p2=clone(P(view.kidId));p2.done=p2.done||{};p2.complete=p2.complete||{};p2.ledger=p2.ledger||[];p2.pet={name:(ni&&ni.value||'').trim().slice(0,12)};saveProg(view.kidId,p2);closeModal();render(); break;
@@ -1359,14 +1373,24 @@ setInterval(function(){if(view.screen==='home'||view.screen==='kid')scheduleRend
 
 /* ---------- one-time migration (v2): add new default tasks + clear test progress ---------- */
 var migrated=false;
-function migrate(){if(migrated||!cfg||(cfg.v||0)>=12||!cfg.schedule)return;migrated=true;var c=clone(cfg),v0=c.v||0;c.v=12;if(!c.dayValue)c.dayValue=1;
+/* v13: shorter lists. Tasks that leave are only hidden, from tomorrow on, and can be shown again in the parents' area */
+function lightLists(c){var from=dkey(addDays(new Date(),1)),out=/^לאכול ארוחת|^זמן מסך$|^לספר ל|^לשטוף פנים$|^לשים תיק במקום$/,night=/^לארוז את התיק למחר$|^להכין בגדים למחר$|^מקלחת$|^לקרוא ספר$/;
+  c.kids.filter(function(k){return !k.little&&!isHidden(k);}).forEach(function(k,i){var sc=c.schedule[k.id]||{};Object.keys(sc).forEach(function(d){var l=sc[d]||[],day=+d,both=l.some(function(x){return /כביסה/.test(x.t);})&&l.some(function(x){return /זבל/.test(x.t);});
+    l.forEach(function(x){if(x.t==='מקלחת ופיג׳מה')x.t='מקלחת';
+      if(night.test(x.t)||(x.t==='לצחצח שיניים'&&x.p==='afternoon'))x.p='night';
+      if(!/שיניים/.test(x.t))x.m=0;
+      var hide=out.test(x.t)||(/לסבתא/.test(x.t)&&day!==1&&day!==3)||(both&&(/כביסה/.test(x.t)?(day+i)%2===1:/זבל/.test(x.t)&&(day+i)%2===0));
+      if(hide&&!x.hid)x.hid=from;});
+    if(day<5&&l.length&&!l.some(function(x){return x.pk;}))l.push(Object.assign(mkTask('🎲','משימה לבחירה','evening','',0),{pk:1}));});});}
+function migrate(){if(migrated||!cfg||(cfg.v||0)>=13||!cfg.schedule)return;migrated=true;var c=clone(cfg),v0=c.v||0;c.v=13;if(!c.dayValue)c.dayValue=1;
   if(v0<11)c.kids.forEach(function(k){if(v0<9&&NEW_PINS[k.id])k.pin=NEW_PINS[k.id];var sc=c.schedule[k.id];if(sc){if(v0<2&&['k1','k2','k3'].indexOf(k.id)>=0)addExtras(sc,k.id);if(v0<4)applyMorning(sc);applyV7(sc,k.id);for(var dd in sc)(sc[dd]||[]).forEach(function(x){if(x.t==='נטילת ידיים')x.e='🚰';});}if(v0<2)saveProg(k.id,{done:{},complete:{},ledger:[]});});
   if(v0<10){c.kids.forEach(function(k){if(k.id==='k1')k.mascot='butterfly';});var p1=clone(P('k1'));if(p1.stickers&&p1.stickers.length){var si=0;p1.stickers.forEach(function(x,i){if(!x.s)x.e=STICKERS_GIRL[i%STICKERS_GIRL.length];else{x.e=SURPRISE_GIRL[si%SURPRISE_GIRL.length];si++;}});saveProg('k1',p1);}}
   if(v0<11){Object.keys(c.schedule).forEach(function(kid){var sd=c.schedule[kid];Object.keys(sd).forEach(function(d){(sd[d]||[]).forEach(function(x){if(x.ev){x.p='evening';delete x.ev;}});});});}
-  /* v12: taking out the trash asks first; first family goal */
+  if(v0<12){/* v12: taking out the trash asks first; first family goal */
   var ask=function(x){if(x.q==null&&/זבל|אשפה/.test(x.t))x.q='הפח מלא?';};
   Object.keys(c.schedule).forEach(function(kid){var sd=c.schedule[kid];Object.keys(sd).forEach(function(d){(sd[d]||[]).forEach(ask);});});(c.rot||[]).forEach(ask);
-  if(!c.fam)c.fam=newFam('🍕','ערב פיצה משפחתי',30);
+  if(!c.fam)c.fam=newFam('🍕','ערב פיצה משפחתי',30);}
+  if(v0<13)lightLists(c);
   saveCfg(c);}
 /* ---------- boot ---------- */
 if(window.STANDALONE_HOLD)return;
