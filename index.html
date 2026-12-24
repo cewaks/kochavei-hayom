@@ -210,6 +210,36 @@ button.prow{width:100%;text-align:start}
 .wrow{display:grid;grid-template-columns:40px 1fr 22px;gap:8px;align-items:center;font-size:13px;color:var(--ink)}
 .toast .undo{color:var(--star);font-weight:bold;margin-inline-start:8px;min-height:32px;padding:0 6px}
 .brand .logo{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+/* kid screen: tabs, one task at a time */
+textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--surface-2);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+.pill{background:var(--surface);border-radius:99px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.top h1{overflow-wrap:anywhere}
+body:has(.knav) .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+#app:has(.knav){padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));gap:12px}
+.knav{position:fixed;z-index:20;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:6px;background:var(--surface);padding:6px max(10px,calc(50vw - 270px)) calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 16px rgba(21,49,58,.1)}
+.knav button{flex:1;border-radius:16px;padding:4px;font-size:15px;color:var(--muted)}.knav b{display:block;font-size:25px;line-height:1.25;font-weight:400}
+.knav [aria-current="page"]{background:var(--kid-soft);color:var(--ink);font-weight:bold}
+.parts{display:flex;gap:8px}.parts button{flex:1;min-height:44px;border-radius:14px;background:var(--surface);border:3px solid transparent;font-size:16px}.parts [aria-pressed="true"]{border-color:var(--kid);background:var(--kid-soft)}
+.petrow{margin-top:8px;display:flex;align-items:center;gap:14px}.petrow .mascot{flex:none}.petrow .info{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0}.petrow b{font-weight:400;font-size:18px;line-height:1.3}.petn{min-height:28px}
+.mascot .two,.sf .two{font-size:.6em;white-space:nowrap}
+.pdots{display:flex;flex-wrap:wrap;gap:4px}.pdots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--kid);background:var(--surface)}.pdots .on{background:var(--good);border-color:var(--good)}
+.nowc{--deep:color-mix(in srgb,var(--kid) 62%,#000);background:color-mix(in srgb,var(--kid) 84%,#000);color:#fff;border-radius:28px;padding:14px 16px 16px;text-align:center}
+.nowc .ne{font-size:clamp(56px,11vh,92px);line-height:1.2}.nowc .ne.sm{font-size:46px}.nowc h2{font-size:28px;line-height:1.2}.nowc p{margin:4px 0 0;font-size:16px}
+.gob{display:block;width:100%;min-height:62px;margin-top:12px;border-radius:20px;background:#fff;color:#15313A;font:25px var(--f-display)}.gob:active,.tile:active{transform:scale(.97)}
+.subs{display:flex;gap:8px;margin-top:8px}.subs button,.opts3 button{flex:1;min-height:48px;border-radius:15px;background:var(--deep);font-size:16px;padding:4px 6px}.opts3{display:grid;gap:8px;margin-top:10px}.opts3 button{min-height:54px;font-size:18px}
+.nowc button:focus-visible{outline-color:#fff}
+.endc{background:var(--surface);border-radius:26px;box-shadow:var(--shadow);padding:18px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}.endc .big{font-size:64px;line-height:1.1}.endc p{margin:0}
+.linkb{min-height:44px;padding:0 4px;text-decoration:underline;font-size:16px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.tile{background:var(--surface);border-radius:18px;padding:9px 5px;font-size:14px;line-height:1.25;border:2px solid transparent;overflow-wrap:anywhere}.tile b{display:block;font-size:32px;line-height:1.25;font-weight:400;white-space:nowrap}
+.tile.soft{background:var(--kid-soft)}.tile.soft[aria-pressed="true"]{border-color:var(--ink)}.tile.env{background:var(--star-soft);border:2px dashed var(--star)}
+.moodline{background:var(--surface);border-radius:18px;padding:8px 12px;text-align:center;font-size:15px}.moodline b{font-weight:400}.moodline div{display:flex;justify-content:space-between}.moodline button{flex:1;min-height:46px;font-size:29px;line-height:1;border-radius:14px}.moodline [aria-pressed="true"]{background:var(--kid-soft)}
+.tlist>*{display:flex;width:100%;align-items:center;gap:10px;min-height:58px;text-align:start;font-size:18px;border-bottom:1px solid var(--line)}.tlist .temoji{font-size:28px;width:38px}.tlist .check{width:34px;height:34px;font-size:18px}.check.on{background:var(--good);border-color:var(--good);color:#fff}
+.jarc{flex-direction:row;align-items:center;gap:18px}.jar{flex:none;width:86px;height:108px;border:5px solid var(--line);border-top-width:12px;border-radius:14px 14px 26px 26px;overflow:hidden;display:flex;align-items:flex-end}.jar i{display:block;width:100%;background:var(--star)}.lbl{font-size:14px;color:var(--muted)}
+.pot{display:flex;flex-wrap:wrap;gap:4px;font-size:25px;line-height:1.2}.pot i{font-style:normal;filter:grayscale(1);opacity:.28}.pot .on{filter:none;opacity:1}.bar.big{height:24px}
+.sib{display:flex;align-items:center;gap:12px;width:100%;text-align:start;min-height:62px;font-size:18px}.sf{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:32px;line-height:1;flex:none}.sib b{font-weight:400}.sib small{font-size:15px}
+.gweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;font-size:14px}.gweek b{display:grid;place-items:center;aspect-ratio:1;border-radius:12px;background:var(--surface-2);font-size:23px;line-height:1;border:2px solid var(--line)}.gweek .today b{border-color:var(--kid)}
+.park{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:center;align-content:flex-end;min-height:290px;border-radius:22px;padding:80px 12px 18px;background:linear-gradient(#BDE6F5 0 30%,#8CCB7E 30%)}.park span{font-size:56px;line-height:1.1;text-align:center;white-space:nowrap}.park small{display:block;font-size:14px;color:#15313A}.park .no{filter:brightness(0);opacity:.2}
+.modal>*{flex:none}.modal .tiles .tile{min-height:64px}.big.giftb{font-size:84px;line-height:1.1;animation:pop .6s}.pickst{display:flex;gap:16px}.pickst button{width:116px;height:116px;border-radius:26px;font-size:70px;line-height:1;background:var(--star-soft);border:4px solid var(--star)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:380px){.pad{grid-template-columns:repeat(3,68px)}.key{height:68px}.stats{grid-template-columns:1fr}}
 </style>
@@ -483,8 +513,8 @@ var PETS=[
   {n:'צב',s:['🥚','🐣','🐢','🐢🌿','🐢👑']},{n:'דבורה',f:1,s:['🥚','🐛','🐝','🌼','🍯']},{n:'פיל',s:['🥜','🐘','🐘🎈','🐘🎪','🐘👑']}
 ];
 function hstr(x){var h=7;for(var i=0;i<x.length;i++)h=(h*31+x.charCodeAt(i))|0;return Math.abs(h);}
-/* same pet on every phone for that kid and day */
-function petOf(kid){return PETS[hstr(String(kid&&kid.id)+'|'+dkey(new Date()))%PETS.length];}
+/* the pet the child chose; until then, the same random pet on every phone for that kid and day */
+function petOf(kid){var mp=kid&&P(kid.id).mypet;if(mp&&PETS[mp.i])return PETS[mp.i];return PETS[hstr(String(kid&&kid.id)+'|'+dkey(new Date()))%PETS.length];}
 var LEVELS = [0,10,30,70,120];
 var COLORS = ['#2E86C1','#8E5BD0','#1E9E6A','#E07B28','#D9467A','#0E8F9A'];
 var PRAISE = ['כל הכבוד!','יופי!','מעולה!','מצוין!','וואו!','איזה יופי!','עבודה טובה!','ממש מצוין!'];
@@ -512,7 +542,7 @@ function kidById(id){return (cfg&&cfg.kids||[]).find(function(k){return k.id===i
 function P(id){var p=prog[id];return p?p:{done:{},complete:{},ledger:[]};}
 function reqT(l){return l.filter(function(t){return t.p!=='evening';});}
 function tasksFor(kid,dow){var s=cfg.schedule&&cfg.schedule[kid];return (s&&s[String(dow)])||[];}
-function sortTasks(list){var o={morning:0,afternoon:1};return list.map(function(t,i){return [t,i];}).sort(function(a,b){var pa=o[a[0].p]||0,pb=o[b[0].p]||0;if(pa!==pb)return pa-pb;return a[1]-b[1];}).map(function(x){return x[0];});}
+function sortTasks(list){var o={morning:0,afternoon:1,evening:2};return list.map(function(t,i){return [t,i];}).sort(function(a,b){var pa=o[a[0].p]||0,pb=o[b[0].p]||0;if(pa!==pb)return pa-pb;return a[1]-b[1];}).map(function(x){return x[0];});}
 function balance(p){return (p.ledger||[]).reduce(function(s,e){return s+(+e.a||0);},0);}
 function totalDone(p){var n=0;for(var k in p.done)n+=(p.done[k]||[]).length;return n;}
 function level(total){var l=0;for(var i=0;i<LEVELS.length;i++)if(total>=LEVELS[i])l=i;return l;}
@@ -540,7 +570,14 @@ var ALBUM=[
   {id:'games',n:'משחקים',e:'🎮',t:[['🎮','🕹️','👾','🎲','🍄','🪙'],['img0','img1'],['💎']]},
   {id:'magic',n:'קסם',e:'🪄',t:[['🎀','👑','🩰','🫧','🪄','🦢'],['🧜‍♀️','🧚‍♀️'],['👸']]},
   {id:'champs',n:'אלופים',e:'🏆',t:[['⚽','🏀','🎯','⚡','🔥','💥'],['🥇','🦸'],['🏆']]},
-  {id:'sea',n:'ים',e:'🌊',t:[['🐙','🐠','🐳','🐚','🦀','⛵'],['🦈','🏝️'],['🐋']]}
+  {id:'sea',n:'ים',e:'🌊',t:[['🐙','🐠','🐳','🐚','🦀','⛵'],['🦈','🏝️'],['🐋']]},
+  /* surprise pages (s): filled only by the gifts at the end of each part of the day, with no money bonus */
+  {id:'s1',s:1,n:'חברים מהיער',e:'🦉',t:[['🐨','🦒','🦔','🐧','🦉','🐸','🐵','🦓','🦩'],[],[]]},
+  {id:'s2',s:1,n:'טעים!',e:'🍉',t:[['🍉','🍕','🥨','🥑','🍿','🥞','🍔','🌽','🍒'],[],[]]},
+  {id:'s3',s:1,n:'טיולים',e:'🚂',t:[['🚂','🚁','🚜','🚒','🚲','🎡','🗺️','🧭','⛺'],[],[]]},
+  {id:'s4',s:1,n:'במה',e:'🎭',t:[['🎺','🥁','🎻','🎷','🎭','🎬','📸','🖍️','🎤'],[],[]]},
+  {id:'s5',s:1,n:'דינוזאורים',e:'🦖',t:[['🦕','🦖','🌋','🦎','🐊','🦂','🦴','🥚','🌴'],[],[]]},
+  {id:'s6',s:1,n:'המצאות',e:'🤖',t:[['🤖','🔬','🧲','💡','🧪','🔋','📡','⚙️','🔦'],[],[]]}
 ];
 var RAR=['רגילה','💎 נדירה','✨ נוצצת'];
 function pageBonus(){return cfg.pageBonus==null?3:(+cfg.pageBonus||0);}
@@ -550,24 +587,24 @@ function pageProg(p,pg,o){o=o||owned(p);var all=pageAll(pg);return {have:all.fil
 function pageDone(p,pg,o){var q=pageProg(p,pg,o);return q.have>=q.total;}
 function pageOf(e){return ALBUM.find(function(pg){return pageAll(pg).indexOf(e)>=0;});}
 function tierOf(e){var pg=pageOf(e);if(!pg)return 0;return pg.t[1].indexOf(e)>=0?1:pg.t[2].indexOf(e)>=0?2:0;}
-function curPage(p){var o=owned(p),best=-1,bi=0;ALBUM.forEach(function(pg,i){var q=pageProg(p,pg,o);if(q.have<q.total&&q.have>best){best=q.have;bi=i;}});return bi;}
+function curPage(p){var o=owned(p),best=-1,bi=0;ALBUM.forEach(function(pg,i){if(pg.s)return;var q=pageProg(p,pg,o);if(q.have<q.total&&q.have>best){best=q.have;bi=i;}});return bi;}
 /* new stickers go to the page closest to completion, never a duplicate while anything of that rarity is missing */
 function drawSticker(p,tier){var o=owned(p);
-  var order=ALBUM.map(function(pg,i){return {pg:pg,i:i,h:pageProg(p,pg,o).have};}).sort(function(a,b){return b.h-a.h||a.i-b.i;});
+  var order=ALBUM.filter(function(pg){return !pg.s;}).map(function(pg,i){return {pg:pg,i:i,h:pageProg(p,pg,o).have};}).sort(function(a,b){return b.h-a.h||a.i-b.i;});
   var tiers=tier===2?[2,1,0]:tier===1?[1,0]:[0,1];
   for(var a=0;a<tiers.length;a++)for(var b=0;b<order.length;b++){var l=order[b].pg.t[tiers[a]].filter(function(e){return !o[e];});if(l.length)return {e:l[Math.floor(Math.random()*l.length)],r:tiers[a]};}
-  var com=[].concat.apply([],ALBUM.map(function(pg){return pg.t[0];}));return {e:com[Math.floor(Math.random()*com.length)],r:0};}
+  var com=[].concat.apply([],ALBUM.filter(function(pg){return !pg.s;}).map(function(pg){return pg.t[0];}));return {e:com[Math.floor(Math.random()*com.length)],r:0};}
 function addSticker(p,tk,tier,extra){var x=drawSticker(p,tier);var st={d:tk,e:x.e,r:x.r};for(var k in extra)st[k]=extra[k];p.stickers.push(st);
   var pg=pageOf(x.e);p.pages=p.pages||{};
   if(pg&&!p.pages[pg.id]&&pageDone(p,pg)){p.pages[pg.id]=tk;var b=pageBonus();if(b>0)p.ledger.push({id:uid(),d:tk,a:b,n:'📖 עמוד שלם: '+pg.n,pg:pg.id});}}
 function awardDay(p,tk,kid){p.ledger=p.ledger||[];p.stickers=p.stickers||[];
   if(!p.ledger.some(function(e){return e.day===tk;}))p.ledger.push({id:uid(),d:tk,a:dayVal(),n:'יום מלא',day:tk});
-  if(!p.stickers.some(function(x){return x.d===tk&&!x.s&&!x.w;}))addSticker(p,tk,Math.random()<0.15?1:0,{});
+  if(!p.stickers.some(function(x){return x.d===tk&&!x.s&&!x.w&&!x.g;}))addSticker(p,tk,Math.random()<0.15?1:0,{});
   if(!kid)return;
   var st=streakOf(p,kid);if(st>=3&&st%3===0&&!p.stickers.some(function(x){return x.d===tk&&x.s;}))addSticker(p,tk,1,{s:1});
   var ws=weekStart(dateFromKey(tk)),wk=dkey(ws),wd=workDays(kid,p,ws);
   if(wd>0&&weekPoints(p,ws)>=wd&&!p.stickers.some(function(x){return x.w===wk;}))addSticker(p,tk,2,{w:wk});}
-function revokeDay(p,tk){if(p.complete)delete p.complete[tk];p.ledger=(p.ledger||[]).filter(function(e){return e.day!==tk;});p.stickers=(p.stickers||[]).filter(function(x){return x.d!==tk;});
+function revokeDay(p,tk){if(p.complete)delete p.complete[tk];p.ledger=(p.ledger||[]).filter(function(e){return e.day!==tk;});p.stickers=(p.stickers||[]).filter(function(x){return x.d!==tk||x.g;});
   if(p.pages)Object.keys(p.pages).forEach(function(id){var pg=ALBUM.find(function(g){return g.id===id;});if(!pg||!pageDone(p,pg)){delete p.pages[id];p.ledger=p.ledger.filter(function(e){return e.pg!==id;});}});}
 var reconTimer=null;
 function reconcileAll(){if(!cfg||!cfg.kids)return;var tk=dkey(new Date());
@@ -576,19 +613,20 @@ function daysDone(p){var n=0;for(var k in (p.complete||{}))if(p.complete[k])n++;
 function streakOf(p,k){var d=new Date();d.setHours(12,0,0,0);var c=p.complete||{};if(!c[dkey(d)])d=addDays(d,-1);var n=0;
   for(var i=0;i<60;i++){var key=dkey(d);if(c[key])n++;else if(k?(offInfo(k.id,key,p)||!reqT(tasksOn(k.id,key)).length):d.getDay()===6){}else break;d=addDays(d,-1);}return n;}
 function accHtml(p){var c=daysDone(p);return (c>=1?'<i class="acc a1">'+(c>=6?'👑':'🎩')+'</i>':'')+(c>=3?'<i class="acc a2">🕶️</i>':'')+(c>=10?'<i class="acc a3">🎀</i>':'');}
+function albumTabs(p,i,o){o=o||owned(p);return '<div class="pages"><button class="pgbtn'+(i===-1?' on':'')+'" data-act="albpg" data-i="-1" aria-label="הפארק שלי" aria-pressed="'+(i===-1)+'">🏞️</button>'+ALBUM.map(function(g,j){return '<button class="pgbtn'+(j===i?' on':'')+(pageDone(p,g,o)?' done':'')+'" data-act="albpg" data-i="'+j+'" aria-label="'+g.n+'" aria-pressed="'+(j===i)+'">'+g.e+'</button>';}).join('')+'</div>';}
 function collHtml(p){var o=owned(p),c=daysDone(p),nx=ACC.filter(function(x){return x>c;})[0],have=0,tot=0;
   ALBUM.forEach(function(pg){var q=pageProg(p,pg,o);have+=q.have;tot+=q.total;});
   var i=view.albumPg==null?curPage(p):view.albumPg,pg=ALBUM[i],q=pageProg(p,pg,o),dn=q.have>=q.total;
-  var tabs='<div class="pages">'+ALBUM.map(function(g,j){return '<button class="pgbtn'+(j===i?' on':'')+(pageDone(p,g,o)?' done':'')+'" data-act="albpg" data-i="'+j+'" aria-label="'+g.n+'" aria-pressed="'+(j===i)+'">'+g.e+'</button>';}).join('')+'</div>';
+  var tabs=albumTabs(p,i,o);
   var slots=pg.t.map(function(l,t){return l.map(function(e){return '<span class="slot t'+t+(o[e]?' got':'')+'" title="'+RAR[t]+'">'+(o[e]?stk(e):'<span class="ghost">'+stk(e)+'</span>')+(o[e]>1?'<i class="dup">×'+o[e]+'</i>':'')+'</span>';}).join('');}).join('');
   var extra=(p.stickers||[]).filter(function(x){return !pageOf(x.e);});
   return '<div class="card album"><div class="row spread"><h3>📖 האלבום שלי</h3><span class="lbl">'+have+'/'+tot+' מדבקות</span></div>'+tabs+
-    '<div class="row spread"><b>'+pg.e+' '+pg.n+' · '+q.have+'/'+q.total+'</b><span class="lbl">'+(dn?'✅ העמוד הושלם!':pageBonus()>0?'עמוד שלם = +'+pageBonus()+' ₪':'')+'</span></div>'+
+    '<div class="row spread"><b>'+pg.e+' '+pg.n+' · '+q.have+'/'+q.total+'</b><span class="lbl">'+(dn?'✅ העמוד הושלם!':pg.s?'🎁 מתמלא מהמתנות':pageBonus()>0?'עמוד שלם = +'+pageBonus()+' ₪':'')+'</span></div>'+
     '<div class="slots">'+slots+'</div>'+
-    '<div class="lbl"><span class="lg t1">💎 נדירה</span> = רצף של 3 ימים (או מזל) · <span class="lg t2">✨ נוצצת</span> = שבוע מושלם</div>'+
+    (pg.s?'':'<div class="lbl"><span class="lg t1">💎 נדירה</span> = רצף של 3 ימים (או מזל)<br><span class="lg t2">✨ נוצצת</span> = שבוע מושלם</div>')+
     (extra.length?'<div class="lbl">עוד מדבקות: '+extra.map(function(x){return stk(x.e);}).join(' ')+'</div>':'')+
     '<div class="lbl">'+(nx?'עוד '+(nx-c)+' ימים מלאים לאביזר חדש לחבר שלי':'יש לי את כל האביזרים! 👑')+'</div></div>';}
-function mascotOf(kid){return petOf(kid).s[dayStage(kid)];}
+function mascotOf(kid){return petOf(kid).s[petStage(kid)];}
 function weekPoints(p,ws){var n=0;for(var i=0;i<6;i++)if(p.complete&&p.complete[dkey(addDays(ws,i))])n++;return n;}
 function mins(h){if(!h)return null;var a=h.split(':');return (+a[0])*60+(+a[1]);}
 function nowMins(){var n=new Date();return n.getHours()*60+n.getMinutes();}
@@ -602,12 +640,12 @@ function setKidColor(kid){var c=kid&&kid.color||'#2E86C1';document.documentEleme
 var OFFS={vac:['🏖️','יום חופש'],sick:['🤒','יום מחלה']};
 function dateFromKey(k){var a=String(k).split('-');return new Date(+a[0],+a[1]-1,+a[2],12);}
 function fmtKey(k){return fmtD(dateFromKey(k));}
-function normP(p){p=p||{};['done','complete','pend','forced','off','mood','dayOk'].forEach(function(f){p[f]=p[f]||{};});p.ledger=p.ledger||[];p.stickers=p.stickers||[];p.orders=p.orders||[];return p;}
+function normP(p){p=p||{};['done','complete','pend','forced','off','mood','dayOk','skip','pick','gift','mis','good','sent'].forEach(function(f){p[f]=p[f]||{};});p.ledger=p.ledger||[];p.stickers=p.stickers||[];p.orders=p.orders||[];p.park=p.park||[];return p;}
 var ROT_EPOCH=new Date(2024,0,7,12);
 function rotWho(r,key){var ks=(r.kids||[]).filter(function(id){var k=kidById(id);return k&&!isHidden(k);});if(!ks.length)return null;
   var d=dateFromKey(key),days=(r.days||[]).slice().sort();var w=Math.round((weekStart(d)-ROT_EPOCH)/(7*864e5));
   var n=r.mode==='week'?w:w*days.length+days.indexOf(d.getDay());return ks[((n%ks.length)+ks.length)%ks.length];}
-function rotTasks(kidId,key){var dow=dateFromKey(key).getDay();return (cfg.rot||[]).filter(function(r){return (r.days||[]).indexOf(dow)>=0&&rotWho(r,key)===kidId;}).map(function(r){return {id:'r'+r.id,e:r.e,t:r.t,p:r.p||'afternoon',h:'',m:0,rot:1,ap:r.ap};});}
+function rotTasks(kidId,key){var dow=dateFromKey(key).getDay();return (cfg.rot||[]).filter(function(r){return (r.days||[]).indexOf(dow)>=0&&rotWho(r,key)===kidId;}).map(function(r){return {id:'r'+r.id,e:r.e,t:r.t,p:r.p||'afternoon',h:'',m:0,rot:1,ap:r.ap,q:r.q||''};});}
 function tasksOn(kidId,key){var dow=dateFromKey(key).getDay();var ex=((cfg.extra||{})[kidId]||{})[key]||[];
   return tasksFor(kidId,dow).filter(function(t){return !t.hid;}).concat(rotTasks(kidId,key),ex.map(function(t){var x=clone(t);x.once=1;return x;}));}
 var HFMT=null,HCACHE={};
@@ -640,6 +678,28 @@ function needDayOk(){return cfg.dayApproval!==false;}
 function waitingDay(k,p,key){if(!needDayOk()||p.complete[key]||offInfo(k.id,key,p))return false;var di=dayInfo(k,p,key);return di.rq.length>0&&di.marked>=di.rq.length;}
 function unpend(p,key,id){var l=p.pend[key];if(!l)return;var i=l.indexOf(id);if(i>=0)l.splice(i,1);if(!l.length)delete p.pend[key];}
 function pruneExtra(ek){var lim=dkey(addDays(new Date(),-30));Object.keys(ek).forEach(function(k){if(k<lim||!(ek[k]||[]).length)delete ek[k];});}
+/* ---------- choice tasks, secret mission, own pet, family goal ---------- */
+var POOL_DEF=['🕵️ בלש: להחזיר 5 דברים למקום | 5','🎵 די־ג׳יי: לסדר בזמן שיר אחד | 4','🏁 מרוץ: סלון מסודר ב־5 דקות | 5','🧦 למצוא זוגות לגרביים','🪴 להשקות עציצים ולבדוק מה צמח','🍎 להכין צלחת פירות לכולם','👨‍🍳 לעזור להכין ארוחת ערב','✉️ לכתוב פתק נחמד למישהו בבית','🎁 לבחור 3 דברים לתרומה','🍽️ לערוך שולחן עם קישוט מקורי'];
+var MISSIONS=['לעזור למישהו בבית בסוד','להצחיק מישהו בבית','להגיד למישהו מחמאה אמיתית','ללמד מישהו בבית משהו חדש','לצייר משהו ולהחביא לאבא או אמא','להגיד תודה לשלושה אנשים','להפתיע מישהו עם כוס מים','לשאול מישהו בבית איך עבר עליו היום ולהקשיב','להמציא שיר קצר על המשפחה','לתת חיבוק למישהו שלא ציפה','לשחק עם אח או אחות במשחק שהם בוחרים','לסדר משהו קטן שאף אחד לא ביקש','לכתוב או לצייר שלושה דברים טובים על עצמך','לספר לאבא או אמא בדיחה חדשה'];
+/* one per line: "emoji text | minutes" */
+function poolList(){return (cfg.pool&&cfg.pool.length?cfg.pool:POOL_DEF).map(function(s){var a=String(s).split('|'),b=a[0].trim(),i=b.indexOf(' '),e=i>0?b.slice(0,i):'',ok=e&&!/[\w\u0590-\u05ff]/.test(e);return {e:ok?e:'🎲',t:ok?b.slice(i+1).trim():b,m:Math.max(0,Math.min(120,parseInt(a[1],10)||0))};}).filter(function(x){return x.t;});}
+/* same three on every phone for that kid, day and task */
+function poolFor(kidId,key,tid){return poolList().map(function(x,i){return [hstr(kidId+'|'+key+'|'+tid+'|'+x.t)*31%9973,i,x];}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1];}).slice(0,3).map(function(a){return a[2];});}
+/* what to show for a task: a choice task shows what the child picked that day */
+function showT(t,p,key){var c=t.pk&&((p.pick||{})[key]||{})[t.id];return c?{id:t.id,e:c.e,t:c.t,m:c.m||0,picked:1}:t;}
+function missionOn(){return cfg.mission!==false;}
+function missionOf(kidId,key){return MISSIONS[hstr(kidId+'|mis|'+key)%MISSIONS.length];}
+var PET_AT=[0,.06,.3,.65,1];
+/* about five school days of tasks, fixed when the pet is chosen */
+function petSize(k){var n=0;for(var d=0;d<6;d++)n+=tasksFor(k.id,d).filter(function(t){return !t.hid;}).length;return Math.max(10,Math.round(n/6*5));}
+function petDone(p){return Math.max(0,totalDone(p)-(p.mypet.b||0));}
+function petStage(k,p){p=p||P(k.id);if(!p.mypet)return dayStage(k,p);var g=petDone(p),s=0;PET_AT.forEach(function(a,i){if(g>=Math.ceil(a*p.mypet.n))s=i;});return s;}
+function petNeed(p){var g=petDone(p);for(var i=0;i<PET_AT.length;i++){var x=Math.ceil(PET_AT[i]*p.mypet.n);if(g<x)return x-g;}return 0;}
+/* family goal: every full day and every finished mission, from all children, since it was set */
+function famGoal(){return cfg.fam&&cfg.fam.a>0?cfg.fam:null;}
+function famRaw(from,to){var n=0;(cfg.kids||[]).forEach(function(k){var p=P(k.id),c=p.complete||{},m=p.mis||{};Object.keys(c).forEach(function(d){if(c[d]&&d>=from&&(!to||d<=to))n++;});Object.keys(m).forEach(function(d){if(m[d]==='done'&&d>=from&&(!to||d<=to))n++;});});return n;}
+function famCount(f){return Math.max(0,famRaw(f.from||'')-(f.sub||0));}
+function newFam(e,n,a){var td=dkey(new Date());return {e:e,n:n,a:a,from:td,sub:famRaw(td)};}
 /* ---------- read aloud (works around browser speech bugs) ---------- */
 var ttsVoice=null,ttsCur=null,ttsWarned=false;
 function ttsOk(){return !!(window.speechSynthesis&&window.SpeechSynthesisUtterance);}
@@ -771,80 +831,137 @@ function renderPin(){
   $app.innerHTML='<div class="pinwrap"><div class="pinwho" aria-hidden="true">'+who+'</div><h2>'+(isParent?'קוד הורה':'שלום '+esc(k.name)+'! '+G(k,'הקלד את הקוד שלך','הקלידי את הקוד שלך','הקלד/י את הקוד שלך'))+'</h2><div class="dots" id="dots">'+dots+'</div><div class="pad">'+keys+'</div></div>';
 }
 
+/* ---------- kid screen: four tabs (today, album, shop, home) ---------- */
+var KTABS=[['today','✅','היום'],['album','📖','האלבום'],['shop','🛍️','החנות'],['home','🏡','הבית']];
+function kidCtx(){var k=kidById(view.kidId),p=normP(clone(P(k.id))),tk=dkey(new Date());return {k:k,p:p,tk:tk,di:dayInfo(k,p,tk),off:offInfo(k.id,tk,p)};}
+function partTasks(c,per){return c.di.tasks.filter(function(t){return (t.p||'morning')===per;});}
+function isDone(c,t){return (c.p.done[c.tk]||[]).indexOf(t.id)>=0;}
+function dayParts(c){return PERIODS.map(function(pr){var l=partTasks(c,pr.k);return {k:pr.k,n:pr.n,e:pr.e,l:l,d:l.filter(function(t){return isDone(c,t);}).length};}).filter(function(x){return x.l.length;});}
+/* the part of the day that matters now, by the clock; the child can tap another one */
+function nowPart(parts){var sel=parts.find(function(x){return x.k===view.part;});if(sel)return sel;var h=new Date().getHours(),want=h<12?'morning':h<18?'afternoon':'evening';
+  return parts.find(function(x){return x.k===want;})||parts[want==='evening'?parts.length-1:0];}
+function partLeft(c,part){var l=part.l.filter(function(t){return !isDone(c,t);}),i=l.findIndex(function(t){return t.id===view.first;});if(i>0)l.unshift(l.splice(i,1)[0]);return l;}
+function faceHtml(s){return '<span'+(Array.from(s).length>2?' class="two"':'')+'>'+s+'</span>';}
+
 function renderKid(){
-  var k=kidById(view.kidId);setKidColor(k);
-  var p=normP(clone(P(k.id))),now=new Date(),dow=now.getDay(),tk=dkey(now),ws=weekStart(now);
-  var di=dayInfo(k,p,tk),tasks=sortTasks(di.tasks),rq=di.rq;var done=new Set(p.done[tk]||[]),pend=new Set(p.pend[tk]||[]);
-  var lv=dayStage(k,p),left=rq.length-di.ok,pct=rq.length?Math.round(di.ok/rq.length*100):0,off=offInfo(k.id,tk,p);
-  var pts=weekPoints(p,ws),bal=balance(p);
-  var stars='';for(var i=0;i<6;i++){var d=addDays(ws,i),dk=dkey(d),od=offInfo(k.id,dk,p);stars+='<span class="st'+(p.complete[dk]?' on':'')+(i===dow?' today':'')+'"><b>'+(od&&!p.complete[dk]?od.e:'⭐')+'</b>'+DSH[i]+'</span>';}
-  var weekMsg=pts+' ימים מלאים השבוע';var sk=streakOf(p,k);if(sk>1)weekMsg+=' · 🔥 '+sk+' ימים ברצף';
-  if(+cfg.weekBonus>0){var nd=weekNeed(k,p,ws);weekMsg+=pts>=nd?' · 🎁 קיבלת את הבונוס השבועי!':' · עוד '+(nd-pts)+' לבונוס של '+cfg.weekBonus+' ₪';}
-  var html=headerBar('<button class="btn small" data-act="home">יציאה</button>');
-  html+='<div class="hero"><button class="mascot" id="mascot" data-act="mascot" aria-label="הדמות שלי">'+mascotOf(k)+accHtml(p)+'</button><div class="info"><h2>'+esc(k.name)+'</h2><div class="lvl">'+(function(){var pt=petOf(k);return '🎲 החבר של היום: '+pt.n+' · שלב '+(lv+1)+' מתוך 5'+(off?'':left>0?' · עוד '+left+' משימות עד '+(pt.f?'שהיא גדלה':'שהוא גדל'):(pt.f?' · היא גדלה עד הסוף! 🎉':' · הוא גדל עד הסוף! 🎉'));})()+'</div><div class="bar"><i style="width:'+pct+'%"></i></div><button class="petn" data-act="petname">✏️ '+esc((p.pet&&p.pet.name)||'איך קוראים לי?')+'</button><div class="bub" id="bub" hidden></div></div></div>';
-  var g=p.goal,gh='';if(g&&g.a){var gp=Math.min(100,Math.round(Math.max(0,bal)/g.a*100));gh='<span class="lbl">🎯 '+esc(g.e||'')+' '+esc(g.n)+': '+(bal>=g.a?'יש מספיק! 🎉':'עוד '+(g.a-bal)+' ₪')+'</span><div class="bar"><i style="width:'+gp+'%;background:var(--star)"></i></div>';}
-  html+='<div class="stats"><div class="stat"><span class="lbl">כוכבים השבוע</span><div class="stars">'+stars+'</div><span class="lbl">'+weekMsg+'</span></div><div class="stat"><span class="lbl">💰 הכסף שלי</span><span class="money">'+bal+' ₪</span><span class="lbl">'+dayVal()+' ₪ על כל יום מלא</span>'+gh+'</div></div>';
-  html+=collHtml(p);
-  var rem=reminderFor(k);
-  if(rem&&!(off&&rem.type==='wake'))html+='<div class="remind '+rem.type+'" role="status">'+rem.text+'</div>';
-  var mood=p.mood[tk];
-  if(!mood||view.moodEdit){
-    html+='<div class="card mood"><h3>'+G(k,'איך אני מרגיש היום?','איך אני מרגישה היום?','איך אני מרגיש/ה היום?')+'</h3><div class="moods">'+MOODS.map(function(m){return '<button class="moodbtn" data-act="mood" data-m="'+m[0]+'" aria-pressed="'+(mood===m[0])+'"><span>'+m[0]+'</span>'+G(k,m[1],m[2],m[3])+'</button>';}).join('')+'</div></div>';
-  } else {
-    var mm=MOODS.find(function(m){return m[0]===mood;});var ml=mm?G(k,mm[1],mm[2],mm[3]):'';
-    html+='<button class="moodchip" data-act="moodedit">'+G(k,'היום אני מרגיש:','היום אני מרגישה:','היום אני מרגיש/ה:')+' <span style="font-size:24px">'+mood+'</span> '+ml+' · לשנות</button>';
-  }
-  if(off){
-    var msg=off.k==='sick'?'החלמה מהירה! 💛 היום אין משימות, רק לנוח.':off.k==='vac'?'היום אין משימות. '+G(k,'תהנה!','תהני!','תהנו!')+' 🌞':'חג שמח! היום אין משימות.';
-    html+='<div class="card empty"><div class="big">'+off.e+'</div><h2>'+esc(off.n)+'</h2><p class="muted">'+msg+' הרצף 🔥 לא נשבר.</p></div>';
-  } else if(dow===6&&!tasks.length){
-    html+='<div class="card empty"><div class="big">🕯️🕯️</div><h2>שבת שלום!</h2><p class="muted">היום אין משימות. השבוע אספת '+pts+' כוכבים.</p></div>';
-  } else if(!tasks.length){
-    html+='<div class="card empty"><div class="big">🎈</div><h2>אין משימות היום</h2></div>';
-  } else {
-    var nextT=rq.find(function(t){return !done.has(t.id);});
-    if(nextT){
-      html+='<button class="next" data-act="toggle" data-id="'+nextT.id+'"><span class="ne" aria-hidden="true">'+esc(nextT.e)+'</span><span><span class="nl">המשימה הבאה · '+di.marked+' מתוך '+rq.length+' בוצעו</span><br><span class="nt">'+esc(nextT.t)+'</span></span></button>';
-    } else if(p.complete[tk]){
-      html+='<div class="alldone"><div class="big">🏆</div><h2>סיימת את כל המשימות של היום!</h2><span>קיבלת כוכב ⭐</span></div>';
-    } else if(rq.length){
-      html+='<div class="alldone" style="background:var(--star-soft)"><div class="big">⏳</div><h2>'+G(k,'סימנת הכול! כל הכבוד','סימנת הכול! כל הכבוד','סימנת הכול! כל הכבוד')+'</h2><span>עכשיו אבא/אמא בודקים שבאמת הכול נעשה, ואז מקבלים כוכב ⭐</span></div>';
-    }
-    PERIODS.forEach(function(pr){var list=tasks.filter(function(t){return (t.p||'morning')===pr.k;});if(!list.length)return;
-      if(pr.k==='afternoon'&&tasks.some(function(t){return (t.p||'morning')==='morning';}))html+='<div class="school" role="separator">🏫 עכשיו בבית הספר 📚✏️</div>';
-      html+='<section class="period"><div class="phead"><span class="pe" aria-hidden="true">'+pr.e+'</span><h3>'+pr.n+'</h3></div>';
-      list.forEach(function(t){var isD=done.has(t.id),isP=isD&&pend.has(t.id);var meta=[];
-        if(t.h)meta.push('🕐 '+esc(t.h));if(t.m)meta.push('⏱ '+t.m+' דק׳');if(t.once)meta.push('📌 רק היום');if(t.rot)meta.push('🔄 תורנות');
-        if(isP)meta.push('⏳ מחכה לאישור');else if(t.ap&&!isD)meta.push('✅ אבא/אמא יאשרו');
-        html+='<div class="task'+(isD?(isP?' pend':' done'):'')+(nextT&&nextT.id===t.id?' isnext':'')+'"><button class="tmain" data-act="toggle" data-id="'+t.id+'" aria-pressed="'+isD+'"><span class="temoji" aria-hidden="true">'+esc(t.e)+'</span><span class="tbody"><span class="ttitle">'+esc(t.t)+'</span>'+(meta.length?'<span class="tmeta">'+meta.join(' · ')+'</span>':'')+'</span><span class="check" aria-hidden="true">'+(isP?'⏳':'✓')+'</span></button>'+(t.m&&!isD?'<button class="ttimer" data-act="timer" data-id="'+t.id+'" aria-label="טיימר">⏱</button>':'')+(k.speak?'<button class="ttimer" data-act="say" data-id="'+t.id+'" aria-label="הקראה">🔊</button>':'')+'</div>';});
-      html+='</section>';});
-  }
-  html+=shopHtml(k,p);
+  var c=kidCtx(),k=c.k,p=c.p,tab=view.kt||'today',sk=streakOf(p,k);setKidColor(k);
+  var html='<div class="top"><div class="brand"><span class="logo" aria-hidden="true">⭐</span><h1 style="font-size:24px">'+G(k,'היי','היי','היי')+' '+esc(k.name)+'!</h1></div><div class="row" style="flex-wrap:nowrap">'+(sk>1?'<span class="pill">🔥 '+sk+' ימים</span>':'')+'<button class="btn small" data-act="home">יציאה</button></div></div>';
+  html+=tab==='album'?kAlbum(c):tab==='shop'?kShop(c):tab==='home'?kHome(c):kToday(c);
+  html+='<nav class="knav">'+KTABS.map(function(t){return '<button data-act="kt" data-t="'+t[0]+'"'+(tab===t[0]?' aria-current="page"':'')+'><b aria-hidden="true">'+t[1]+'</b>'+t[2]+'</button>';}).join('')+'</nav>';
   $app.innerHTML=html;
-  var pl=P(k.id);if(pl.complete&&pl.complete[tk]&&pl.celeb!==tk&&$ov.hidden){var q=normP(clone(pl));q.celeb=tk;saveProg(k.id,q);var ck=q.ledger.some(function(e){return e.w&&e.d===tk;})?'week':'day';setTimeout(function(){if(view.screen==='kid'&&view.kidId===k.id)celebrate(ck,k,-1,q);},60);}
+  var pl=P(k.id),tk=c.tk;if(pl.complete&&pl.complete[tk]&&pl.celeb!==tk&&$ov.hidden){var q=normP(clone(pl));q.celeb=tk;saveProg(k.id,q);var ck=q.ledger.some(function(e){return e.w&&e.d===tk;})?'week':'day';setTimeout(function(){if(view.screen==='kid'&&view.kidId===k.id)celebrate(ck,k,-1,q);},60);}
 }
+function petRow(c,part){var k=c.k,p=c.p,pt=petOf(k),dots='';
+  if(part)dots='<div class="pdots" role="img" aria-label="'+part.d+' מתוך '+part.l.length+'">'+part.l.map(function(t,i){return '<i class="'+(i<part.d?'on':'')+'"></i>';}).join('')+'</div>';
+  if(!p.mypet)return '<div class="petrow"><button class="mascot" data-act="petnew" aria-label="לבחור חבר">🥚</button><div class="info"><b>'+G(k,'בחר חבר שיגדל איתך!','בחרי חבר שיגדל איתך!','בוחרים חבר שיגדל איתך!')+'</b><button class="btn primary small" data-act="petnew">לבחור חבר</button>'+dots+'</div></div>';
+  var st=petStage(k,p),nm=p.pet&&p.pet.name,need=petNeed(p),say=st>=4?(nm?esc(nm)+' ':'ה'+pt.n+' שלך ')+(pt.f?'גדלה':'גדל')+' עד הסוף! 🎉':(need===1?'עוד משימה אחת':'עוד '+need+' משימות')+' ו'+(nm?esc(nm):'ה'+pt.n)+' '+(pt.f?'גדלה':'גדל');
+  return '<div class="petrow"><button class="mascot" id="mascot" data-act="mascot" aria-label="הדמות שלי">'+faceHtml(pt.s[st])+(st?accHtml(p):'')+'</button><div class="info"><b>'+say+'</b>'+dots+(st>=4?'<button class="btn primary small" data-act="petnew">🏞️ לעבור לפארק</button>':'<button class="petn" data-act="petname">✏️ '+esc(nm||'איך קוראים לי?')+'</button>')+'<div class="bub" id="bub" hidden></div></div></div>';}
+function moodRow(c){var k=c.k,mood=c.p.mood[c.tk];
+  if(mood&&!view.moodEdit)return '<button class="moodchip" data-act="moodedit">'+G(k,'היום אני מרגיש','היום אני מרגישה','היום אני מרגיש/ה')+' <span style="font-size:24px">'+mood+'</span> · לשנות</button>';
+  return '<div class="moodline"><b>'+G(k,'איך אתה מרגיש?','איך את מרגישה?','איך מרגישים היום?')+'</b><div>'+MOODS.map(function(m){return '<button data-act="mood" data-m="'+m[0]+'" aria-label="'+G(k,m[1],m[2],m[3])+'" aria-pressed="'+(mood===m[0])+'">'+m[0]+'</button>';}).join('')+'</div></div>';}
+function kToday(c){
+  var k=c.k,p=c.p,tk=c.tk,rem=reminderFor(k),h='',now=new Date();
+  if(rem&&!(c.off&&rem.type==='wake'))h+='<div class="remind '+rem.type+'" role="status">'+rem.text+'</div>';
+  if(c.off||!c.di.tasks.length){var o=c.off;h+=petRow(c,null);
+    if(o)h+='<div class="card empty"><div class="big">'+o.e+'</div><h2>'+esc(o.n)+'</h2><p class="muted">'+(o.k==='sick'?'החלמה מהירה! 💛 היום אין משימות, רק לנוח.':o.k==='vac'?'היום אין משימות. '+G(k,'תהנה!','תהני!','תהנו!')+' 🌞':'חג שמח! היום אין משימות.')+' הרצף 🔥 לא נשבר.</p></div>';
+    else if(now.getDay()===6)h+='<div class="card empty"><div class="big">🕯️🕯️</div><h2>שבת שלום!</h2><p class="muted">היום אין משימות. השבוע אספת '+weekPoints(p,weekStart(now))+' כוכבים.</p></div>';
+    else h+='<div class="card empty"><div class="big">🎈</div><h2>אין משימות היום</h2></div>';
+    return h+moodRow(c);}
+  var parts=dayParts(c),part=nowPart(parts),l=partLeft(c,part),nx=l.slice(1,3);
+  if(parts.length>1)h+='<div class="parts">'+parts.map(function(x){return '<button data-act="part" data-p="'+x.k+'" aria-pressed="'+(x===part)+'" aria-label="'+x.n+'"><span aria-hidden="true">'+x.e+'</span> '+(x.d>=x.l.length?'✓':x.d+'/'+x.l.length)+'</button>';}).join('')+'</div>';
+  h+=petRow(c,part);
+  if(l.length)h+=nowCard(c,l[0]);else h+=partEnd(c,part,parts);
+  var mis=missionOn()?missionTile(c,nx.length):'';
+  h+='<div class="row spread"><h3>'+(nx.length?'אחר כך':'')+'</h3><button class="linkb" data-act="plist">כל המשימות</button></div>';
+  if(nx.length||mis)h+='<div class="tiles">'+nx.map(function(t){var s=showT(t,p,tk);return '<button class="tile" data-act="first" data-id="'+t.id+'"><b aria-hidden="true">'+esc(s.e)+'</b>'+esc(s.t)+'</button>';}).join('')+mis+'</div>';
+  return h+moodRow(c);}
+function sayBtn(k,t){return k.speak?'<button data-act="say" data-id="'+t.id+'">🔊 להקשיב</button>':'';}
+function nowCard(c,t){var k=c.k,p=c.p,s=showT(t,p,c.tk),meta=[];
+  if(t.pk&&!s.picked)return '<section class="nowc"><div class="ne sm" aria-hidden="true">🎲</div><h2>'+G(k,'מה בא לך לעשות?','מה בא לך לעשות?','מה בא לך לעשות?')+'</h2><div class="opts3">'+poolFor(k.id,c.tk,t.id).map(function(o,i){return '<button data-act="choose" data-id="'+t.id+'" data-i="'+i+'">'+esc(o.e+' '+o.t)+'</button>';}).join('')+'</div></section>';
+  if(t.h)meta.push('🕐 '+esc(t.h));if(t.once)meta.push('📌 רק היום');if(t.rot)meta.push('🔄 תורנות');if(t.ap)meta.push('✅ אבא/אמא יאשרו');
+  var sub=(s.m?'<button data-act="timer" data-id="'+t.id+'">⏱ '+s.m+' דקות</button>':'')+(t.q?'<button data-act="noneed" data-id="'+t.id+'">לא, אין צורך היום</button>':'')+sayBtn(k,t)+(t.pk?'<button data-act="unchoose" data-id="'+t.id+'">להחליף</button>':'');
+  return '<section class="nowc"><div class="ne" aria-hidden="true">'+esc(s.e)+'</div><h2>'+esc(t.q||s.t)+'</h2>'+(t.q?'<p>'+esc(s.t)+'</p>':'')+(meta.length?'<p>'+meta.join(' · ')+'</p>':'')+'<button class="gob" data-act="toggle" data-id="'+t.id+'">'+(t.q?'כן, עשיתי! ✓':'✓ סיימתי!')+'</button>'+(sub?'<div class="subs">'+sub+'</div>':'')+'</section>';}
+function partEnd(c,part,parts){var k=c.k,p=c.p,tk=c.tk,name=part.k==='morning'?'את הבוקר':part.k==='afternoon'?'את אחר הצהריים':'את הערב';
+  if(!((p.gift[tk]||{})[part.k]))return '<section class="endc"><div class="big">🎁</div><h2>סיימת '+name+'!</h2><button class="btn primary block" data-act="gift" data-p="'+part.k+'">לפתוח את המתנה</button></section>';
+  var other=parts.find(function(x){return x!==part&&x.k!=='evening'&&x.d<x.l.length;});
+  if(p.complete[tk])return '<section class="endc"><div class="big">🏆</div><h2>סיימת את כל המשימות של היום!</h2><p>קיבלת כוכב ⭐</p></section>';
+  if(waitingDay(k,p,tk))return '<section class="endc" style="background:var(--star-soft)"><div class="big">⏳</div><h2>סימנת הכול! כל הכבוד</h2><p>עכשיו אבא/אמא בודקים, ואז מגיע הכוכב ⭐</p></section>';
+  return '<section class="endc"><div class="big">🎉</div><h2>סיימת '+name+'!</h2>'+(other?'<button class="btn primary block" data-act="part" data-p="'+other.k+'">'+other.e+' '+(other.l.length-other.d===1?'נשארה עוד משימה אחת':'נשארו עוד '+(other.l.length-other.d)+' משימות')+'</button>':'')+'</section>';}
+function listModal(){var c=kidCtx(),part=nowPart(dayParts(c));if(!part)return;
+  openModal('<h2>'+part.e+' '+part.n+'</h2><div class="tlist">'+part.l.map(function(t){var s=showT(t,c.p,c.tk),d=isDone(c,t),pe=(c.p.pend[c.tk]||[]).indexOf(t.id)>=0,sk=(c.p.skip[c.tk]||[]).indexOf(t.id)>=0;
+    return '<button data-act="ltog" data-id="'+t.id+'" aria-pressed="'+d+'"><span class="temoji" aria-hidden="true">'+esc(s.e)+'</span><span class="tbody"><span>'+esc(s.t)+'</span>'+(sk||(d&&pe)?'<small class="muted">'+(sk?'אין צורך היום':'⏳ מחכה לאישור')+'</small>':'')+'</span><span class="check'+(d?' on':'')+'" aria-hidden="true">✓</span></button>';}).join('')+'</div><button class="btn primary block" data-act="close">סגירה</button>');}
+
+/* ---------- album, park, shop ---------- */
+function kAlbum(c){
+  if(view.albumPg===-1){var pk=c.p.park;return '<div class="card album">'+albumTabs(c.p,-1)+'<div class="row spread"><h2>🏞️ הפארק שלי</h2><span class="lbl">'+pk.length+' חברים</span></div><div class="park">'+(pk.length?pk.map(function(x){var pt=PETS[x.i];return pt?'<span>'+pt.s[4]+(x.name?'<small>'+esc(x.name)+'</small>':'')+'</span>':'';}).join(''):'<span class="no">🥚</span>')+'</div><p class="muted" style="margin:0">'+(pk.length?'החברים שגידלת גרים כאן. מי יהיה הבא?':'כשהחבר שלך יגדל עד הסוף הוא יגור כאן, ואפשר יהיה לבחור ביצה חדשה.')+'</p></div>';}
+  return collHtml(c.p);}
+function kShop(c){var k=c.k,p=c.p,ws=weekStart(new Date()),dow=new Date().getDay(),pts=weekPoints(p,ws),bal=balance(p),g=p.goal,stars='';
+  for(var i=0;i<6;i++){var dk=dkey(addDays(ws,i)),od=offInfo(k.id,dk,p);stars+='<span class="st'+(p.complete[dk]?' on':'')+(i===dow?' today':'')+'"><b>'+(od&&!p.complete[dk]?od.e:'⭐')+'</b>'+DSH[i]+'</span>';}
+  var msg=pts+' ימים מלאים השבוע';if(+cfg.weekBonus>0){var nd=weekNeed(k,p,ws);msg+=pts>=nd?' · 🎁 קיבלת את הבונוס השבועי!':' · עוד '+(nd-pts)+' לבונוס של '+cfg.weekBonus+' ₪';}
+  var h='<div class="card jarc"><div class="jar" aria-hidden="true"><i style="height:'+(g&&g.a?Math.max(0,Math.min(100,Math.round(bal/g.a*100))):bal>0?50:0)+'%"></i></div><div><span class="lbl">💰 הכסף שלי</span><div class="money" style="font-size:38px">'+bal+' ₪</div>'+(g&&g.a?'<span>🎯 '+esc((g.e&&g.e!=='🎯'?g.e+' ':'')+g.n)+'<br>'+(bal>=g.a?'יש מספיק! 🎉':'חסרים עוד '+(g.a-bal)+' ₪')+'</span>':'<span class="lbl">'+dayVal()+' ₪ על כל יום מלא</span>')+'</div></div>';
+  h+='<div class="card"><h3>כוכבים השבוע</h3><div class="stars">'+stars+'</div><span class="muted" style="font-size:15px">'+msg+'</span></div>';
+  return h+(shopHtml(k,p)||'<div class="card empty"><div class="big">🛍️</div><p class="muted">עוד אין פרסים בחנות. אפשר לבקש מאבא ואמא להוסיף.</p></div>');}
 function shopHtml(k,p){var pr=cfg.prizes||[],bal=balance(p);var wait=p.orders.filter(function(o){return !o.given;});
   if(!pr.length&&!wait.length)return '';
   return '<div class="card"><h3>🛍️ החנות שלי</h3>'+(pr.length?'<div class="shop">'+pr.map(function(x){return '<button class="prize'+(bal>=x.c?'':' far')+'" data-act="buy" data-id="'+x.id+'"><span class="pe">'+esc(x.e)+'</span><span>'+esc(x.n)+'</span><b>'+x.c+' ₪</b>'+(p.goal&&p.goal.pid===x.id?'<small>🎯 המטרה שלי</small>':'')+'</button>';}).join('')+'</div>':'')+
     (wait.length?'<p class="muted">🎁 מחכה לקבל: '+wait.map(function(o){return esc(o.e+' '+o.n);}).join(', ')+'</p>':'')+'</div>';}
 
+/* ---------- home: family goal, siblings (view only), good moments ---------- */
+function kHome(c){var k=c.k,p=c.p,f=famGoal(),h='';
+  if(f){var n=Math.min(f.a,famCount(f));h+='<div class="card"><h2>'+esc(f.e+' '+f.n)+'</h2>'+(f.a<=15?'<div class="pot" role="img" aria-label="'+n+' מתוך '+f.a+'">'+Array.from({length:f.a},function(_,i){return '<i class="'+(i<n?'on':'')+'">⭐</i>';}).join('')+'</div>':'<div class="bar big"><i style="width:'+Math.round(n/f.a*100)+'%;background:var(--star)"></i></div>')+'<span>'+(n>=f.a?'הסיר מלא! חוגגים ביחד 🎉':'יחד אספנו '+n+' ⭐ מתוך '+f.a)+'</span><span class="muted" style="font-size:15px">כל יום מלא'+(missionOn()?' וכל משימה סודית':'')+' = ⭐ לכל המשפחה</span></div>';}
+  var sibs=cfg.siblings===false?[]:visKids().filter(function(x){return x.id!==k.id;});
+  if(sibs.length)h+='<div class="card"><h2>מה קורה אצל כולם?</h2>'+sibs.map(function(b){var bc={k:b,p:normP(clone(P(b.id))),tk:c.tk};bc.di=dayInfo(b,bc.p,c.tk);bc.off=offInfo(b.id,c.tk,bc.p);
+      var st=bc.off?bc.off.e+' '+esc(bc.off.n):dayParts(bc).filter(function(x){return x.d;}).map(function(x){return x.e+' '+(x.d>=x.l.length?'✓':'באמצע');}).join(' · ')||'עוד לא התחיל היום';
+      return '<button class="sib" data-act="sib" data-id="'+b.id+'"><span class="sf" style="background:color-mix(in srgb, '+b.color+' 20%, var(--surface))">'+faceHtml(mascotOf(b))+'</span><span class="tbody"><b>'+esc(b.name)+'</b><small class="muted">'+st+'</small></span><span>'+((p.sent[c.tk]||{})[b.id]||'👀')+'</span></button>';}).join('')+
+    sibs.filter(function(b){return ((P(b.id).sent||{})[c.tk]||{})[k.id];}).map(function(b){return '<div class="remind">'+P(b.id).sent[c.tk][k.id]+' '+esc(b.name)+' '+G(b,'שלח','שלחה','שלח/ה')+' לך עידוד!</div>';}).join('')+'</div>';
+  var ws=weekStart(new Date()),dow=new Date().getDay(),mine=p.good[c.tk];
+  h+='<div class="card"><h2>💛 רגעים טובים השבוע</h2><div class="gweek">'+DSH.map(function(d,i){var g=p.good[dkey(addDays(ws,i))];return '<div class="'+(i===dow?'today':'')+'"><b>'+(g?g[0]:'')+'</b>'+d+'</div>';}).join('')+'</div><button class="btn primary block" data-act="good">'+(mine?'לשנות את הרגע של היום':'מה היה טוב היום?')+'</button>'+(dow>=5?'<button class="btn block" data-act="friday">🕯️ הרגעים של כולם</button>':'<span class="muted" style="font-size:15px">🕯️ ביום שישי רואים ביחד את הרגעים של כולם</span>')+'</div>';
+  return h;}
+function sibModal(id){var b=kidById(id);if(!b||isHidden(b))return;var tk=dkey(new Date()),p=normP(clone(P(id))),dn=p.done[tk]||[],sk=p.skip[tk]||[],l=sortTasks(tasksOn(id,tk)).filter(function(t){return dn.indexOf(t.id)>=0&&sk.indexOf(t.id)<0;});
+  openModal('<div class="row spread"><h2>'+esc(b.name)+'</h2><span class="pill">👀 רק לראות</span></div>'+(l.length?'<b>מה כבר נעשה היום:</b><div class="tlist">'+l.map(function(t){var s=showT(t,p,tk);return '<div><span class="temoji">'+esc(s.e)+'</span><span class="tbody">'+esc(s.t)+'</span>✓</div>';}).join('')+'</div>':'<p class="muted">עוד אין משימות שסומנו היום.</p>')+'<b>לשלוח עידוד:</b><div class="tiles">'+['👏','💪','❤️'].map(function(x){return '<button class="tile soft" data-act="cheer" data-id="'+id+'" data-x="'+x+'" aria-label="עידוד '+x+'"><b>'+x+'</b></button>';}).join('')+'</div><button class="btn block" data-act="close">סגירה</button>');}
+var GOOD=[['👫','חברים'],['⚽','משחק'],['🍕','אוכל טעים'],['🏡','משפחה'],['📚','בית ספר'],['😂','משהו מצחיק']];
+function goodModal(){var c=kidCtx(),g=c.p.good[c.tk]||['',''];
+  openModal('<h2>💛 מה היה טוב היום?</h2><div class="tiles">'+GOOD.map(function(x){return '<button class="tile soft" data-act="gpick" data-e="'+x[0]+'" aria-pressed="'+(g[0]===x[0])+'"><b>'+x[0]+'</b>'+x[1]+'</button>';}).join('')+'</div><label class="field"><span>רוצה לספר עוד? (לא חובה)</span><input id="gtext" maxlength="80" autocomplete="off" value="'+esc(g[1])+'"></label><button class="btn primary block" data-act="gsave">לשמור</button><button class="btn block" data-act="close">סגירה</button>');}
+function fridayModal(){var ws=weekStart(new Date());
+  openModal('<h2>🕯️ הרגעים הטובים שלנו</h2>'+visKids().map(function(k){var g=P(k.id).good||{},l=[];for(var i=0;i<7;i++){var x=g[dkey(addDays(ws,i))];if(x)l.push('<div>'+x[0]+' <span class="muted">יום '+DAYS[i]+'</span> '+esc(goodText(x))+'</div>');}
+    return '<div><h3>'+esc(k.name)+'</h3>'+(l.join('')||'<span class="muted">עוד לא נשמרו רגעים השבוע.</span>')+'</div>';}).join('')+'<button class="btn primary block" data-act="close">שבת שלום!</button>');}
+function goodText(g){return g[1]||(GOOD.find(function(x){return x[0]===g[0];})||['',''])[1];}
+
+/* ---------- kid actions: gift, mission, pet, choices ---------- */
+function giftModal(per){view.gift=per;var o=owned(P(view.kidId)),all=[].concat.apply([],ALBUM.filter(function(g){return g.s;}).map(pageAll)),free=all.filter(function(e){return !o[e];}),src=free.length>=2?free:all;
+  /* finish the fullest surprise page first */
+  if(free.length>=2){var pg=ALBUM.filter(function(g){return g.s&&!pageDone(P(view.kidId),g,o);}).sort(function(a,b){return pageProg(0,b,o).have-pageProg(0,a,o).have;})[0],f2=pageAll(pg).filter(function(e){return !o[e];});if(f2.length>=2)src=f2;}
+  var a=src[Math.floor(Math.random()*src.length)],b;do{b=src[Math.floor(Math.random()*src.length)];}while(b===a);view.pair=[a,b];
+  sfx('day',kidById(view.kidId));openModal('<div class="big giftb">🎁</div><h2>איזו מדבקה בא לך?</h2><div class="pickst">'+view.pair.map(function(e,i){return '<button data-act="gtake" data-i="'+i+'" aria-label="מדבקה '+(i+1)+'">'+stk(e)+'</button>';}).join('')+'</div>','center');}
+function takeGift(i){var c=kidCtx(),e=view.pair&&view.pair[i],per=view.gift;view.pair=null;if(!e)return closeModal();var g=c.p.gift[c.tk]=c.p.gift[c.tk]||{};if(g[per])return closeModal();
+  g[per]=e;c.p.stickers.push({d:c.tk,e:e,r:0,g:per});saveProg(c.k.id,c.p);view.kt='album';view.albumPg=ALBUM.indexOf(pageOf(e));closeModal();window.scrollTo(0,0);confetti(c.k.calm?14:50,true);praise('המדבקה באלבום! '+e);}
+function missionTile(c,n){var st=c.p.mis[c.tk];return '<button class="tile env" data-act="mission"'+(n?'':' style="grid-column:1/-1"')+'><b aria-hidden="true">'+(st==='done'?'🤫':st?'💌':'✉️')+'</b>'+(st==='done'?'המשימה הסודית הושלמה':st?'המשימה הסודית שלי':'משימה סודית')+'</button>';}
+function missionModal(){var c=kidCtx(),st=c.p.mis[c.tk];if(st==='done')return toast('סודי ביותר! 🤫');if(!st){c.p.mis[c.tk]='open';saveProg(c.k.id,c.p);}
+  openModal('<div class="big" style="font-size:72px">🤫</div><h2>המשימה הסודית של היום</h2><p style="font-size:21px">'+missionOf(c.k.id,c.tk)+'</p><p class="muted">לא חובה. '+(famGoal()?'מי שעושה מוסיף ⭐ למטרה של כל המשפחה.':'')+'</p><button class="btn primary block" data-act="misdone">עשיתי!</button><button class="btn block" data-act="close">אחר כך</button>','center');}
+function petModal(){var c=kidCtx(),p=c.p,grown=p.mypet&&petStage(c.k,p)>=4;if(p.mypet&&!grown)return;var used=p.park.map(function(x){return x.i;}).concat(grown?[p.mypet.i]:[]),l=PETS.map(function(x,i){return i;}).filter(function(i){return used.indexOf(i)<0;});if(!l.length)l=PETS.map(function(x,i){return i;});
+  openModal('<h2>'+(grown?'איזו ביצה הבאה?':'איזה חבר יגדל איתך?')+'</h2><p class="muted" style="margin:0">'+(grown?'החבר שלך עובר לגור בפארק שלך.':'הוא גדל עם כל משימה, ונשאר איתך עד שהוא גדל לגמרי.')+'</p><div class="tiles">'+l.map(function(i){return '<button class="tile soft" data-act="hatch" data-i="'+i+'"><b>'+(grown?PETS[i].s[0]:PETS[i].s[4])+'</b>'+PETS[i].n+'</button>';}).join('')+'</div><button class="btn block" data-act="close">עוד לא</button>');}
+function hatch(i){var c=kidCtx(),p=c.p,grown=p.mypet&&petStage(c.k,p)>=4;if(p.mypet&&!grown)return closeModal();if(grown){p.park.push({i:p.mypet.i,name:(p.pet&&p.pet.name)||'',d:c.tk});delete p.pet;}
+  p.mypet={i:i,b:totalDone(p),n:petSize(c.k)};saveProg(c.k.id,p);if(grown){view.kt='album';view.albumPg=-1;}closeModal();window.scrollTo(0,0);sfx('day',c.k);confetti(c.k.calm?14:60,true);}
+
 /* ---------- kid actions ---------- */
-function toggleTask(id){
+function toggleTask(id,skip){
   var k=kidById(view.kidId);if(!k)return;
   var tk=dkey(new Date());var p=normP(clone(P(k.id)));
   var list=p.done[tk]||(p.done[tk]=[]);var tt=tasksOn(k.id,tk).find(function(x){return x.id===id;});
-  var beforeLv=dayStage(k,p);
+  var beforeLv=petStage(k,p);
   var i=list.indexOf(id);
-  if(i>=0){list.splice(i,1);unpend(p,tk,id);delete p.dayOk[tk];var rv=settle(p,k,tk);saveProg(k.id,p);render();if(rv==='rev')toast(G(k,'הכוכב והשקל של היום חוזרים כשתסיים הכול שוב','הכוכב והשקל של היום חוזרים כשתסיימי הכול שוב','הכוכב והשקל של היום חוזרים כשמסיימים הכול שוב'));return;}
-  list.push(id);if(tt&&tt.ap)(p.pend[tk]=p.pend[tk]||[]).push(id);
+  if(i>=0){list.splice(i,1);unpend(p,tk,id);unskip(p,tk,id);delete p.dayOk[tk];var rv=settle(p,k,tk);saveProg(k.id,p);render();if(rv==='rev')toast(G(k,'הכוכב והשקל של היום חוזרים כשתסיים הכול שוב','הכוכב והשקל של היום חוזרים כשתסיימי הכול שוב','הכוכב והשקל של היום חוזרים כשמסיימים הכול שוב'));return;}
+  view.first=null;list.push(id);if(skip)(p.skip[tk]=p.skip[tk]||[]).push(id);if(tt&&tt.ap)(p.pend[tk]=p.pend[tk]||[]).push(id);
   var res=settle(p,k,tk),kind=res==='week'?'week':res==='day'?'day':'task';
-  var afterLv=dayStage(k,p);
+  var afterLv=petStage(k,p);
   if(kind!=='task')p.celeb=tk;
   saveProg(k.id,p);render();
-  if(kind==='task'&&waitingDay(k,p,tk)){sfx('day',k);confetti(k.calm?20:60,true);openModal('<div class="big">📋</div><h1>'+G(k,'סיימת הכול!','סיימת הכול!','סיימת הכול!')+'</h1><p>שלחנו לאבא/אמא לבדוק. כשהם יאשרו תקבל/י את הכוכב ⭐ והמדבקה של היום.</p><button class="btn primary block" data-act="close">אוקיי 👍</button>','center cele');return;}
+  if(kind==='task'&&waitingDay(k,p,tk)&&reqT([tt||{}]).length){sfx('day',k);confetti(k.calm?20:60,true);openModal('<div class="big">📋</div><h1>'+G(k,'סיימת הכול!','סיימת הכול!','סיימת הכול!')+'</h1><p>שלחנו לאבא/אמא לבדוק. כשהם יאשרו '+G(k,'תקבל','תקבלי','תקבל/י')+' את הכוכב ⭐ והמדבקה של היום.</p><button class="btn primary block" data-act="close">אוקיי 👍</button>','center cele');return;}
   if(tt&&tt.ap&&kind==='task'){sfx('task',k);praise('⏳ נשלח לאישור');return;}
+  if(skip&&kind==='task'&&afterLv<=beforeLv){sfx('tap',k);praise('בסדר גמור, ממשיכים!');return;}
   celebrate(kind,k,afterLv>beforeLv?afterLv:-1,p);
 }
+function unskip(p,key,id){var l=p.skip[key];if(l){p.skip[key]=l.filter(function(x){return x!==id;});if(!p.skip[key].length)delete p.skip[key];}}
 function celebrate(kind,k,newLv,p){
   var calm=!!k.calm;sfx(kind,k);
   if(kind==='task'&&newLv<0){confetti(calm?14:40,calm);praise(PRAISE[Math.floor(Math.random()*PRAISE.length)]);return;}
@@ -855,7 +972,7 @@ function celebrate(kind,k,newLv,p){
   if(kind==='week') body='<div class="big">🎁</div><h1>בונוס שבועי!</h1><p>השלמת את השבוע! קיבלת '+dayVal()+' ₪ על היום ועוד '+cfg.weekBonus+' ₪ בונוס.</p><p class="money">סה״כ: '+balance(p)+' ₪</p>';
   else if(kind==='day') body='<div class="big">⭐</div><h1>סיימת את היום!</h1><p>קיבלת '+dayVal()+' ₪! סה״כ: '+balance(p)+' ₪</p>';
   else body='<div class="big">'+m.s[newLv]+'</div><h1>'+PRAISE[0]+'</h1>';
-  if(kind!=='task'){var tkn=dkey(new Date()),ns=(p.stickers||[]).filter(function(x){return x.d===tkn;});
+  if(kind!=='task'){var tkn=dkey(new Date()),ns=(p.stickers||[]).filter(function(x){return x.d===tkn&&!x.g;});
     if(ns.length)body+='<p class="cstk">'+ns.map(function(x){return '<span class="slot got t'+(x.r==null?tierOf(x.e):x.r)+'">'+stk(x.e)+'</span>';}).join('')+'</p><p>'+ns.map(function(x){var t=x.r==null?tierOf(x.e):x.r;return t===2?'✨ מדבקה נוצצת! שבוע מושלם':t===1?'💎 מדבקה נדירה!'+(x.s?' 🔥 '+streakOf(p,k)+' ימים ברצף':''):'מדבקה חדשה לאלבום';}).join(' · ')+'</p>';
     Object.keys(p.pages||{}).filter(function(id){return p.pages[id]===tkn;}).forEach(function(id){var g=ALBUM.find(function(x){return x.id===id;});if(g)body+='<div class="remind">📖 השלמת את עמוד '+g.e+' '+g.n+' באלבום!'+(pageBonus()>0?' קיבלת עוד '+pageBonus()+' ₪':'')+'</div>';});}
   openModal(body+lvLine+'<button class="btn primary block" data-act="close">יש! 🎉</button>','center cele');
@@ -864,7 +981,7 @@ function celebrate(kind,k,newLv,p){
 /* ---------- timer ---------- */
 var tm=null,wake=null;
 function startTimer(id){
-  var k=kidById(view.kidId);var t=tasksOn(k.id,dkey(new Date())).find(function(x){return x.id===id;});if(!t)return;
+  var k=kidById(view.kidId);var t=tasksOn(k.id,dkey(new Date())).find(function(x){return x.id===id;});if(!t)return;t=showT(t,P(k.id),dkey(new Date()));if(!t.m)return;
   tm={id:id,total:t.m*60,left:t.m*60,run:true,last:Date.now(),iv:null,task:t};
   openModal('<div class="timer"><h2>'+esc(t.t)+'</h2><div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--surface-2)" stroke-width="18"/><circle id="arc" cx="100" cy="100" r="88" fill="none" stroke="var(--kid)" stroke-width="18" stroke-linecap="round" stroke-dasharray="552.9" stroke-dashoffset="0"/></svg><div class="tc"><span class="te">'+esc(t.e)+'</span><span class="tt" id="tt"></span></div></div><div class="row" id="tbtns"><button class="btn primary" data-act="tpause" id="tp">⏸ עצירה</button><button class="btn" data-act="close">סגירה</button></div></div>','center',true);
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(function(w){wake=w;}).catch(function(){});}catch(e){}
@@ -899,15 +1016,17 @@ function pTasks(){
   var nh=list.filter(function(t){return t.hid;}).length;
   h+='<div class="card"><div class="row spread"><h3>יום '+DAYS[d]+' · '+(list.length-nh)+' משימות'+(nh?' · 🙈 '+(nh===1?'אחת מוסתרת':nh+' מוסתרות'):'')+'</h3></div>';
   if(!list.length)h+='<p class="muted">אין משימות ליום הזה'+(d===6?' (שבת)':'')+'.</p>';
-  list.forEach(function(t){var pr=PERIODS.find(function(x){return x.k===t.p;})||PERIODS[0];var ex=[];if(t.h)ex.push('🕐 '+esc(t.h));if(t.m)ex.push('⏱ '+t.m);if(t.ap)ex.push('✅ באישור');
+  list.forEach(function(t){var pr=PERIODS.find(function(x){return x.k===t.p;})||PERIODS[0];var ex=[];if(t.h)ex.push('🕐 '+esc(t.h));if(t.m)ex.push('⏱ '+t.m);if(t.ap)ex.push('✅ באישור');if(t.q)ex.push('❓ '+esc(t.q));if(t.pk)ex.push('🎲 לבחירה');
     h+='<div class="prow trow'+(t.hid?' hidt':'')+'"><span class="pe">'+esc(t.e)+'</span><span class="pb"><span>'+esc(t.t)+'</span><small>'+(t.hid?'🙈 מוסתרת · ':'')+pr.e+' '+pr.n+(ex.length?' · '+ex.join(' · '):'')+'</small></span><span class="acts"><button class="iconbtn" data-act="tmv" data-dir="-1" data-id="'+t.id+'" aria-label="למעלה">⬆️</button><button class="iconbtn" data-act="tmv" data-dir="1" data-id="'+t.id+'" aria-label="למטה">⬇️</button><button class="iconbtn" data-act="edit" data-id="'+t.id+'" aria-label="עריכה">✏️</button><button class="iconbtn" data-act="thide" data-id="'+t.id+'" aria-label="'+(t.hid?'להחזיר':'להסתיר')+'">'+(t.hid?'👁️':'🙈')+'</button><button class="iconbtn" data-act="del" data-id="'+t.id+'" aria-label="מחיקה">🗑️</button></span></div>';});
   h+='<div class="row"><button class="btn primary" data-act="new">+ משימה חדשה</button><button class="btn" data-act="lib">💡 משימות מוצעות</button></div><button class="btn small" data-act="copy">📑 העתקת היום הזה לימים / ילדים אחרים</button></div>';
-  return h+onceCard()+rotCard();
+  return h+onceCard()+rotCard()+poolCard();
 }
 function onceCard(){var ex=(cfg.extra||{})[view.pk]||{},td=dkey(new Date());var keys=Object.keys(ex).filter(function(k){return k>=td&&(ex[k]||[]).length;}).sort();
   return '<div class="card"><h3>📌 משימות לתאריך מסוים · '+esc(kidById(view.pk).name)+'</h3><p class="muted">משימה שמופיעה רק ביום אחד (למשל: להחזיר ספר לספרייה), בלי לשנות את השבוע.</p>'+
     (keys.length?keys.map(function(key){return ex[key].map(function(t){return '<div class="prow"><span class="pe">'+esc(t.e)+'</span><span class="pb"><span>'+esc(t.t)+'</span><small>יום '+DAYS[dateFromKey(key).getDay()]+' '+fmtKey(key)+'</small></span><button class="iconbtn" data-act="odel" data-k="'+key+'" data-id="'+t.id+'" aria-label="מחיקה">🗑️</button></div>';}).join('');}).join(''):'<p class="muted">אין כרגע.</p>')+
     '<button class="btn" data-act="newonce">+ משימה לתאריך</button></div>';}
+function poolCard(){return '<div class="card"><h3>🎲 משימה לבחירה</h3><p class="muted">בכל יום '+esc(kidById(view.pk).name)+' בוחר/ת אחת מתוך 3 הצעות מהרשימה הזאת. שורה לכל הצעה: אימוג׳י, טקסט, ואפשר להוסיף | ודקות לטיימר.</p><button class="btn" data-act="pickadd">+ להוסיף לימים א׳–ה׳</button><textarea id="pool" rows="8">'+esc((cfg.pool&&cfg.pool.length?cfg.pool:POOL_DEF).join('\n'))+'</textarea><button class="btn small" data-act="poolsave">שמירת ההצעות</button></div>';}
+function famCard(){var f=famGoal(),n=f?famCount(f):0;return '<div class="card"><h3>🏡 מטרה משפחתית</h3><p class="muted">כל יום מלא וכל משימה סודית של כל אחד מהילדים מוסיפים ⭐ אחד.</p>'+(f?'<b>'+n+' מתוך '+f.a+' ⭐'+(n>=f.a?' · הגיעו! 🎉':'')+'</b>':'')+'<div class="row" style="flex-wrap:nowrap"><input id="fm-e" maxlength="4" value="'+esc(f?f.e:'🍕')+'" aria-label="סמל" style="width:60px;font-size:22px;flex:none"><input id="fm-n" maxlength="30" aria-label="מטרה" placeholder="למשל: ערב פיצה" value="'+esc(f?f.n:'')+'"><input id="fm-a" type="number" min="1" inputmode="numeric" aria-label="כמה כוכבים" placeholder="⭐" style="width:76px;flex:none" value="'+(f?f.a:'')+'"></div><div class="row"><button class="btn small" data-act="famsave">שמירה</button>'+(f?'<button class="btn small" data-act="famnew">להתחיל מאפס</button><button class="btn small danger" data-act="famoff">ביטול המטרה</button>':'')+'</div></div>';}
 function rotCard(){var rs=cfg.rot||[],td=dkey(new Date()),dw=new Date().getDay();
   return '<div class="card"><h3>🔄 תורנויות בין האחים</h3><p class="muted">משימה שעוברת בכל פעם (או כל שבוע) לילד/ה אחר/ת. מופיעה אוטומטית ברשימה של מי שבתור.</p>'+
     rs.map(function(x){var wk=(x.days||[]).indexOf(dw)>=0?kidById(rotWho(x,td)):null;return '<div class="prow"><span class="pe">'+esc(x.e)+'</span><span class="pb"><span>'+esc(x.t)+'</span><small>'+(x.days||[]).slice().sort().map(function(d){return DSH[d];}).join(' ')+' · '+(x.mode==='week'?'מתחלף כל שבוע':'מתחלף כל פעם')+' · היום: '+(wk?esc(wk.name):'—')+'</small></span><button class="iconbtn" data-act="redit" data-id="'+x.id+'" aria-label="עריכה">✏️</button><button class="iconbtn" data-act="rdel" data-id="'+x.id+'" aria-label="מחיקה">🗑️</button></div>';}).join('')+
@@ -917,13 +1036,13 @@ function rotModal(x){var isNew=!x;x=x||{e:'🍽️',t:'',p:'afternoon',days:[0,1
     '<div class="field"><span>באילו ימים</span><div class="row">'+DSH.map(function(n,i){return '<label class="chip"><input type="checkbox" class="r-d" value="'+i+'" style="width:18px;height:18px"'+(x.days.indexOf(i)>=0?' checked':'')+'> '+n+'</label>';}).join('')+'</div></div>'+
     '<div class="field"><span>בין מי מתחלפים</span><div class="row">'+cfg.kids.map(function(k){return '<label class="chip"><input type="checkbox" class="r-k" value="'+k.id+'" style="width:18px;height:18px"'+(x.kids.indexOf(k.id)>=0?' checked':'')+'> '+esc(k.name)+'</label>';}).join('')+'</div></div>'+
     '<label class="field"><span>קצב</span><select id="r-m"><option value="day"'+(x.mode!=='week'?' selected':'')+'>בכל פעם ילד/ה אחר/ת</option><option value="week"'+(x.mode==='week'?' selected':'')+'>כל שבוע ילד/ה אחר/ת</option></select></label>'+
-    '<label class="toggle"><span>✅ דורש אישור הורה</span><input type="checkbox" id="r-ap"'+(x.ap?' checked':'')+'></label><div class="row"><button class="btn primary" type="submit">שמירה</button><button class="btn" type="button" data-act="close">ביטול</button></div></form>','',true);}
+    '<label class="toggle"><span>✅ דורש אישור הורה</span><input type="checkbox" id="r-ap"'+(x.ap?' checked':'')+'></label><label class="field"><span>❓ שאלה לפני המשימה (לא חובה). אם עונים "לא", היא לא נדרשת באותו יום</span><input id="r-q" maxlength="40" value="'+esc(x.q||'')+'" placeholder="למשל: הפח מלא?"></label><div class="row"><button class="btn primary" type="submit">שמירה</button><button class="btn" type="button" data-act="close">ביטול</button></div></form>','',true);}
 function editor(t,once){
   var isNew=!t;t=t||{e:'⭐',t:'',p:'afternoon',h:'',m:0};
   var em=EMOJIS.map(function(e){return '<button type="button" data-act="pickemoji" data-e="'+e+'" aria-pressed="'+(e===t.e)+'">'+e+'</button>';}).join('');
   var when=isNew?'<div class="field"><span>באילו ימים (חוזר כל שבוע)</span><div class="row">'+DSH.map(function(n,i){return '<label class="chip"><input type="checkbox" class="f-d" value="'+i+'" style="width:18px;height:18px"'+(!once&&i===view.pd?' checked':'')+'> '+n+'</label>';}).join('')+'</div></div><label class="field"><span>📌 או רק בתאריך מסוים (לא חובה)</span><input type="date" id="f-date" min="'+dkey(new Date())+'" value="'+(once?dkey(new Date()):'')+'"></label>'
     :'<label class="toggle"><span>להחיל את השינוי גם על "'+esc(t.t)+'" בשאר הימים</span><input type="checkbox" id="f-all"></label>';
-  openModal('<h2>'+(isNew?(once?'משימה לתאריך':'משימה חדשה'):'עריכת משימה')+'</h2><form id="tform" class="card" style="box-shadow:none;padding:0"><label class="field"><span>שם המשימה</span><input id="f-t" required maxlength="40" value="'+esc(t.t)+'" placeholder="למשל: לסדר את המיטה"></label><label class="field"><span>סמל (אפשר גם להקליד אימוג׳י)</span><input id="f-e" maxlength="4" value="'+esc(t.e)+'" style="font-size:24px;width:80px"></label><div class="emojis">'+em+'</div><div class="grid2"><label class="field"><span>מתי</span><select id="f-p">'+PERIODS.map(function(p){return '<option value="'+p.k+'"'+(t.p===p.k?' selected':'')+'>'+p.e+' '+p.n+'</option>';}).join('')+'</select></label><label class="field"><span>שעה (לא חובה)</span><input id="f-h" type="time" value="'+esc(t.h)+'"></label></div><label class="field"><span>טיימר בדקות (0 = בלי טיימר)</span><input id="f-m" type="number" min="0" max="120" inputmode="numeric" value="'+(t.m||0)+'"></label><label class="toggle"><span>✅ דורש אישור הורה (הכוכב מגיע רק אחרי שאבא/אמא מאשרים)</span><input type="checkbox" id="f-ap"'+(t.ap?' checked':'')+'></label>'+when+'<div class="row"><button class="btn primary" type="submit">שמירה</button><button class="btn" type="button" data-act="close">ביטול</button></div></form>');
+  openModal('<h2>'+(isNew?(once?'משימה לתאריך':'משימה חדשה'):'עריכת משימה')+'</h2><form id="tform" class="card" style="box-shadow:none;padding:0"><label class="field"><span>שם המשימה</span><input id="f-t" required maxlength="40" value="'+esc(t.t)+'" placeholder="למשל: לסדר את המיטה"></label><label class="field"><span>סמל (אפשר גם להקליד אימוג׳י)</span><input id="f-e" maxlength="4" value="'+esc(t.e)+'" style="font-size:24px;width:80px"></label><div class="emojis">'+em+'</div><div class="grid2"><label class="field"><span>מתי</span><select id="f-p">'+PERIODS.map(function(p){return '<option value="'+p.k+'"'+(t.p===p.k?' selected':'')+'>'+p.e+' '+p.n+'</option>';}).join('')+'</select></label><label class="field"><span>שעה (לא חובה)</span><input id="f-h" type="time" value="'+esc(t.h)+'"></label></div><label class="field"><span>טיימר בדקות (0 = בלי טיימר)</span><input id="f-m" type="number" min="0" max="120" inputmode="numeric" value="'+(t.m||0)+'"></label><label class="toggle"><span>✅ דורש אישור הורה (הכוכב מגיע רק אחרי שאבא/אמא מאשרים)</span><input type="checkbox" id="f-ap"'+(t.ap?' checked':'')+'></label><label class="field"><span>❓ שאלה לפני המשימה, למשימות שלא צריך כל יום (לא חובה). אם עונים "לא", המשימה לא נדרשת באותו יום</span><input id="f-q" maxlength="40" value="'+esc(t.q||'')+'" placeholder="למשל: הפח מלא?"></label><label class="toggle"><span>🎲 משימה לבחירה: במקום המשימה הזאת בוחרים אחת מתוך 3 הצעות</span><input type="checkbox" id="f-pk"'+(t.pk?' checked':'')+'></label>'+when+'<div class="row"><button class="btn primary" type="submit">שמירה</button><button class="btn" type="button" data-act="close">ביטול</button></div></form>');
   view.editId=isNew?null:t.id;view.editOld=isNew?null:t.t;
 }
 function libModal(){
@@ -942,7 +1061,7 @@ function pWallet(){
   var h='<div class="card"><h3>🛍️ חנות הפרסים</h3><p class="muted">פרסים שהילדים יכולים "לקנות" בכסף שצברו. אחרי קנייה מופיעה כאן בקשה לתת את הפרס.</p>'+
     (pr.length?pr.map(function(x){return '<div class="prow"><span class="pe">'+esc(x.e)+'</span><span class="pb"><span>'+esc(x.n)+'</span><small>'+x.c+' ₪</small></span><button class="iconbtn" data-act="prizedel" data-id="'+x.id+'" aria-label="מחיקה">🗑️</button></div>';}).join(''):'<p class="muted">עוד אין פרסים.</p>')+
     '<div class="row" style="flex-wrap:nowrap"><input id="pz-e" maxlength="4" value="🍦" style="width:60px;font-size:22px;flex:none"><input id="pz-n" maxlength="30" placeholder="פרס (למשל: גלידה)"><input id="pz-c" type="number" min="1" inputmode="numeric" placeholder="₪" style="width:70px;flex:none"></div><button class="btn" data-act="prizeadd">+ הוספת פרס</button></div>';
-  return h+hiddenNote()+visKids().map(function(k){var p=normP(clone(P(k.id)));var led=p.ledger.slice().reverse().slice(0,15);var wait=p.orders.filter(function(o){return !o.given;});
+  return famCard()+h+hiddenNote()+visKids().map(function(k){var p=normP(clone(P(k.id)));var led=p.ledger.slice().reverse().slice(0,15);var wait=p.orders.filter(function(o){return !o.given;});
     return '<div class="card" style="--kid:'+k.color+'"><div class="row spread"><h3>'+esc(k.name)+'</h3><span class="money">'+balance(p)+' ₪</span></div>'+
       (wait.length?'<div class="remind">🎁 '+esc(k.name)+' קנה/תה:'+wait.map(function(o){return '<div class="row spread" style="margin-top:6px"><span>'+esc(o.e+' '+o.n)+' · '+o.c+' ₪</span><span class="row"><button class="btn small good" data-act="ordgive" data-id="'+k.id+'" data-o="'+o.id+'">✓ ניתן</button><button class="btn small" data-act="ordundo" data-id="'+k.id+'" data-o="'+o.id+'">↩ ביטול והחזר</button></span></div>';}).join('')+'</div>':'')+
       '<div class="row"><button class="btn primary" data-act="spend" data-id="'+k.id+'">🧸 השתמש בשובר (−'+cfg.voucherValue+' ₪)</button></div><div class="grid2"><input id="amt-'+k.id+'" type="number" inputmode="numeric" placeholder="סכום ₪" min="1"><input id="note-'+k.id+'" placeholder="הערה (לא חובה)" maxlength="40"></div><div class="row"><button class="btn small" data-act="adj" data-sign="1" data-id="'+k.id+'">+ הוספה</button><button class="btn small" data-act="adj" data-sign="-1" data-id="'+k.id+'">− הורדה</button><button class="btn small danger" data-act="zero" data-id="'+k.id+'">איפוס ל־0</button></div>'+
@@ -969,17 +1088,18 @@ function dayModal(id,key){var k=kidById(id);if(!k)return;var p=normP(clone(P(id)
   if(!fut){var di=dayInfo(k,p,key),dn=p.done[key]||[],pe=p.pend[key]||[],f=p.forced[key]||'';
     if(waitingDay(k,p,key))h+='<div class="remind">🌟 '+esc(k.name)+' '+G(k,'סימן','סימנה','סימן/ה')+' את כל המשימות. בדקו למטה, הסירו סימון ממה שלא נעשה, ואז:<button class="btn good block" style="margin-top:8px" data-act="dayok" data-id="'+id+'" data-k="'+key+'">✅ בדקתי, לאשר את היום</button></div>';
     h+='<h3>כוכב '+(p.complete[key]?'⭐ (יש)':'(אין)')+'</h3><div class="row">'+[['','🤖 אוטומטי'],['on','⭐ לתת'],['off','✖ בלי כוכב']].map(function(o){return '<button class="chip" data-act="dforce" data-id="'+id+'" data-k="'+key+'" data-v="'+o[0]+'" aria-pressed="'+(f===o[0])+'">'+o[1]+'</button>';}).join('')+'</div>';
-    h+='<h3>משימות ('+di.marked+'/'+di.rq.length+')</h3>'+(di.tasks.length?sortTasks(di.tasks).map(function(t){var isD=dn.indexOf(t.id)>=0,isP=isD&&pe.indexOf(t.id)>=0;return '<button class="prow" data-act="dtask" data-id="'+id+'" data-k="'+key+'" data-t="'+t.id+'"><span class="pe">'+esc(t.e)+'</span><span class="pb"><span>'+esc(t.t)+'</span><small>'+(t.p==='evening'?'אופציונלי':'')+(isP?' ⏳ מחכה לאישור (הקשה מאשרת)':'')+'</small></span><span style="font-size:24px">'+(isD?(isP?'⏳':'✅'):'⬜')+'</span></button>';}).join(''):'<p class="muted">אין משימות ביום הזה.</p>');
+    if(p.good[key])h+='<div class="remind">💛 '+p.good[key][0]+' '+esc(goodText(p.good[key]))+'</div>';if(p.mis[key]==='done')h+='<p class="muted">🤫 משימה סודית: '+missionOf(id,key)+' ✓</p>';
+    h+='<h3>משימות ('+di.marked+'/'+di.rq.length+')</h3>'+(di.tasks.length?sortTasks(di.tasks).map(function(t){var isD=dn.indexOf(t.id)>=0,isP=isD&&pe.indexOf(t.id)>=0;var s=showT(t,p,key);return '<button class="prow" data-act="dtask" data-id="'+id+'" data-k="'+key+'" data-t="'+t.id+'"><span class="pe">'+esc(s.e)+'</span><span class="pb"><span>'+esc(s.t)+'</span><small>'+((p.skip[key]||[]).indexOf(t.id)>=0?'❓ סומן: לא היה צורך היום ':'')+(s.picked?'🎲 נבחרה מתוך 3 ':'')+(t.p==='evening'?'אופציונלי':'')+(isP?' ⏳ מחכה לאישור (הקשה מאשרת)':'')+'</small></span><span style="font-size:24px">'+(isD?(isP?'⏳':'✅'):'⬜')+'</span></button>';}).join(''):'<p class="muted">אין משימות ביום הזה.</p>');
   } else h+='<p class="muted">יום עתידי: אפשר לסמן מראש חופש או מחלה.</p>';
   openModal(h+'<button class="btn block" data-act="close">סגירה</button>');}
 function pApprovals(){var days=[],items=[],lim=dkey(addDays(new Date(),-14)),td=dkey(new Date());
   cfg.kids.forEach(function(k){var p=normP(clone(P(k.id))),dset={};
     Object.keys(p.done).sort().forEach(function(key){if(key>=lim&&key<=td&&waitingDay(k,p,key)){days.push({k:k,key:key,n:dayInfo(k,p,key).rq.length});dset[key]=1;}});
-    Object.keys(p.pend).sort().forEach(function(key){if(dset[key])return;(p.pend[key]||[]).forEach(function(tid){items.push({k:k,key:key,tid:tid,t:tasksOn(k.id,key).find(function(x){return x.id===tid;})});});});});
+    Object.keys(p.pend).sort().forEach(function(key){if(dset[key])return;(p.pend[key]||[]).forEach(function(tid){items.push({k:k,key:key,tid:tid,t:(function(x){return x&&showT(x,p,key);})(tasksOn(k.id,key).find(function(x){return x.id===tid;})),sk:(p.skip[key]||[]).indexOf(tid)>=0});});});});
   if(!days.length&&!items.length)return '';
   return '<div class="card" style="border:2px solid var(--star)"><h3>✅ מחכה לאישור ('+(days.length+items.length)+')</h3>'+
     days.map(function(x){var a='data-id="'+x.k.id+'" data-k="'+x.key+'"';return '<div class="prow"><span class="pe">🌟</span><span class="pb"><span>'+esc(x.k.name)+' '+G(x.k,'סימן','סימנה','סימן/ה')+' את כל '+x.n+' המשימות</span><small>יום '+DAYS[dateFromKey(x.key).getDay()]+' '+fmtKey(x.key)+' · לבדוק שבאמת נעשה</small></span><button class="iconbtn" data-act="hday" '+a+' aria-label="לבדוק משימות">🔍</button><button class="btn small good" data-act="dayok" '+a+'>✅ לאשר</button></div>';}).join('')+
-    items.map(function(x){var a='data-id="'+x.k.id+'" data-k="'+x.key+'" data-t="'+x.tid+'"';return '<div class="prow"><span class="pe">'+esc(x.t?x.t.e:'❔')+'</span><span class="pb"><span>'+esc(x.t?x.t.t:'משימה שנמחקה')+'</span><small>'+esc(x.k.name)+' · '+fmtKey(x.key)+'</small></span><button class="iconbtn" data-act="apok" '+a+' aria-label="אישור">✅</button><button class="iconbtn" data-act="apno" '+a+' aria-label="לא אושר">✖️</button></div>';}).join('')+'</div>';}
+    items.map(function(x){var a='data-id="'+x.k.id+'" data-k="'+x.key+'" data-t="'+x.tid+'"';return '<div class="prow"><span class="pe">'+esc(x.t?x.t.e:'❔')+'</span><span class="pb"><span>'+esc(x.t?x.t.t:'משימה שנמחקה')+'</span><small>'+esc(x.k.name)+' · '+fmtKey(x.key)+(x.sk?' · ❓ סומן: לא היה צורך':'')+'</small></span><button class="iconbtn" data-act="apok" '+a+' aria-label="אישור">✅</button><button class="iconbtn" data-act="apno" '+a+' aria-label="לא אושר">✖️</button></div>';}).join('')+'</div>';}
 function pReport(){var today=new Date();today.setHours(12,0,0,0);var ws=weekStart(today);var h='<p class="muted">סיכום של 14 הימים האחרונים (בלי היום). ימי חופש, מחלה וחג לא נספרים.</p>'+hiddenNote();
   visKids().forEach(function(k){var p=normP(clone(P(k.id)));var miss={},moods={},work=0,full=0;
     var first=Object.keys(p.done).concat(Object.keys(p.complete),Object.keys(p.mood)).sort()[0]||'9999';
@@ -1002,7 +1122,9 @@ function pSettings(){
     '<div class="grid2"><label class="field"><span>🎁 בונוס שבועי (₪, 0 = בלי)</span><input id="s-wb" data-sf="weekBonus" type="number" min="0" value="'+(+cfg.weekBonus||0)+'" inputmode="numeric"></label><label class="field"><span>📖 בונוס לעמוד שלם באלבום (₪)</span><input id="s-pb" data-sf="pageBonus" type="number" min="0" value="'+pageBonus()+'" inputmode="numeric"></label><label class="field"><span>ימים מלאים לבונוס (1–6)</span><input id="s-pn" data-sf="pointsNeeded" type="number" min="1" max="6" value="'+(Math.min(6,+cfg.pointsNeeded||6))+'" inputmode="numeric"></label></div>'+
     '<p class="muted">כל יום שבו כל המשימות סומנו = כוכב ו־'+dayVal()+' ₪. מי שמגיע למספר הימים המלאים בשבוע מקבל גם את הבונוס השבועי (בשבוע עם חג או חופש צריך פחות ימים). אם מסירים סימון ממשימה, הכוכב והכסף של אותו יום נעלמים עד שמשלימים שוב.</p>'+
     '<label class="toggle"><span>✅ יום מלא רק אחרי אישור הורה (הילד/ה מסמנים הכול, ההורה בודק ומאשר, ורק אז מגיעים הכוכב, הכסף והמדבקה)</span><input type="checkbox" id="s-dap" data-sft="dayApproval"'+(cfg.dayApproval!==false?' checked':'')+'></label>'+
-    '<label class="toggle"><span>🎉 חגים = ימי חופש אוטומטיים (ראש השנה, כיפור, סוכות, פורים, פסח, שבועות)</span><input type="checkbox" id="s-hol" data-sft="holidays"'+(cfg.holidays!==false?' checked':'')+'></label></div>'+
+    '<label class="toggle"><span>🎉 חגים = ימי חופש אוטומטיים (ראש השנה, כיפור, סוכות, פורים, פסח, שבועות)</span><input type="checkbox" id="s-hol" data-sft="holidays"'+(cfg.holidays!==false?' checked':'')+'></label>'+
+    '<label class="toggle"><span>✉️ משימה סודית: הפתעה קטנה ולא חובה בכל יום</span><input type="checkbox" id="s-mis" data-sft="mission"'+(cfg.mission!==false?' checked':'')+'></label>'+
+    '<label class="toggle"><span>👀 כל ילד/ה רואה מה האחים כבר עשו היום (רק לראות)</span><input type="checkbox" id="s-sib" data-sft="siblings"'+(cfg.siblings!==false?' checked':'')+'></label></div>'+
     '<div class="card"><h3>💾 גיבוי</h3><p class="muted">שומר קובץ עם כל ההגדרות, המשימות, הכוכבים והכסף. אפשר לשחזר ממנו בכל טלפון.</p><button class="btn" data-act="backup">⬇️ הורדת גיבוי</button><label class="btn">⬆️ שחזור מגיבוי<input type="file" id="restore" accept=".json,application/json" hidden></label></div>'+
     '<div class="card"><h3>איפוס רשימות</h3><p class="muted">מחליף את כל המשימות של כל הילדים ברשימה המוצעת. הכוכבים והשוברים נשמרים.</p><button class="btn danger" data-act="resetlists">איפוס לרשימה המוצעת</button></div>'+
     (window.STANDALONE?'<div class="card"><h3>📱 חיבור טלפון של ילד/ה</h3><p class="muted">סורקים את הקוד עם המצלמה של הטלפון השני, או שולחים לו את הקישור. אחרי זה מוסיפים למסך הבית. לא לשתף את הקישור עם אנשים אחרים.</p><div id="qr" style="background:#fff;padding:12px;border-radius:12px;align-self:center"></div><input readonly id="joinlink" dir="ltr" value="'+esc(window.STANDALONE.joinLink)+'"><button class="btn" data-sa="copyjoin">העתקת הקישור</button><button class="btn small danger" data-sa="leave">ניתוק הטלפון הזה מהמשפחה</button></div>':'')+
@@ -1039,6 +1161,30 @@ document.addEventListener('click',function(ev){
     case 'timer': startTimer(id); break;
     case 'tpause': if(tm){tm.run=!tm.run;tm.last=Date.now();b.textContent=tm.run?'⏸ עצירה':'▶️ המשך';} break;
     case 'tdone': var tid=tm&&tm.id;closeModal();if(tid){var p0=P(view.kidId);if((p0.done[dkey(new Date())]||[]).indexOf(tid)<0)toggleTask(tid);} break;
+    case 'kt': view.kt=b.dataset.t; render(); window.scrollTo(0,0); break;
+    case 'part': view.part=b.dataset.p;view.first=null; render(); break;
+    case 'first': view.first=id; render(); break;
+    case 'plist': listModal(); break;
+    case 'ltog': (function(){var c=kidCtx(),t=c.di.tasks.find(function(x){return x.id===id;});if(!t)return;if(!isDone(c,t)&&(t.q||(t.pk&&!showT(t,c.p,c.tk).picked))){view.first=id;closeModal();window.scrollTo(0,0);return;}toggleTask(id);if($ov.querySelector('.tlist'))listModal();})(); break;
+    case 'noneed': toggleTask(id,true); break;
+    case 'choose': case 'unchoose': (function(){var c=kidCtx(),m=c.p.pick[c.tk]=c.p.pick[c.tk]||{};if(a==='choose'){var o=poolFor(c.k.id,c.tk,id)[+b.dataset.i];if(!o)return;m[id]=o;}else delete m[id];view.first=id;saveProg(c.k.id,c.p);sfx('tap',c.k);render();})(); break;
+    case 'gift': giftModal(b.dataset.p); break;
+    case 'gtake': takeGift(+b.dataset.i); break;
+    case 'mission': missionModal(); break;
+    case 'misdone': (function(){var c=kidCtx();c.p.mis[c.tk]='done';saveProg(c.k.id,c.p);if(famGoal())view.kt='home';closeModal();window.scrollTo(0,0);sfx('day',c.k);confetti(c.k.calm?14:60,true);praise(famGoal()?'⭐ למטרה המשפחתית!':'כל הכבוד! 🤫');})(); break;
+    case 'petnew': petModal(); break;
+    case 'hatch': hatch(+b.dataset.i); break;
+    case 'sib': sibModal(id); break;
+    case 'cheer': (function(){var c=kidCtx();(c.p.sent[c.tk]=c.p.sent[c.tk]||{})[id]=b.dataset.x;saveProg(c.k.id,c.p);closeModal();toast('העידוד נשלח '+b.dataset.x);})(); break;
+    case 'good': goodModal(); break;
+    case 'gpick': $ov.querySelectorAll('[data-act="gpick"]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));}); break;
+    case 'gsave': (function(){var c=kidCtx(),s=$ov.querySelector('[data-act="gpick"][aria-pressed="true"]'),t=document.getElementById('gtext').value.trim().slice(0,80);if(!s&&!t){toast('בוחרים תמונה או כותבים משהו');return;}c.p.good[c.tk]=[s?s.dataset.e:'💛',t];saveProg(c.k.id,c.p);closeModal();sfx('tap',c.k);praise('הרגע נשמר 💛');})(); break;
+    case 'friday': fridayModal(); break;
+    case 'famsave': case 'famnew': (function(){var e=document.getElementById('fm-e').value.trim()||'🎯',n=document.getElementById('fm-n').value.trim(),v=parseInt(document.getElementById('fm-a').value,10);if(!n||!(v>=1)){toast('כתבו מטרה ומספר כוכבים');return;}
+      var c=clone(cfg),f=famGoal();c.fam=a==='famnew'||!f?newFam(e,n,v):Object.assign({},f,{e:e,n:n,a:v});saveCfg(c);render();toast('נשמר');})(); break;
+    case 'famoff': var cf=clone(cfg);cf.fam={a:0};saveCfg(cf);render(); break;
+    case 'poolsave': (function(){var l=document.getElementById('pool').value.split('\n').map(function(x){return x.trim().slice(0,70);}).filter(Boolean).slice(0,40);if(l.length&&l.length<3){toast('צריך לפחות 3 הצעות');return;}var c=clone(cfg);if(l.length)c.pool=l;else delete c.pool;saveCfg(c);render();toast('נשמר');})(); break;
+    case 'pickadd': (function(){var pv=clone(cfg),c=clone(cfg),n=0;[0,1,2,3,4].forEach(function(d){var s=c.schedule[view.pk]=c.schedule[view.pk]||{},l=s[d]=s[d]||[];if(l.some(function(x){return x.pk;}))return;l.push(Object.assign(mkTask('🎲','משימה לבחירה','afternoon','',0),{pk:1}));n++;});if(!n){toast('כבר יש משימה לבחירה בכל הימים');return;}saveCfg(c);render();toastUndo('נוסף ב־'+n+' ימים',function(){saveCfg(pv);render();});})(); break;
     case 'mascot': var m=document.getElementById('mascot');if(m){var kk=kidById(view.kidId),pp=P(kk.id);m.classList.remove('bounce','spin','wig');void m.offsetWidth;m.classList.add(['bounce','spin','wig'][Math.floor(Math.random()*3)]);if(kk.sound!==false&&!kk.calm)tone([[440,660],[523,784],[392,587,880]][Math.floor(Math.random()*3)],0.2,0.1);if(!kk.calm)confetti(12,true);var bb=document.getElementById('bub');if(bb){bb.textContent=((pp.pet&&pp.pet.name)?pp.pet.name+': ':'')+petLine(kk);bb.hidden=false;clearTimeout(window._bt);window._bt=setTimeout(function(){bb.hidden=true;},2600);}} break;
     case 'petname': openModal('<h2>איך קוראים לחבר שלי?</h2><input id="petn" maxlength="12" style="font-size:22px;padding:10px;width:100%;text-align:center" value="'+esc((P(view.kidId).pet&&P(view.kidId).pet.name)||'')+'"><button class="btn primary block" data-act="petsave">שמור 💛</button>','center'); break;
     case 'petsave': var ni=document.getElementById('petn'),p2=clone(P(view.kidId));p2.done=p2.done||{};p2.complete=p2.complete||{};p2.ledger=p2.ledger||[];p2.pet={name:(ni&&ni.value||'').trim().slice(0,12)};saveProg(view.kidId,p2);closeModal();render(); break;
@@ -1076,9 +1222,9 @@ document.addEventListener('click',function(ev){
       saveProg(id,p);render();dayModal(id,key);if(keys.length>1)toast('עודכנו '+keys.length+' ימים');})(); break;
     case 'dforce': (function(){var k=kidById(id),p=normP(clone(P(id))),key=b.dataset.k;if(b.dataset.v)p.forced[key]=b.dataset.v;else delete p.forced[key];settle(p,k,key);saveProg(id,p);render();dayModal(id,key);})(); break;
     case 'dtask': (function(){var k=kidById(id),p=normP(clone(P(id))),key=b.dataset.k,t=b.dataset.t;var l=p.done[key]||(p.done[key]=[]),j=l.indexOf(t);
-      if(j>=0&&(p.pend[key]||[]).indexOf(t)>=0)unpend(p,key,t);else if(j>=0)l.splice(j,1);else l.push(t);
+      if(j>=0&&(p.pend[key]||[]).indexOf(t)>=0)unpend(p,key,t);else if(j>=0){l.splice(j,1);unskip(p,key,t);}else l.push(t);
       settle(p,k,key);saveProg(id,p);render();dayModal(id,key);})(); break;
-    case 'apok': case 'apno': (function(){var k=kidById(id),p=normP(clone(P(id))),key=b.dataset.k,t=b.dataset.t;unpend(p,key,t);if(a==='apno'){var l=p.done[key]||[],j=l.indexOf(t);if(j>=0)l.splice(j,1);}
+    case 'apok': case 'apno': (function(){var k=kidById(id),p=normP(clone(P(id))),key=b.dataset.k,t=b.dataset.t;unpend(p,key,t);if(a==='apno'){var l=p.done[key]||[],j=l.indexOf(t);if(j>=0)l.splice(j,1);unskip(p,key,t);}
       var res=settle(p,k,key);saveProg(id,p);render();toast(a==='apok'?(res==='day'||res==='week'?'אושר! '+k.name+' קיבל/ה כוכב ⭐':'אושר ✓'):'הסימון הוסר');})(); break;
     case 'undo': if(undoFn){var uf=undoFn;undoFn=null;uf();}var te=b.closest('.toast');if(te)te.remove(); break;
     case 'dayok': (function(){var k=kidById(id),p=normP(clone(P(id))),key=b.dataset.k;p.dayOk[key]=true;delete p.pend[key];var res=settle(p,k,key);saveProg(id,p);
@@ -1090,7 +1236,7 @@ document.addEventListener('click',function(ev){
     case 'ttsdiag': ttsDiag(); break;
     case 'diagsay': diagSay(b.dataset.l); break;
     case 'saytest': speak('שלום! ככה אני מקריא את המשימות. לצחצח שיניים.'); break;
-    case 'say': var st=tasksOn(view.kidId,dkey(new Date())).find(function(x){return x.id===id;});if(st)speak(st.t); break;
+    case 'say': var st=tasksOn(view.kidId,dkey(new Date())).find(function(x){return x.id===id;});if(st)speak(st.q||showT(st,P(view.kidId),dkey(new Date())).t); break;
     case 'kg': var cg=clone(cfg);kidOf(cg,id).g=b.dataset.g;if(!b.dataset.g)delete kidOf(cg,id).g;saveCfg(cg);render(); break;
     case 'odel': var pv=clone(cfg),co=clone(cfg),ek=co.extra[view.pk];ek[b.dataset.k]=(ek[b.dataset.k]||[]).filter(function(x){return x.id!==id;});pruneExtra(ek);saveCfg(co);render();toastUndo('נמחק',function(){saveCfg(pv);render();}); break;
     case 'rnew': rotModal(null); break;
@@ -1134,16 +1280,16 @@ document.addEventListener('change',function(ev){
 });
 document.addEventListener('submit',function(ev){
   if(ev.target.id==='rform'){ev.preventDefault();
-    var rx={e:document.getElementById('r-e').value.trim()||'⭐',t:document.getElementById('r-t').value.trim(),p:document.getElementById('r-p').value,mode:document.getElementById('r-m').value,ap:document.getElementById('r-ap').checked?1:0,
+    var rx={e:document.getElementById('r-e').value.trim()||'⭐',t:document.getElementById('r-t').value.trim(),p:document.getElementById('r-p').value,mode:document.getElementById('r-m').value,ap:document.getElementById('r-ap').checked?1:0,q:document.getElementById('r-q').value.trim(),
       days:[].map.call(document.querySelectorAll('.r-d:checked'),function(x){return +x.value;}),kids:[].map.call(document.querySelectorAll('.r-k:checked'),function(x){return x.value;})};
     if(!rx.t)return;if(!rx.days.length){toast('בחרו לפחות יום אחד');return;}if(rx.kids.length<2){toast('בחרו לפחות 2 ילדים');return;}
     var cr=clone(cfg);cr.rot=cr.rot||[];if(view.rotId){var ox=cr.rot.find(function(x){return x.id===view.rotId;});if(ox)Object.assign(ox,rx);}else{rx.id=uid();cr.rot.push(rx);}
     saveCfg(cr);closeModal();return;}
   if(ev.target.id!=='tform')return;ev.preventDefault();
-  var t={e:document.getElementById('f-e').value.trim()||'⭐',t:document.getElementById('f-t').value.trim(),p:document.getElementById('f-p').value,h:document.getElementById('f-h').value,m:Math.max(0,Math.min(120,parseInt(document.getElementById('f-m').value,10)||0)),ap:document.getElementById('f-ap').checked?1:0};
+  var t={e:document.getElementById('f-e').value.trim()||'⭐',t:document.getElementById('f-t').value.trim(),p:document.getElementById('f-p').value,h:document.getElementById('f-h').value,m:Math.max(0,Math.min(120,parseInt(document.getElementById('f-m').value,10)||0)),ap:document.getElementById('f-ap').checked?1:0,q:document.getElementById('f-q').value.trim(),pk:document.getElementById('f-pk').checked?1:0};if(t.pk)t.q='';
   if(!t.t)return;var eid=view.editId,c=clone(cfg);c.schedule[view.pk]=c.schedule[view.pk]||{};var sc=c.schedule[view.pk];
   if(eid){var all=document.getElementById('f-all').checked,old=view.editOld;
-    Object.keys(sc).forEach(function(d){(sc[d]||[]).forEach(function(x){if(x.id===eid||(all&&x.t===old)){x.e=t.e;x.t=t.t;x.p=t.p;x.h=t.h;x.m=t.m;x.ap=t.ap;}});});}
+    Object.keys(sc).forEach(function(d){(sc[d]||[]).forEach(function(x){if(x.id===eid||(all&&x.t===old)){x.e=t.e;x.t=t.t;x.p=t.p;x.h=t.h;x.m=t.m;x.ap=t.ap;x.q=t.q;x.pk=t.pk;}});});}
   else{var date=document.getElementById('f-date').value,days=[].map.call(document.querySelectorAll('.f-d:checked'),function(x){return x.value;});
     if(date){c.extra=c.extra||{};var ek=c.extra[view.pk]=c.extra[view.pk]||{};pruneExtra(ek);(ek[date]=ek[date]||[]).push(Object.assign({id:uid()},t));toast('נוסף ליום '+fmtKey(date));}
     else{if(!days.length){toast('בחרו לפחות יום אחד, או תאריך');return;}days.forEach(function(d){(sc[d]=sc[d]||[]).push(Object.assign({},t,{id:uid()}));});if(days.length>1)toast('נוסף ל־'+days.length+' ימים');}}
@@ -1178,10 +1324,14 @@ setInterval(function(){if(view.screen==='home'||view.screen==='kid')scheduleRend
 
 /* ---------- one-time migration (v2): add new default tasks + clear test progress ---------- */
 var migrated=false;
-function migrate(){if(migrated||!cfg||(cfg.v||0)>=11||!cfg.schedule)return;migrated=true;var c=clone(cfg),v0=c.v||0;c.v=11;if(!c.dayValue)c.dayValue=1;
-  c.kids.forEach(function(k){if(v0<9&&NEW_PINS[k.id])k.pin=NEW_PINS[k.id];var sc=c.schedule[k.id];if(sc){if(v0<2&&['k1','k2','k3'].indexOf(k.id)>=0)addExtras(sc,k.id);if(v0<4)applyMorning(sc);applyV7(sc,k.id);for(var dd in sc)(sc[dd]||[]).forEach(function(x){if(x.t==='נטילת ידיים')x.e='🚰';});}if(v0<2)saveProg(k.id,{done:{},complete:{},ledger:[]});});
+function migrate(){if(migrated||!cfg||(cfg.v||0)>=12||!cfg.schedule)return;migrated=true;var c=clone(cfg),v0=c.v||0;c.v=12;if(!c.dayValue)c.dayValue=1;
+  if(v0<11)c.kids.forEach(function(k){if(v0<9&&NEW_PINS[k.id])k.pin=NEW_PINS[k.id];var sc=c.schedule[k.id];if(sc){if(v0<2&&['k1','k2','k3'].indexOf(k.id)>=0)addExtras(sc,k.id);if(v0<4)applyMorning(sc);applyV7(sc,k.id);for(var dd in sc)(sc[dd]||[]).forEach(function(x){if(x.t==='נטילת ידיים')x.e='🚰';});}if(v0<2)saveProg(k.id,{done:{},complete:{},ledger:[]});});
   if(v0<10){c.kids.forEach(function(k){if(k.id==='k1')k.mascot='butterfly';});var p1=clone(P('k1'));if(p1.stickers&&p1.stickers.length){var si=0;p1.stickers.forEach(function(x,i){if(!x.s)x.e=STICKERS_GIRL[i%STICKERS_GIRL.length];else{x.e=SURPRISE_GIRL[si%SURPRISE_GIRL.length];si++;}});saveProg('k1',p1);}}
   if(v0<11){Object.keys(c.schedule).forEach(function(kid){var sd=c.schedule[kid];Object.keys(sd).forEach(function(d){(sd[d]||[]).forEach(function(x){if(x.ev){x.p='evening';delete x.ev;}});});});}
+  /* v12: taking out the trash asks first; first family goal */
+  var ask=function(x){if(x.q==null&&/זבל|אשפה/.test(x.t))x.q='הפח מלא?';};
+  Object.keys(c.schedule).forEach(function(kid){var sd=c.schedule[kid];Object.keys(sd).forEach(function(d){(sd[d]||[]).forEach(ask);});});(c.rot||[]).forEach(ask);
+  if(!c.fam)c.fam=newFam('🍕','ערב פיצה משפחתי',30);
   saveCfg(c);}
 /* ---------- boot ---------- */
 if(window.STANDALONE_HOLD)return;
