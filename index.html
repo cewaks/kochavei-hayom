@@ -767,7 +767,7 @@ function speak(text,retry){
   if(!ttsVoice&&!ttsWarned&&(ss.getVoices()||[]).length){ttsWarned=true;toast('לא נמצא קול בעברית בטלפון הזה. אפשר להוסיף אותו בהגדרות הטלפון (ראו באזור ההורים ← ילדים)');}
 }
 var undoFn=null;
-function toastUndo(t,fn){undoFn=fn;var el=document.createElement('div');el.className='toast';el.dir='rtl';el.setAttribute('role','status');el.innerHTML=esc(t)+' <button class="undo" data-act="undo">↩ ביטול</button>';document.body.appendChild(el);setTimeout(function(){el.remove();if(undoFn===fn)undoFn=null;},6000);}
+function toastUndo(t,fn){if(muted)return;undoFn=fn;var el=document.createElement('div');el.className='toast';el.dir='rtl';el.setAttribute('role','status');el.innerHTML=esc(t)+' <button class="undo" data-act="undo">↩ ביטול</button>';document.body.appendChild(el);setTimeout(function(){el.remove();if(undoFn===fn)undoFn=null;},6000);}
 
 /* ---------- storage ---------- */
 function lsGet(path){try{var v=localStorage.getItem('kv:'+path);return v?JSON.parse(v):null;}catch(e){return null;}}
@@ -786,7 +786,9 @@ function save(path,data){
     q.busy=false;
   })();
 }
-function saveCfg(c){cfg=c;save('app/config',c);}
+/* false while the list on screen may be this device's old saved copy; writing it would replace the family's newer one */
+var cfgFresh=true,muted=false;
+function saveCfg(c){if(!cfgFresh){toast('אין חיבור לרשת כרגע. השינוי לא נשמר, נסו שוב בעוד רגע.');muted=true;setTimeout(function(){muted=false;},0);return false;}cfg=c;save('app/config',c);}
 function saveProg(id,p){prog[id]=p;save('progress/'+id,p);}
 function busy(path){var q=queue[path];return q&&(q.busy||q.next);}
 function scheduleRender(){var a=document.activeElement;if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&$app.contains(a)){pendingRender=true;return;}if(!$ov.hidden&&view.modalLock)return;render();}
@@ -803,7 +805,7 @@ var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduc
 function confetti(n,calm){if(reduced)return;var W=fx.width=innerWidth*devicePixelRatio,H=fx.height=innerHeight*devicePixelRatio;var cols=['#F2B21B','#2E86C1','#1D9A67','#D9467A','#8E5BD0','#E07B28'];for(var i=0;i<n;i++){parts.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.45,vx:(Math.random()-.5)*(calm?6:16)*devicePixelRatio,vy:(-Math.random()*(calm?8:18)-4)*devicePixelRatio,r:(4+Math.random()*6)*devicePixelRatio,c:cols[i%cols.length],a:Math.random()*6,life:0,star:calm||Math.random()<.3});}if(!fxOn){fxOn=true;requestAnimationFrame(step);}}
 function step(){fctx.clearRect(0,0,fx.width,fx.height);parts=parts.filter(function(p){return p.life<160&&p.y<fx.height+40;});parts.forEach(function(p){p.life++;p.vy+=0.35*devicePixelRatio;p.vx*=0.99;p.x+=p.vx;p.y+=p.vy;p.a+=0.1;fctx.save();fctx.translate(p.x,p.y);fctx.rotate(p.a);fctx.globalAlpha=Math.max(0,1-p.life/160);fctx.fillStyle=p.c;if(p.star){fctx.beginPath();for(var i=0;i<5;i++){var an=i*Math.PI*2/5-Math.PI/2;fctx.lineTo(Math.cos(an)*p.r,Math.sin(an)*p.r);var an2=an+Math.PI/5;fctx.lineTo(Math.cos(an2)*p.r*.45,Math.sin(an2)*p.r*.45);}fctx.fill();}else fctx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);fctx.restore();});if(parts.length)requestAnimationFrame(step);else{fxOn=false;fctx.clearRect(0,0,fx.width,fx.height);}}
 function praise(text){var el=document.createElement('div');el.className='praise';el.dir='rtl';el.textContent=text;document.body.appendChild(el);setTimeout(function(){el.remove();},1400);}
-function toast(t){var el=document.createElement('div');el.className='toast';el.dir='rtl';el.setAttribute('role','status');el.textContent=t;document.body.appendChild(el);setTimeout(function(){el.remove();},2600);}
+function toast(t){if(muted)return;var el=document.createElement('div');el.className='toast';el.dir='rtl';el.setAttribute('role','status');el.textContent=t;document.body.appendChild(el);setTimeout(function(){el.remove();},2600);}
 
 /* ---------- modal ---------- */
 function openModal(html,cls,lock){$ov.innerHTML='<div class="modal '+(cls||'')+'" role="dialog" aria-modal="true">'+html+'</div>';$ov.hidden=false;view.modalLock=!!lock;}
@@ -1325,7 +1327,7 @@ document.addEventListener('change',function(ev){
   var el=ev.target;
   if(el.id==='restore'){var fl=el.files&&el.files[0];if(!fl)return;var rd=new FileReader();rd.onload=function(){var data;try{data=JSON.parse(rd.result);}catch(e){data=null;}el.value='';
       if(!data||!data.cfg||!data.cfg.kids){toast('הקובץ לא נראה כמו גיבוי של כוכבי היום');return;}
-      confirmBox('לשחזר את הגיבוי מ־'+(data.at?new Date(data.at).toLocaleDateString('he-IL'):'?')+'? כל הנתונים הנוכחיים יוחלפו.','שחזור',function(){saveCfg(data.cfg);Object.keys(data.prog||{}).forEach(function(id){saveProg(id,data.prog[id]);});render();toast('הגיבוי שוחזר');});};rd.readAsText(fl);return;}
+      confirmBox('לשחזר את הגיבוי מ־'+(data.at?new Date(data.at).toLocaleDateString('he-IL'):'?')+'? כל הנתונים הנוכחיים יוחלפו.','שחזור',function(){if(saveCfg(data.cfg)===false)return;Object.keys(data.prog||{}).forEach(function(id){saveProg(id,data.prog[id]);});render();toast('הגיבוי שוחזר');});};rd.readAsText(fl);return;}
   if(el.dataset.sft){var cs=clone(cfg);cs[el.dataset.sft]=el.checked;saveCfg(cs);reconcileAll();render();toast('נשמר');return;}
   if(el.dataset.kf){var v=el.value.trim();if(el.dataset.kf==='pin'&&!/^\d{3}$/.test(v)){toast('הקוד צריך 3 ספרות');return;}if(!v)return;var c=clone(cfg);kidOf(c,el.dataset.id)[el.dataset.kf]=v;saveCfg(c);toast('נשמר');}
   else if(el.dataset.kt){var c2=clone(cfg),kk=kidOf(c2,el.dataset.id);kk[el.dataset.kt]=el.checked;if(el.dataset.kt==='hidden'){delete kk.hideUntil;saveCfg(c2);render();toast(el.checked?kk.name+' מוסתר/ת. הנתונים נשמרים':kk.name+' חזר/ה למסך הראשי');return;}saveCfg(c2);if(el.dataset.kt==='little'){render();if(el.checked)askLittle(kk.id);}}
@@ -1418,9 +1420,15 @@ render();
   if(window.STANDALONE)c=window.STANDALONE.db;
   else{try{c=(window.claude&&window.claude.use)?await window.claude.use('db'):null;}catch(e){c=null;}}
   if(!c){cfg=lsGet('app/config');(cfg&&cfg.kids||[]).forEach(function(k){var p=lsGet('progress/'+k.id);if(p)prog[k.id]=p;});ready=true;render();return;}
-  db=c;var gotCfg=false,gotProg=false;
-  db.doc('app/config').onSnapshot(function(s){if(busy('app/config'))return;cfg=s.exists?s.data():null;gotCfg=true;if(gotProg){ready=true;migrate();reconcileAll();scheduleRender();}},function(e){toast('בעיה בטעינת הנתונים'+(e&&e.code?' ('+e.code+')':''));});
-  db.collection('progress').onSnapshot(function(s){var np={};s.docs.forEach(function(d){np[d.id]=busy('progress/'+d.id)?prog[d.id]:d.data();});for(var k in prog)if(busy('progress/'+k))np[k]=prog[k];prog=np;gotProg=true;if(gotCfg){ready=true;migrate();reconcileAll();scheduleRender();}},function(e){toast('בעיה בטעינת הנתונים'+(e&&e.code?' ('+e.code+')':''));});
+  db=c;var gotCfg=false,gotProg=false,progFresh=false,live=!!window.STANDALONE,seenCfg='',seenProg='';cfgFresh=false;
+  /* the first snapshot can come from this device's saved copy, possibly weeks old: show it, but write only after the server answered */
+  function isFresh(s){return !(s.metadata&&s.metadata.fromCache);}
+  function ready2(changed){if(!gotCfg||!gotProg)return;var first=!ready;ready=true;if(cfgFresh&&progFresh){migrate();reconcileAll();}if(first||changed)scheduleRender();}
+  function onCfg(s){var was=cfgFresh;cfgFresh=isFresh(s);if(busy('app/config'))return;var d=s.exists?s.data():null,j=JSON.stringify(d),ch=j!==seenCfg||!gotCfg;seenCfg=j;cfg=d;gotCfg=true;ready2(ch||cfgFresh!==was);}
+  function onProg(s){progFresh=isFresh(s);var np={};s.docs.forEach(function(d){np[d.id]=busy('progress/'+d.id)?prog[d.id]:d.data();});for(var k in prog)if(busy('progress/'+k))np[k]=prog[k];var j=JSON.stringify(np),ch=j!==seenProg||!gotProg;seenProg=j;prog=np;gotProg=true;ready2(ch);}
+  function onErr(e){toast('בעיה בטעינת הנתונים'+(e&&e.code?' ('+e.code+')':''));}
+  function listen(ref,f){if(live)ref.onSnapshot({includeMetadataChanges:true},f,onErr);else ref.onSnapshot(f,onErr);}
+  listen(db.doc('app/config'),onCfg);listen(db.collection('progress'),onProg);
 })();
 })();
 </script>
